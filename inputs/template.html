@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- 
+If you are looking here because you are interested in the software stack used to build this website, 
+it's minimal. The template is in inputs/template.html; I have a little Python script that splices in
+inputs from markdown files and YAML configuration file. 
+
+The painting in the banner is Thomas Cole's "Arcadia".
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="banner" role="img" style="background-image: url('{{banner_src}}')"></div>
+
+  <div class="wrap">
+    <aside class="identity">
+      <img class="headshot" src="{{headshot}}" alt="{{headshot_alt}}" width="960" height="960">
+      <h1>{{name}}</h1>
+      <hr class="rule">
+      <ul class="links">
+        {{links}}
+      </ul>
+    </aside>
+
+    <main>
+      {{body}}
+    </main>
+  </div>
+</body>
+</html>

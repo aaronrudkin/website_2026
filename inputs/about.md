@@ -1,0 +1,41 @@
+I am a *Political* and *Computer Scientist* working as a Postdoctoral Associate at Massachusetts Institute of Technology on LobbyView, the largest public database of U.S. federal lobbying reports.
+
+As a scholar, my substantive interest is in the *legislative institutions of developed democracies*, with work spanning American and Comparative Politics. In upcoming work, I explore how firms target American legislators for political donations on the basis of their committee portfolio, as well as how the entry of the *Alternative für Deutschland* into German state legislatures drove the adoption of radical right populist speech by mainstream parties; in both cases, my interest stems from normative concern about the declining health of democratic institutions worldwide. 
+
+My aim is both to study institutions and to build them: my primary methodological interest has been in *developing software and infrastructure for Political Scientists*. The above papers focus on frontier problems in measurement, enormous datasets, and the application of artificial intelligence to social science problems. I am or have been the primary software developer for [*LobbyView*](https://lobbyview.org), [*Voteview*](https://voteview.com) (NOMINATE), and the [*Nationscape*](https://www.voterstudygroup.org/nationscape) public opinion survey. I contributed to [*DeclareDesign*](https://declaredesign.org), which won the Society for Political Methodology's Statistical Software Award. I have also written software packages for pre-existing research methods, including [*autumn*](https://github.com/aaronrudkin/autumn/) (for iterative raking) and [*sensemakr*](https://carloscinelli.com/sensemakr/) (for sensitivity analysis).
+
+I am published in **American Political Science Review** (one of the first meta-analyses of observational studies in Political Science), the **Journal of Politics** (a novel conjoint of nationalized politics), **Nature Scientific Data** (restoring disciplinary access to a key data source), **Vaccine** (survey experimental research on vaccine hesitancy conducted at the height of COVID), and other scientific journals. I earned my PhD in Political Science from University of California - Los Angeles, and have a prior MA in Political Science from University of Ottawa, a BA in Political Science and Sociology from Memorial University of Newfoundland, and a BSc in Computer Science from Memorial University of Newfoundland. I was previously a Research Fellow at Trinity College Dublin. In a prior life I was a software engineer and systems administrator.
+
+<small>I am married and the father of twins. In my limited free time, I am a competitive trivia player, and I enjoy world cinema; travel; planets and gardening; and ice cream. 🇨🇦 </small>
+
+---
+
+## Recent and Upcoming Research:
+
+[*Dunstkreis: Detecting Radical Right Populist Speech Contagion in German State Legislatures with a Data-Driven AI/ML Pipeline*](assets/papers/rudkin_dunstkreis_radical_right_populism_legislative_speech.pdf)
+
+> Scholars and commentators alike have expressed concern about the risks associated with the election of radical right populist parties to legislatures. I study the effect of populist entry on legislator speech by building a data-driven, low-assumption *populism detector* pipeline, using document embeddings to encode the features of legislative speech, large language models to annotate training data, and model selection to estimate the relationship between the features and labels. Drawing on the exogenous entry timing of the *Alternative für Deutschland* into the sixteen German state legislatures and a novel corpus of all speeches given in these legislatures from 2008 to 2024, I find that non-AfD parties adopt more populist legislative speech in response to AfD entry. The effect is positive, moderately large (3 p.p., 61% relative to baseline), and robust to inferential threats, including spillover. These findings substantiate concerns about downstream effects of populist entry and highlight speech contagion as a mechanism sustaining institutional equilibrium. In addition, this article offers a workflow and guidance for integrating artificial intelligence tools into computational text analyses.
+
+[*The Value of Congressional Committees to Firms: Measuring Regulatory Exposure and Targeted Donations*](assets/rudkin_kim_committee_seats_firm_donations.pdf), with In Song Kim.
+
+> Why is there so little money in U.S. politics? The small sums firms give relative to the stakes suggest donations are political "consumption" rather than strategic investment. We argue that resolving this puzzle requires measuring not how much firms give, but how well they target. Existing studies match each industry to one or a few committees the research deems "relevant", underestimating the extent of strategic giving by overlooking a firm's full interests. Linking 1.6 million lobbying reports to 9,345 firms, their PACs, and donations, we trace the bills lobbied by industry peers to the committees that consider them. The result is a data-driven, continuous measure of every committee's relative importance to *any* firm, computable at the subcommittee level and at any industry aggregation. We find that firm interests span many committees, that conventional measures miss much of this exposure, and that corporate PACs target high-exposure legislators more aggressively than previously estimated.
+
+[*DC on My Mind: National Considerations in State and Local Political Decisions*](https://www.journals.uchicago.edu/doi/pdf/10.1086/741831), with Derek E. Holliday, Forthcoming, *Journal of Politics*
+
+> Recent research demonstrates that national, state, and local election outcomes are becoming closely correlated, raising concerns that political accountability may be undermined by voters making electoral decisions using information irrelevant to subnational governance. The observational and aggregate data used to make these conclusions, however, are consistent with an alternative: the dimensions of national and subnational politics are correlated, and voters make informed decisions with imperfect but useful information. We distinguish between these possibilities using conjoint experiments varying the contested office level and candidate policy positions across national, state, and local politics. We find national issues more strongly affect candidate selection, but do not eliminate the effects of state and local issues. Additionally, national, state, and local issues affect candidate selection for all levels of office. Our results suggest U.S. politics is nationalized, but not fundamentally broken, with meaningful opportunities for the enforcement of political accountability in low-information settings.
+
+- **Award:** Best Paper Award, State Politics and Policy Section, American Political Science Association, 2022
+
+---
+
+## Selected Other Publications:
+
+[*Collective victimhood narratives in far-right communities on Telegram*](https://www.tandfonline.com/doi/abs/10.1080/1369118X.2024.2391815), with Constantine Boussalis and Callum Craig, 2025, *Information, Communication, & Society*
+
+[*Bulk Ingestion of Congressional Action and Materials Dataset*](https://www.nature.com/articles/s41597-025-05737-8), with Ryan Delano and In Song Kim, 2025, *Nature Scientific Data*
+
+[*Strategies to increase the intention to get vaccinated against COVID-19: Findings from a nationally representative survey of US adults, October 2020 to October 2021*](https://www.sciencedirect.com/science/article/pii/S0264410X22011173), with 10 other authors, 2022, *Vaccine*
+
+[*Do commodity price shocks cause armed conflict? A meta-analysis of natural experiments*](https://www.cambridge.org/core/journals/american-political-science-review/article/do-commodity-price-shocks-cause-armed-conflict-a-metaanalysis-of-natural-experiments/469E8F1CBA02E4E5D525E3355DC401D9), with Graeme Blair and Darin Christensen, 2021, *American Political Science Review*
+
+For a complete publication list, please view my [CV](assets/cv.pdf).

@@ -1,0 +1,27 @@
+# Site metadata. Run: python3 build.py
+name: Aaron F. Rudkin
+headshot: assets/headshot.jpg
+headshot_alt: Photograph of Aaron F. Rudkin
+
+banner:
+  src: assets/banner.jpg
+  title: The Arcadian or Pastoral State
+  artist: Thomas Cole
+  year: "1834"
+  collection: New-York Historical Society
+
+email: rudkin@mit.edu
+
+links:
+  - label: Email
+    icon: email
+    url: mailto:rudkin@mit.edu
+  - label: Google Scholar
+    icon: scholar
+    url: https://scholar.google.com/citations?user=PpryZigAAAAJ&hl=en&oi=ao
+  - label: GitHub
+    icon: github
+    url: https://github.com/aaronrudkin
+  - label: CV
+    icon: cv
+    url: assets/cv-2026-08.pdf
