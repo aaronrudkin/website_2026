@@ -32,7 +32,7 @@ I am published in the **American Political Science Review**, the **Journal of Po
 
 [*Bulk Ingestion of Congressional Action and Materials Dataset*](assets/papers/delano_kim_rudkin_bicam_data.pdf), with Ryan Delano and In Song Kim, 2025, [*Nature Scientific Data*](https://www.nature.com/articles/s41597-025-05737-8).
 
-[*Collective victimhood narratives in far-right communities on Telegram*](assets/papers/boussalis_craig_rudkin_far_right_telegram.pdf), with Constantine Boussalis and Callum Craig, 2024, [*Information, Communication, & Society*](https://www.tandfonline.com/doi/abs/10.1080/1369118X.2024.2391815).
+[*Collective victimhood narratives in far-right communities on Telegram*](assets/papers/boussalis_craig_rudkin_far_right_telegram.pdf), with Constantine Boussalis and Cassandra Craig, 2024, [*Information, Communication, & Society*](https://www.tandfonline.com/doi/abs/10.1080/1369118X.2024.2391815).
 
 [*Strategies to increase the intention to get vaccinated against COVID-19: Findings from a nationally representative survey of US adults, October 2020 to October 2021*](assets/papers/naeim_vavreck_et_al_vaccine_strategies.pdf), with 10 other authors, 2022, [*Vaccine*](https://www.sciencedirect.com/science/article/pii/S0264410X22011173).
 
