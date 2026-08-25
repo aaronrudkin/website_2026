@@ -324,7 +324,7 @@ a:focus-visible {
 /* One-column layout for mobile */
 @media (max-width: 51rem) {
   .banner {
-    height: 7rem;
+    height: 12rem;
   }
 
   .wrap {
@@ -336,7 +336,7 @@ a:focus-visible {
 
   .identity {
     width: min(11.5rem, 68vw);
-    margin-top: -4.2rem;
+    margin-top: -8.2rem;
     margin-bottom: 1.35rem;
   }
 
@@ -361,7 +361,7 @@ a:focus-visible {
 /* Two-column layout for desktop */
 @media (min-width: 51.01rem) {
   .banner {
-    height: 9.25rem;
+    height: 10.25rem;
   }
 
   .sidenote {
