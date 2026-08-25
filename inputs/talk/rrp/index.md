@@ -1,3 +1,6 @@
+---
+title: Radical Right Populism - Aaron F. Rudkin
+---
 <small>[Return to Main Page](/)</small>
 
 ## *Dunstkreis:* Detecting Radical Right Populist Speech Contagion in German State Legislatures with a Data-Driven AI/ML Pipeline

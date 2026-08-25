@@ -411,18 +411,40 @@ def render_links(links: list[dict], root: str = "") -> str:
     return "\n".join(items)
 
 
-def render(site: dict, body: str, template: str, root: str = "") -> str:
-    banner = site["banner"]
+def split_frontmatter(text: str) -> tuple[dict, str]:
+    """Optional YAML frontmatter between leading --- fences; else empty meta."""
+    if not text.startswith("---"):
+        return {}, text
+    end = text.find("\n---", 3)
+    if end == -1:
+        return {}, text
+    raw = text[3:end].strip()
+    body = text[end + 4 :]
+    if body.startswith("\n"):
+        body = body[1:]
+    if not raw:
+        return {}, body
+    meta = parse_yaml(raw)
+    if not isinstance(meta, dict):
+        raise ValueError("Markdown frontmatter must be a mapping")
+    return meta, body
+
+
+def render(
+    site: dict,
+    body: str,
+    template: str,
+    root: str = "",
+    title: str | None = None,
+) -> str:
+    page_title = title if title is not None else str(site["name"])
     replacements = {
         "root": root,
-        "title": html.escape(str(site["name"])),
+        "title": html.escape(page_title),
         "name": html.escape(str(site["name"])),
         "headshot": html.escape(rewrite_url(str(site["headshot"]), root), quote=True),
         "headshot_alt": html.escape(str(site["headshot_alt"]), quote=True),
-        "banner_src": html.escape(rewrite_url(str(banner["src"]), root), quote=True),
-        "banner_label": html.escape(
-            f"{banner['title']}, {banner['year']}, by {banner['artist']}"
-        ),
+        "banner_src": html.escape(rewrite_url(str(site["banner"]), root), quote=True),
         "links": render_links(site["links"], root),
         "body": body,
     }
@@ -450,8 +472,10 @@ def main() -> None:
         raise SystemExit("No markdown pages found under inputs/")
     for src, dest in pages:
         root = root_prefix(dest)
-        body = markdown_to_html(src.read_text(encoding="utf-8"), root)
-        html_out = render(site, body, template, root)
+        meta, md = split_frontmatter(src.read_text(encoding="utf-8"))
+        body = markdown_to_html(md, root)
+        title = str(meta["title"]) if meta.get("title") is not None else None
+        html_out = render(site, body, template, root, title=title)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html_out, encoding="utf-8")
         print(f"Wrote {dest.relative_to(ROOT)}")

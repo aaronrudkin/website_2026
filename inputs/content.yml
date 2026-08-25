@@ -3,12 +3,7 @@ name: Aaron F. Rudkin
 headshot: assets/headshot.jpg
 headshot_alt: Photograph of Aaron F. Rudkin
 
-banner:
-  src: assets/banner.jpg
-  title: The Arcadian or Pastoral State
-  artist: Thomas Cole
-  year: "1834"
-  collection: New-York Historical Society
+banner: assets/banner.jpg
 
 email: rudkin@mit.edu
 
