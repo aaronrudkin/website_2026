@@ -6,7 +6,7 @@ My aim is both to study institutions and to build them: my primary methodologica
 
 I am published in the **American Political Science Review** (one of the first meta-analyses of observational studies in Political Science), the **Journal of Politics** (a novel conjoint of nationalized politics), **Nature Scientific Data** (restoring disciplinary access to a key data source), **Vaccine** (survey experimental research on vaccine hesitancy conducted at the height of COVID), and other scientific journals. My work has been cited in the New York Times, thw Wall Street Journal, the Washington Post, USA Today, the Los Angeles Times, and the floor of the U.S. Congress. I earned my PhD in Political Science from University of California - Los Angeles. I have a prior MA in Political Science (University of Ottawa), a BA in Political Science and Sociology (Memorial University of Newfoundland), and a BSc in Computer Science (Memorial University of Newfoundland). As an ABD, I was a Research Fellow at Trinity College Dublin.
 
-<small>In a prior life I was a software engineer and systems administrator. I am married and the father of twins. In my limited free time, I am a competitive trivia player, and I enjoy world cinema; travel; planets and gardening; and ice cream. 🇨🇦 </small>
+<small>In a prior life I was a software engineer and systems administrator. I am married and the father of twins. In my limited free time, I am a competitive trivia player, and I enjoy world cinema; travel; plants and gardening; and ice cream. 🇨🇦 </small>
 
 ---
 
