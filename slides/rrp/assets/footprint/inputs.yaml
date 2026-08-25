@@ -1,0 +1,90 @@
+meta:
+  location: Massachusetts
+  grid_intensity_g_per_kwh: 254
+  grid_source: >
+    ISO-NE 2024 generation + imports average:
+    560 lb CO2/MWh ≈ 254 gCO2e/kWh
+    (generation-only 597 lb/MWh ≈ 271 gCO2e/kWh as sensitivity)
+  pue: 1.3
+  wue_site_l_per_kwh_it: 0.5
+  ewif_l_per_kwh: 1.0
+  scope: operational_usage_only
+  metrics: [energy_kwh, co2e_kg, water_l]
+
+assumptions:
+  embedding_token_scope: per_model
+  prompt_cache_hit_rate: 0.25
+  reasoning: conservative_hidden
+  include_water: true
+  include_embodied: false
+  # Idle/provisioned capacity not modeled (see NOTES.md). For self-hosted,
+  # only matters if the H200 stays powered between jobs.
+
+llm_workloads:
+  - model: gpt-5.1-mini
+    hosting: api
+    provider: openai
+    tier: medium
+    thinking_ratio: 4          # conservative hidden reasoning
+    tokens_in: 44_694_494
+    tokens_out: 1_500_000
+
+  - model: gemini-2.5-flash
+    hosting: api
+    provider: google
+    tier: medium
+    thinking_ratio: 6          # conservative hidden thinking
+    tokens_in: 44_694_494
+    tokens_out: 1_500_000
+
+  - model: Qwen3-30B-A3B-Instruct-2507
+    hosting: self_hosted_h200
+    provider: self_hosted
+    tier: medium               # ~3B active MoE
+    thinking_ratio: 1
+    tokens_in: 44_694_494
+    tokens_out: 1_500_000
+    notes: 30B total / ~3B active; H200 self-hosted
+
+  - model: gpt-5.1
+    hosting: api
+    provider: openai
+    tier: frontier
+    thinking_ratio: 8          # conservative hidden reasoning
+    tokens_in: 12_152_000
+    tokens_out: 4_000_000
+
+embedding_workloads:
+  tokens_in_per_model: 561_232_281
+  tokens_out: 0
+  models:
+    - model: Gemini-Embedding-001
+      hosting: api
+      provider: google
+      size_b: null
+      embed_tier: small
+    - model: Octen-Embedding-8B
+      hosting: self_hosted_h200
+      provider: self_hosted
+      size_b: 8
+      embed_tier: medium
+    - model: KaLM-Embedding-12B
+      hosting: self_hosted_h200
+      provider: self_hosted
+      size_b: 12
+      embed_tier: medium
+    - model: llama-embed-nemotron-8b
+      hosting: self_hosted_h200
+      provider: self_hosted
+      size_b: 8
+      embed_tier: medium
+    - model: voyage-3.5
+      hosting: api
+      provider: voyage
+      size_b: null
+      embed_tier: small
+    - model: Cohere-embed-4.0
+      hosting: api
+      provider: cohere
+      size_b: null
+      embed_tier: small

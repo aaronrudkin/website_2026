@@ -153,14 +153,27 @@ def _parse_scalar(value: str) -> str | bool | None:
     return value
 
 
-def _inline_markdown(text: str) -> str:
+def root_prefix(out_path: Path) -> str:
+    depth = len(out_path.parent.relative_to(ROOT).parts)
+    return "../" * depth
+
+
+def rewrite_url(url: str, root: str) -> str:
+    if not url or url.startswith(("#", "/", "mailto:", "http://", "https://")):
+        return url
+    return f"{root}{url}"
+
+
+def _inline_markdown(text: str, root: str = "") -> str:
     escaped = html.escape(re.sub(r"\s+", " ", text.strip()))
 
     def _image(match: re.Match[str]) -> str:
-        return f'<img src="{match.group(2)}" alt="{match.group(1)}" loading="lazy">'
+        src = rewrite_url(match.group(2), root)
+        return f'<img src="{src}" alt="{match.group(1)}" loading="lazy">'
 
     def _link(match: re.Match[str]) -> str:
-        return f'<a href="{match.group(2)}">{match.group(1)}</a>'
+        href = rewrite_url(match.group(2), root)
+        return f'<a href="{href}">{match.group(1)}</a>'
 
     escaped = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _image, escaped)
     escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link, escaped)
@@ -195,7 +208,7 @@ def _blockquote_text(block: str) -> str:
     return " ".join(part for part in parts if part).strip()
 
 
-def _list_html(block: str) -> str:
+def _list_html(block: str, root: str = "") -> str:
     items: list[str] = []
     for line in block.splitlines():
         stripped = line.strip()
@@ -203,7 +216,7 @@ def _list_html(block: str) -> str:
             items.append(stripped[2:])
         elif stripped.startswith("* "):
             items.append(stripped[2:])
-    rendered = "".join(f"<li>{_inline_markdown(item)}</li>" for item in items)
+    rendered = "".join(f"<li>{_inline_markdown(item, root)}</li>" for item in items)
     return f'<ul class="work-notes">{rendered}</ul>'
 
 
@@ -226,26 +239,17 @@ def _sidenote_text(block: str) -> str:
     return " ".join(parts).strip()
 
 
-def _sidenote_html(blocks: list[str]) -> str:
+def _sidenote_html(blocks: list[str], root: str = "") -> str:
     chunks: list[str] = []
     for block in blocks:
         text = _sidenote_text(block)
         if text:
-            chunks.append(f"<p>{_inline_markdown(text)}</p>")
+            chunks.append(f"<p>{_inline_markdown(text, root)}</p>")
     return f'<aside class="sidenote">{"".join(chunks)}</aside>'
 
 
 def _is_extra(block: str) -> bool:
     return _is_blockquote(block) or _is_list(block) or _is_sidenote(block)
-    items: list[str] = []
-    for line in block.splitlines():
-        stripped = line.strip()
-        if stripped.startswith("- "):
-            items.append(stripped[2:])
-        elif stripped.startswith("* "):
-            items.append(stripped[2:])
-    rendered = "".join(f"<li>{_inline_markdown(item)}</li>" for item in items)
-    return f'<ul class="work-notes">{rendered}</ul>'
 
 
 def _is_small_open(block: str) -> bool:
@@ -262,7 +266,30 @@ def _strip_small_tags(block: str) -> str:
     return text.strip()
 
 
-def markdown_to_html(text: str) -> str:
+_YOUTUBE_RE = re.compile(
+    r"^(?:https?://)?(?:www\.)?(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})/?$"
+)
+
+
+def _youtube_id(block: str) -> str | None:
+    match = _YOUTUBE_RE.fullmatch(block.strip())
+    return match.group(1) if match else None
+
+
+def _youtube_html(video_id: str) -> str:
+    src = html.escape(f"https://www.youtube-nocookie.com/embed/{video_id}", quote=True)
+    return (
+        '<div class="video">'
+        f'<iframe src="{src}" title="YouTube video" '
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
+        'gyroscope; picture-in-picture; web-share" '
+        'referrerpolicy="strict-origin-when-cross-origin" '
+        "allowfullscreen loading=\"lazy\"></iframe>"
+        "</div>"
+    )
+
+
+def markdown_to_html(text: str, root: str = "") -> str:
     blocks = [part.strip() for part in re.split(r"\n\s*\n", text.strip()) if part.strip()]
     html_parts: list[str] = []
     i = 0
@@ -273,9 +300,18 @@ def markdown_to_html(text: str) -> str:
             html_parts.append('<hr class="section-rule">')
             i += 1
             continue
+        if raw.startswith("### "):
+            heading = _inline_markdown(raw[4:].strip(), root)
+            html_parts.append(f"<h3>{heading}</h3>")
+            i += 1
+            continue
         if raw.startswith("## "):
-            heading = _inline_markdown(raw[3:].strip())
+            heading = _inline_markdown(raw[3:].strip(), root)
             html_parts.append(f"<h2>{heading}</h2>")
+            i += 1
+            continue
+        if yt_id := _youtube_id(raw):
+            html_parts.append(_youtube_html(yt_id))
             i += 1
             continue
         if re.fullmatch(r"<small>", raw, flags=re.I):
@@ -284,6 +320,22 @@ def markdown_to_html(text: str) -> str:
             continue
         if re.fullmatch(r"</small>", raw, flags=re.I):
             in_small = False
+            i += 1
+            continue
+
+        if _is_blockquote(raw):
+            text = _blockquote_text(raw)
+            html_parts.append(
+                f'<div class="abstract"><p>{_inline_markdown(text, root)}</p></div>'
+            )
+            i += 1
+            continue
+        if _is_list(raw):
+            html_parts.append(_list_html(raw, root))
+            i += 1
+            continue
+        if _is_sidenote(raw):
+            html_parts.append(_sidenote_html([raw], root))
             i += 1
             continue
 
@@ -298,7 +350,7 @@ def markdown_to_html(text: str) -> str:
             extras.append(blocks[j])
             j += 1
         if extras:
-            parts = [f'<p class="work-title">{_inline_markdown(text_body)}</p>']
+            parts = [f'<p class="work-title">{_inline_markdown(text_body, root)}</p>']
             abstracts: list[str] = []
             notes: list[str] = []
             sidenotes: list[str] = []
@@ -310,14 +362,16 @@ def markdown_to_html(text: str) -> str:
                 else:
                     notes.append(extra)
             if abstracts:
-                body = "</p><p>".join(_inline_markdown(abs_) for abs_ in abstracts if abs_)
+                body = "</p><p>".join(
+                    _inline_markdown(abs_, root) for abs_ in abstracts if abs_
+                )
                 parts.append(f'<div class="abstract"><p>{body}</p></div>')
             if notes:
-                parts.append(_list_html("\n".join(notes)))
+                parts.append(_list_html("\n".join(notes), root))
             inner = "\n        ".join(parts)
             body_html = f'<div class="work-body">\n        {inner}\n      </div>'
             if sidenotes:
-                body_html = _sidenote_html(sidenotes) + "\n      " + body_html
+                body_html = _sidenote_html(sidenotes, root) + "\n      " + body_html
             html_parts.append(
                 '<article class="work">\n      '
                 + body_html
@@ -329,18 +383,18 @@ def markdown_to_html(text: str) -> str:
             continue
 
         css_class = ' class="small"' if in_small else ""
-        html_parts.append(f"<p{css_class}>{_inline_markdown(text_body)}</p>")
+        html_parts.append(f"<p{css_class}>{_inline_markdown(text_body, root)}</p>")
         if closed:
             in_small = False
         i += 1
     return "\n      ".join(html_parts)
 
 
-def render_links(links: list[dict]) -> str:
+def render_links(links: list[dict], root: str = "") -> str:
     items: list[str] = []
     for link in links:
         label = html.escape(str(link["label"]))
-        url = html.escape(str(link["url"]), quote=True)
+        url = html.escape(rewrite_url(str(link["url"]), root), quote=True)
         icon_name = str(link["icon"])
         if icon_name not in ICONS:
             raise KeyError(f"Unknown icon {icon_name!r}")
@@ -354,16 +408,19 @@ def render_links(links: list[dict]) -> str:
     return "\n".join(items)
 
 
-def render(site: dict, body: str, template: str) -> str:
+def render(site: dict, body: str, template: str, root: str = "") -> str:
     banner = site["banner"]
     replacements = {
+        "root": root,
         "title": html.escape(str(site["name"])),
         "name": html.escape(str(site["name"])),
-        "headshot": html.escape(str(site["headshot"]), quote=True),
+        "headshot": html.escape(rewrite_url(str(site["headshot"]), root), quote=True),
         "headshot_alt": html.escape(str(site["headshot_alt"]), quote=True),
-        "banner_src": html.escape(str(banner["src"]), quote=True),
-        "banner_label": html.escape(f"{banner['title']}, {banner['year']}, by {banner['artist']}"),
-        "links": render_links(site["links"]),
+        "banner_src": html.escape(rewrite_url(str(banner["src"]), root), quote=True),
+        "banner_label": html.escape(
+            f"{banner['title']}, {banner['year']}, by {banner['artist']}"
+        ),
+        "links": render_links(site["links"], root),
         "body": body,
     }
     out = template
@@ -372,16 +429,29 @@ def render(site: dict, body: str, template: str) -> str:
     return out
 
 
+def discover_pages() -> list[tuple[Path, Path]]:
+    pages: list[tuple[Path, Path]] = []
+    for md in sorted((ROOT / "inputs").rglob("*.md")):
+        rel = md.relative_to(ROOT / "inputs")
+        pages.append((md, ROOT / rel.with_suffix(".html")))
+    return pages
+
+
 def main() -> None:
     site = parse_yaml((ROOT / "inputs/content.yml").read_text(encoding="utf-8"))
     if not isinstance(site, dict):
         raise ValueError("content.yml must be a mapping")
-    body = markdown_to_html((ROOT / "inputs/about.md").read_text(encoding="utf-8"))
     template = (ROOT / "inputs/template.html").read_text(encoding="utf-8")
-    html_out = render(site, body, template)
-    dest = ROOT / "index.html"
-    dest.write_text(html_out, encoding="utf-8")
-    print(f"Wrote {dest}")
+    pages = discover_pages()
+    if not pages:
+        raise SystemExit("No markdown pages found under inputs/")
+    for src, dest in pages:
+        root = root_prefix(dest)
+        body = markdown_to_html(src.read_text(encoding="utf-8"), root)
+        html_out = render(site, body, template, root)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(html_out, encoding="utf-8")
+        print(f"Wrote {dest.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

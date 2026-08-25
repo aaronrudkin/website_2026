@@ -1,0 +1,1208 @@
+[
+  {
+    "file": "counterfactual.png",
+    "original_bytes": 21085,
+    "optimized_bytes": 5985,
+    "saved_bytes": 15100,
+    "saved_percent": 71.6,
+    "original": {
+      "width": 503,
+      "height": 503,
+      "colors": 256,
+      "type": "GrayscaleAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 503,
+    "output_height": 503,
+    "output_colors": 256,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "did_effects_grand.png",
+    "original_bytes": 387982,
+    "optimized_bytes": 256724,
+    "saved_bytes": 131258,
+    "saved_percent": 33.8,
+    "original": {
+      "width": 2400,
+      "height": 4200,
+      "colors": 3572,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->2000x3500",
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2000,
+    "output_height": 3500,
+    "output_colors": 201,
+    "output_type": "Palette"
+  },
+  {
+    "file": "effect_size_histogram_frame1.png",
+    "original_bytes": 10329,
+    "optimized_bytes": 10294,
+    "saved_bytes": 35,
+    "saved_percent": 0.3,
+    "original": {
+      "width": 1950,
+      "height": 960,
+      "colors": 230,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1950,
+    "output_height": 960,
+    "output_colors": 230,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "effect_size_histogram_frame2.png",
+    "original_bytes": 11401,
+    "optimized_bytes": 11366,
+    "saved_bytes": 35,
+    "saved_percent": 0.3,
+    "original": {
+      "width": 1950,
+      "height": 960,
+      "colors": 238,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1950,
+    "output_height": 960,
+    "output_colors": 238,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "effect_size_histogram_frame3.png",
+    "original_bytes": 32743,
+    "optimized_bytes": 16112,
+    "saved_bytes": 16631,
+    "saved_percent": 50.8,
+    "original": {
+      "width": 1950,
+      "height": 960,
+      "colors": 583,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1950,
+    "output_height": 960,
+    "output_colors": 177,
+    "output_type": "Palette"
+  },
+  {
+    "file": "embedding_3d.png",
+    "original_bytes": 221061,
+    "optimized_bytes": 82303,
+    "saved_bytes": 138758,
+    "saved_percent": 62.8,
+    "original": {
+      "width": 1516,
+      "height": 984,
+      "colors": 2647,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1516,
+    "output_height": 984,
+    "output_colors": 171,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "event_study_frame1.png",
+    "original_bytes": 25938,
+    "optimized_bytes": 25903,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 1950,
+      "height": 900,
+      "colors": 250,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1950,
+    "output_height": 900,
+    "output_colors": 250,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "event_study_frame2.png",
+    "original_bytes": 27261,
+    "optimized_bytes": 27226,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 1950,
+      "height": 900,
+      "colors": 256,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1950,
+    "output_height": 900,
+    "output_colors": 256,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "event_study_frame3.png",
+    "original_bytes": 28323,
+    "optimized_bytes": 28288,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 1950,
+      "height": 900,
+      "colors": 256,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1950,
+    "output_height": 900,
+    "output_colors": 256,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "figure_embedding_correlations.png",
+    "original_bytes": 91528,
+    "optimized_bytes": 41875,
+    "saved_bytes": 49653,
+    "saved_percent": 54.2,
+    "original": {
+      "width": 2400,
+      "height": 1500,
+      "colors": 424,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2400,
+    "output_height": 1500,
+    "output_colors": 153,
+    "output_type": "Palette"
+  },
+  {
+    "file": "figure_labeling_correlations.png",
+    "original_bytes": 67342,
+    "optimized_bytes": 30135,
+    "saved_bytes": 37207,
+    "saved_percent": 55.3,
+    "original": {
+      "width": 2400,
+      "height": 1800,
+      "colors": 383,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2400,
+    "output_height": 1800,
+    "output_colors": 150,
+    "output_type": "Palette"
+  },
+  {
+    "file": "gop_populism_over_time.png",
+    "original_bytes": 151405,
+    "optimized_bytes": 71182,
+    "saved_bytes": 80223,
+    "saved_percent": 53.0,
+    "original": {
+      "width": 3300,
+      "height": 1080,
+      "colors": 882,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 3300,
+    "output_height": 1080,
+    "output_colors": 181,
+    "output_type": "Palette"
+  },
+  {
+    "file": "identify_presiding_officer_bw.png",
+    "original_bytes": 225231,
+    "optimized_bytes": 126190,
+    "saved_bytes": 99041,
+    "saved_percent": 44.0,
+    "original": {
+      "width": 3000,
+      "height": 3000,
+      "colors": 9230,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->2000x2000",
+      "grayscale->256",
+      "optipng-o7"
+    ],
+    "output_width": 2000,
+    "output_height": 2000,
+    "output_colors": 169,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "identify_presiding_officer_ls.png",
+    "original_bytes": 226004,
+    "optimized_bytes": 151072,
+    "saved_bytes": 74932,
+    "saved_percent": 33.2,
+    "original": {
+      "width": 3000,
+      "height": 3000,
+      "colors": 5461,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->2000x2000",
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2000,
+    "output_height": 2000,
+    "output_colors": 254,
+    "output_type": "Palette"
+  },
+  {
+    "file": "llm_as_a_judge_AB_frame1.png",
+    "original_bytes": 34009,
+    "optimized_bytes": 33974,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 3900,
+      "height": 1800,
+      "colors": 208,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 3900,
+    "output_height": 1800,
+    "output_colors": 208,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "llm_as_a_judge_AB_frame2.png",
+    "original_bytes": 39680,
+    "optimized_bytes": 39645,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 3900,
+      "height": 1800,
+      "colors": 240,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 3900,
+    "output_height": 1800,
+    "output_colors": 240,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "llm_as_a_judge_AB_frame3.png",
+    "original_bytes": 39721,
+    "optimized_bytes": 39686,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 3900,
+      "height": 1800,
+      "colors": 240,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 3900,
+    "output_height": 1800,
+    "output_colors": 240,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "llm_as_a_judge_AB_frame4.png",
+    "original_bytes": 44906,
+    "optimized_bytes": 44872,
+    "saved_bytes": 34,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 3900,
+      "height": 1800,
+      "colors": 243,
+      "type": "Palette",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-only-fallback"
+    ],
+    "output_width": 3900,
+    "output_height": 1800,
+    "output_colors": 243,
+    "output_type": "Palette"
+  },
+  {
+    "file": "llm_as_a_judge_C_frame1.png",
+    "original_bytes": 29894,
+    "optimized_bytes": 29859,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 1650,
+      "height": 2100,
+      "colors": 214,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1650,
+    "output_height": 2100,
+    "output_colors": 214,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "llm_as_a_judge_C_frame2.png",
+    "original_bytes": 37170,
+    "optimized_bytes": 36060,
+    "saved_bytes": 1110,
+    "saved_percent": 3.0,
+    "original": {
+      "width": 1650,
+      "height": 2100,
+      "colors": 246,
+      "type": "Palette",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1650,
+    "output_height": 2100,
+    "output_colors": 246,
+    "output_type": "Palette"
+  },
+  {
+    "file": "mentions_over_time_afd_all_keywords.png",
+    "original_bytes": 124251,
+    "optimized_bytes": 55445,
+    "saved_bytes": 68806,
+    "saved_percent": 55.4,
+    "original": {
+      "width": 3000,
+      "height": 1440,
+      "colors": 244,
+      "type": "Grayscale",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 3000,
+    "output_height": 1440,
+    "output_colors": 244,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "party_mention_rates_all_keywords.png",
+    "original_bytes": 69210,
+    "optimized_bytes": 27999,
+    "saved_bytes": 41211,
+    "saved_percent": 59.5,
+    "original": {
+      "width": 2100,
+      "height": 1350,
+      "colors": 357,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1350,
+    "output_colors": 140,
+    "output_type": "Palette"
+  },
+  {
+    "file": "placebo_blank.png",
+    "original_bytes": 25624,
+    "optimized_bytes": 25589,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 1500,
+      "height": 2100,
+      "colors": 218,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1500,
+    "output_height": 2100,
+    "output_colors": 218,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "placebo_frame1.png",
+    "original_bytes": 80453,
+    "optimized_bytes": 37934,
+    "saved_bytes": 42519,
+    "saved_percent": 52.8,
+    "original": {
+      "width": 1500,
+      "height": 2100,
+      "colors": 500,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1500,
+    "output_height": 2100,
+    "output_colors": 161,
+    "output_type": "Palette"
+  },
+  {
+    "file": "placebo_frame2.png",
+    "original_bytes": 108185,
+    "optimized_bytes": 49932,
+    "saved_bytes": 58253,
+    "saved_percent": 53.8,
+    "original": {
+      "width": 1500,
+      "height": 2100,
+      "colors": 525,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1500,
+    "output_height": 2100,
+    "output_colors": 170,
+    "output_type": "Palette"
+  },
+  {
+    "file": "placebo_frame3.png",
+    "original_bytes": 129532,
+    "optimized_bytes": 59058,
+    "saved_bytes": 70474,
+    "saved_percent": 54.4,
+    "original": {
+      "width": 1500,
+      "height": 2100,
+      "colors": 554,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1500,
+    "output_height": 2100,
+    "output_colors": 173,
+    "output_type": "Palette"
+  },
+  {
+    "file": "placebo_frame4.png",
+    "original_bytes": 148368,
+    "optimized_bytes": 69391,
+    "saved_bytes": 78977,
+    "saved_percent": 53.2,
+    "original": {
+      "width": 1500,
+      "height": 2100,
+      "colors": 573,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1500,
+    "output_height": 2100,
+    "output_colors": 174,
+    "output_type": "Palette"
+  },
+  {
+    "file": "spillover_catholic_state.png",
+    "original_bytes": 172161,
+    "optimized_bytes": 70505,
+    "saved_bytes": 101656,
+    "saved_percent": 59.0,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 941,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 129,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "spillover_east_german.png",
+    "original_bytes": 177606,
+    "optimized_bytes": 73240,
+    "saved_bytes": 104366,
+    "saved_percent": 58.8,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 949,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 129,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "spillover_federal_region.png",
+    "original_bytes": 173037,
+    "optimized_bytes": 70069,
+    "saved_bytes": 102968,
+    "saved_percent": 59.5,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 1238,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 135,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "spillover_inv_dist.png",
+    "original_bytes": 192531,
+    "optimized_bytes": 73434,
+    "saved_bytes": 119097,
+    "saved_percent": 61.9,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 2150,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 176,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "spillover_mainlinie_south.png",
+    "original_bytes": 172791,
+    "optimized_bytes": 72160,
+    "saved_bytes": 100631,
+    "saved_percent": 58.2,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 929,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 125,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "spillover_media_broadcaster.png",
+    "original_bytes": 191038,
+    "optimized_bytes": 72968,
+    "saved_bytes": 118070,
+    "saved_percent": 61.8,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 2513,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 180,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "spillover_metro_region.png",
+    "original_bytes": 189527,
+    "optimized_bytes": 73267,
+    "saved_bytes": 116260,
+    "saved_percent": 61.3,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 2277,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 166,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "spillover_states_between.png",
+    "original_bytes": 189503,
+    "optimized_bytes": 73742,
+    "saved_bytes": 115761,
+    "saved_percent": 61.1,
+    "original": {
+      "width": 2100,
+      "height": 1800,
+      "colors": 1418,
+      "type": "TrueColorAlpha",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1800,
+    "output_colors": 156,
+    "output_type": "PaletteAlpha"
+  },
+  {
+    "file": "state_region_robust_frame2.png",
+    "original_bytes": 165911,
+    "optimized_bytes": 69850,
+    "saved_bytes": 96061,
+    "saved_percent": 57.9,
+    "original": {
+      "width": 3000,
+      "height": 1650,
+      "colors": 256,
+      "type": "Grayscale",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 3000,
+    "output_height": 1650,
+    "output_colors": 256,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "ternary_loss_function.png",
+    "original_bytes": 98802,
+    "optimized_bytes": 44355,
+    "saved_bytes": 54447,
+    "saved_percent": 55.1,
+    "original": {
+      "width": 1950,
+      "height": 1560,
+      "colors": 1321,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1950,
+    "output_height": 1560,
+    "output_colors": 195,
+    "output_type": "Palette"
+  },
+  {
+    "file": "topic_modal_subsample_effect_plot_frame1.png",
+    "original_bytes": 55394,
+    "optimized_bytes": 55359,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 2100,
+      "height": 1500,
+      "colors": 237,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1500,
+    "output_colors": 237,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "topic_modal_subsample_effect_plot_frame2.png",
+    "original_bytes": 59742,
+    "optimized_bytes": 59707,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 2100,
+      "height": 1500,
+      "colors": 256,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1500,
+    "output_colors": 256,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "topic_modal_subsample_effect_plot_frame3.png",
+    "original_bytes": 118531,
+    "optimized_bytes": 56646,
+    "saved_bytes": 61885,
+    "saved_percent": 52.2,
+    "original": {
+      "width": 2100,
+      "height": 1500,
+      "colors": 585,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2100,
+    "output_height": 1500,
+    "output_colors": 172,
+    "output_type": "Palette"
+  },
+  {
+    "file": "topic_prevalence_overall_frame1.png",
+    "original_bytes": 60551,
+    "optimized_bytes": 60516,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 1800,
+      "height": 2100,
+      "colors": 229,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1800,
+    "output_height": 2100,
+    "output_colors": 229,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "topic_prevalence_overall_frame2.png",
+    "original_bytes": 59558,
+    "optimized_bytes": 59523,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 1800,
+      "height": 2100,
+      "colors": 229,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 1800,
+    "output_height": 2100,
+    "output_colors": 229,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "topics_prevelance_by_year_frame1.png",
+    "original_bytes": 102521,
+    "optimized_bytes": 89864,
+    "saved_bytes": 12657,
+    "saved_percent": 12.3,
+    "original": {
+      "width": 3600,
+      "height": 2100,
+      "colors": 320,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->3429x2000",
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 3429,
+    "output_height": 2000,
+    "output_colors": 171,
+    "output_type": "Palette"
+  },
+  {
+    "file": "topics_prevelance_by_year_frame2.png",
+    "original_bytes": 166023,
+    "optimized_bytes": 115435,
+    "saved_bytes": 50588,
+    "saved_percent": 30.5,
+    "original": {
+      "width": 3600,
+      "height": 2100,
+      "colors": 923,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->3429x2000",
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 3429,
+    "output_height": 2000,
+    "output_colors": 216,
+    "output_type": "Palette"
+  },
+  {
+    "file": "topics_prevelance_by_year_frame3.png",
+    "original_bytes": 215042,
+    "optimized_bytes": 146661,
+    "saved_bytes": 68381,
+    "saved_percent": 31.8,
+    "original": {
+      "width": 3600,
+      "height": 2100,
+      "colors": 956,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->3429x2000",
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 3429,
+    "output_height": 2000,
+    "output_colors": 219,
+    "output_type": "Palette"
+  },
+  {
+    "file": "topics_prevelance_by_year_frame4.png",
+    "original_bytes": 247838,
+    "optimized_bytes": 168573,
+    "saved_bytes": 79265,
+    "saved_percent": 32.0,
+    "original": {
+      "width": 3600,
+      "height": 2100,
+      "colors": 964,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->3429x2000",
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 3429,
+    "output_height": 2000,
+    "output_colors": 232,
+    "output_type": "Palette"
+  },
+  {
+    "file": "topics_prevelance_by_year_frame5.png",
+    "original_bytes": 292448,
+    "optimized_bytes": 191603,
+    "saved_bytes": 100845,
+    "saved_percent": 34.5,
+    "original": {
+      "width": 3600,
+      "height": 2100,
+      "colors": 1012,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "resize->3429x2000",
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 3429,
+    "output_height": 2000,
+    "output_colors": 225,
+    "output_type": "Palette"
+  },
+  {
+    "file": "topics_prevelance_by_year_frame6.png",
+    "original_bytes": 522046,
+    "optimized_bytes": 522007,
+    "saved_bytes": 39,
+    "saved_percent": 0.0,
+    "original": {
+      "width": 3600,
+      "height": 2100,
+      "colors": 8209,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-only-fallback"
+    ],
+    "output_width": 3600,
+    "output_height": 2100,
+    "output_colors": 8209,
+    "output_type": "TrueColor"
+  },
+  {
+    "file": "treatment_map.png",
+    "original_bytes": 166800,
+    "optimized_bytes": 73889,
+    "saved_bytes": 92911,
+    "saved_percent": 55.7,
+    "original": {
+      "width": 1395,
+      "height": 2100,
+      "colors": 1816,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1395,
+    "output_height": 2100,
+    "output_colors": 199,
+    "output_type": "Palette"
+  },
+  {
+    "file": "treatment_map_segmented.png",
+    "original_bytes": 184253,
+    "optimized_bytes": 78706,
+    "saved_bytes": 105547,
+    "saved_percent": 57.3,
+    "original": {
+      "width": 1395,
+      "height": 2100,
+      "colors": 2804,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 1395,
+    "output_height": 2100,
+    "output_colors": 232,
+    "output_type": "Palette"
+  },
+  {
+    "file": "treatment_timing.png",
+    "original_bytes": 244477,
+    "optimized_bytes": 105775,
+    "saved_bytes": 138702,
+    "saved_percent": 56.7,
+    "original": {
+      "width": 2700,
+      "height": 1800,
+      "colors": 1331,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2700,
+    "output_height": 1800,
+    "output_colors": 199,
+    "output_type": "Palette"
+  },
+  {
+    "file": "treatment_timing_blank.png",
+    "original_bytes": 59095,
+    "optimized_bytes": 59060,
+    "saved_bytes": 35,
+    "saved_percent": 0.1,
+    "original": {
+      "width": 2700,
+      "height": 1800,
+      "colors": 233,
+      "type": "Grayscale",
+      "colorspace": "Gray",
+      "alpha": ""
+    },
+    "steps": [
+      "optipng-o7"
+    ],
+    "output_width": 2700,
+    "output_height": 1800,
+    "output_colors": 233,
+    "output_type": "Grayscale"
+  },
+  {
+    "file": "treatment_timing_ryg.png",
+    "original_bytes": 244861,
+    "optimized_bytes": 105046,
+    "saved_bytes": 139815,
+    "saved_percent": 57.1,
+    "original": {
+      "width": 2700,
+      "height": 1800,
+      "colors": 1358,
+      "type": "TrueColor",
+      "colorspace": "sRGB",
+      "alpha": ""
+    },
+    "steps": [
+      "palette->256",
+      "optipng-o7"
+    ],
+    "output_width": 2700,
+    "output_height": 1800,
+    "output_colors": 202,
+    "output_type": "Palette"
+  }
+]

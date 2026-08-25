@@ -1,0 +1,11 @@
+kind,model,hosting,provider,tier,method,thinking_ratio,tokens_in,tokens_out,tokens_cached,effective_out_tokens,energy_kwh,co2e_kg,water_l,input_wh,output_wh
+llm,gpt-5.1-mini,api,openai,medium,epoch_token_factors,4,44694494,1500000,11173623,6000000,4.2015,1.0672,5.817,1731.91,1500.0
+llm,gemini-2.5-flash,api,google,medium,epoch_token_factors,6,44694494,1500000,11173623,9000000,5.1765,1.3148,7.167,1731.91,2250.0
+llm,Qwen3-30B-A3B-Instruct-2507,self_hosted_h200,self_hosted,medium,h200_bottom_up,1,44694494,1500000,11173623,1500000,2.9877,0.7589,4.137,1231.58,1066.67
+llm,gpt-5.1,api,openai,frontier,epoch_token_factors,8,12152000,4000000,3038000,32000000,39.6438,10.0695,54.891,1695.2,28800.0
+embedding,Gemini-Embedding-001,api,google,small,epoch_token_factors,1,561232281,0,0,,14.592,3.7064,20.204,11224.65,0.0
+embedding,Octen-Embedding-8B,self_hosted_h200,self_hosted,medium,epoch_token_factors_gt_h200,1,561232281,0,0,,36.4801,9.2659,50.511,28061.61,0.0
+embedding,KaLM-Embedding-12B,self_hosted_h200,self_hosted,medium,epoch_token_factors_gt_h200,1,561232281,0,0,,36.4801,9.2659,50.511,28061.61,0.0
+embedding,llama-embed-nemotron-8b,self_hosted_h200,self_hosted,medium,epoch_token_factors_gt_h200,1,561232281,0,0,,36.4801,9.2659,50.511,28061.61,0.0
+embedding,voyage-3.5,api,voyage,small,epoch_token_factors,1,561232281,0,0,,14.592,3.7064,20.204,11224.65,0.0
+embedding,Cohere-embed-4.0,api,cohere,small,epoch_token_factors,1,561232281,0,0,,14.592,3.7064,20.204,11224.65,0.0

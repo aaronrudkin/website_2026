@@ -1,0 +1,1169 @@
+% -----------------------------------------------------------------------------
+% Landtag corpus extraction pipeline (standalone figure for Reveal export).
+% Render with: assets/render_landtag_extraction_chart.sh
+%
+% Avoid: TikZ node "text width" = inner minipage width (breaks bounding boxes).
+% Avoid: nested \resizebox{\linewidth}{...} inside an outer \resizebox{figure}{...}
+%   — \linewidth can be wrong during measurement and baselines drift (icons “escape”).
+% Row cells: \vbox to <rowht> with \flowhdr + \vfil + body + \vfil (centers body; works
+%   when titles wrap). All single-thumbnail steps share one \sbox raster for identical size.
+% -----------------------------------------------------------------------------
+
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[landscape,margin=0pt]{geometry}
+\pagestyle{empty}
+\usepackage{tikz}
+\usetikzlibrary{matrix, positioning, arrows.meta, calc, backgrounds}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\graphicspath{{flowchart/}}
+\def\LandtagFlowHtmlOverlay{}
+
+\begin{document}
+\noindent
+
+\providecommand{\landtagflowfiguresupport}{flowchart/figure_annotated_saxony-5-11.png}
+\providecommand{\landtagflowfigurepcbd}{flowchart/columnar_saxony-7-86-26_pcbd.png}
+\providecommand{\landtagflowspeakerportrait}{flowchart/example_portrait_misc.png}
+\providecommand{\landtagflowautolookupportrait}{flowchart/example_portrait2.png}
+\providecommand{\landtagflowsearchglass}{flowchart/search_glass.png}
+\providecommand{\landtagflowflagbw}{flowchart/flag_bw.png}
+\providecommand{\landtagflowflagberlin}{flowchart/flag_berlin.png}
+\providecommand{\landtagflowflagsaxonyanhalt}{flowchart/flag_saxony_anhalt.png}
+\providecommand{\landtagflowflaghamburg}{flowchart/flag_hamburg.png}
+\providecommand{\landtagflowflaglowersaxony}{flowchart/flag_lower_saxony.png}
+\providecommand{\landtagflowflagnrw}{flowchart/flag_nrw.png}
+\providecommand{\landtagflowflagrhineland}{flowchart/flag_rhineland_palatinate.png}
+\providecommand{\landtagflowflagsh}{flowchart/flag_schleswig_holstein.png}
+
+\newif\ifLandtagFlowHtmlOverlay
+\newif\ifLandtagFlowTightIcon
+\newif\ifLandtagFlowParabolaOnly
+\LandtagFlowTightIconfalse
+\LandtagFlowParabolaOnlyfalse
+\ifdefined\LandtagFlowHtmlOverlay
+  \LandtagFlowHtmlOverlaytrue
+\fi
+
+% Column width chosen so 6 columns + seps fit the slide WITHOUT outer \resizebox/\scalebox
+% (those wrappers reliably break PGF’s bbox for graphics-heavy matrix nodes).
+\newcommand{\LandtagFlowTxtWd}{3.48cm}
+\newcommand{\LandtagFlowInnerWd}{\dimexpr\LandtagFlowTxtWd-8pt\relax}
+\newcommand{\LandtagFlowShotWd}{\dimexpr\LandtagFlowTxtWd-6pt\relax}
+\newcommand{\LandtagFlowCapWd}{\dimexpr\LandtagFlowTxtWd-10pt\relax}
+% Global scale knob for the full figure (layout + nodes + arrows + labels).
+\newcommand{\LandtagFlowFigureScale}{1}
+% Thumbnails: scale to full column width (height follows aspect ratio).
+\newcommand{\LandtagFlowThumbMaxHt}{3.2cm}
+
+% Uniform node height across the whole flowchart (2-row layout: taller cells).
+\newcommand{\LTFNodeHt}{6.2cm}
+\newcommand{\LTFRowOneHt}{\LTFNodeHt}
+\newcommand{\LTFRowTwoHt}{\LTFNodeHt}
+\newcommand{\LTFRowThreeHt}{\LTFNodeHt}
+\newcommand{\LTFRowFourHt}{\LTFNodeHt}
+% PCBD icon: fill row-1 cell under the step title (width ≈ full column; height = row minus header block).
+\newcommand{\LandtagFlowPcbdShotWd}{\dimexpr\LandtagFlowTxtWd - 2pt\relax}
+\newcommand{\LandtagFlowPcbdThumbMaxHt}{\dimexpr\LTFRowOneHt - 0.78cm\relax}
+\newcommand{\LTFMatrixColSep}{8.5mm}
+% Vertical gap between matrix rows.
+\newcommand{\LTFMatrixRowSep}{11mm}
+% Horizontal: center of col 2 → center of col 3 (same-width nodes).
+\newcommand{\LTFColThreeShift}{\dimexpr\LandtagFlowTxtWd+\LTFMatrixColSep\relax}
+% Column-3 / branch node heights now match all other nodes.
+\newcommand{\LTFColThreeGap}{2.5mm}
+\newcommand{\LTFSpanNineHt}{\LTFNodeHt}
+\newcommand{\LTFSpanTenHt}{\LTFNodeHt}
+\newcommand{\LTFSpanElevenHt}{\LTFNodeHt}
+% Horizontal stub into the inter-column gap only (~half of \LTFMatrixColSep); longer stubs overshoot s5/s9.west and break the elbow.
+\newcommand{\LTFBridgeStub}{5mm}
+
+\newsavebox{\landtagflowshotbox}
+\sbox{\landtagflowshotbox}{%
+  \includegraphics[width=\LandtagFlowShotWd,height=\LandtagFlowThumbMaxHt,keepaspectratio]{\landtagflowfiguresupport}%
+}
+
+% Annotate PDF only: larger raster than other \ParboxCellShot steps.
+\newcommand{\LandtagFlowAnnotateShotWd}{\dimexpr\LandtagFlowShotWd + 0.52cm\relax}
+\newcommand{\LandtagFlowAnnotateThumbMaxHt}{\dimexpr\LandtagFlowThumbMaxHt + 0.68cm\relax}
+\newsavebox{\landtagflowannotatebox}
+\sbox{\landtagflowannotatebox}{%
+  \includegraphics[width=\LandtagFlowAnnotateShotWd,height=\LandtagFlowAnnotateThumbMaxHt,keepaspectratio]{\landtagflowfiguresupport}%
+}
+
+\newcommand{\LandtagFlowOutputsCsvHt}{2.05cm}
+\newcommand{\LandtagFlowOutputsAnnotateHt}{%
+  \dimexpr\LTFSpanElevenHt - 0.78cm - \LandtagFlowOutputsCsvHt - 0.24cm\relax
+}
+\newsavebox{\landtagflowoutputsannotatebox}
+\sbox{\landtagflowoutputsannotatebox}{%
+  \includegraphics[width=\LandtagFlowShotWd,height=\LandtagFlowOutputsAnnotateHt,keepaspectratio]{\landtagflowfiguresupport}%
+}
+
+\newsavebox{\landtagflowpcbdshotbox}
+\sbox{\landtagflowpcbdshotbox}{%
+  \includegraphics[width=\LandtagFlowPcbdShotWd,height=\LandtagFlowPcbdThumbMaxHt,keepaspectratio]{\landtagflowfigurepcbd}%
+}
+
+\definecolor{LandtagFlowKw}{RGB}{0,92,165}
+\definecolor{LandtagFlowStr}{RGB}{118,36,94}
+\definecolor{LandtagFlowId}{RGB}{65,110,65}
+\definecolor{LandtagFlowJsonKey}{RGB}{160,62,20}
+\definecolor{LTFpartyCDU}{RGB}{42,188,174}
+\definecolor{LTFpartySPD}{RGB}{210,55,55}
+\definecolor{LTFpartyAfD}{RGB}{176,224,230}
+\definecolor{LTFpartyGruene}{RGB}{70,155,70}
+\definecolor{LTFpartyFDP}{RGB}{232,198,37}
+\definecolor{LTFpartyLinke}{RGB}{126,76,168}
+\definecolor{LTFpartyParteilos}{RGB}{120,120,120}
+
+\providecommand{\LTFkw}[1]{\textcolor{LandtagFlowKw}{\textbf{#1}}}
+\providecommand{\LTFid}[1]{\textcolor{LandtagFlowId}{#1}}
+\providecommand{\LTFst}[1]{\textcolor{LandtagFlowStr}{#1}}
+\providecommand{\LTFpn}[1]{\textcolor{gray}{#1}}
+
+\newsavebox{\landtagflowboxscrape}
+\begin{lrbox}{\landtagflowboxscrape}
+\begin{tikzpicture}[x=1mm, y=1mm, baseline=(current bounding box.center)]
+  \pgfmathsetmacro{\r}{12.2}
+  \pgfmathsetmacro{\flagW}{6.4}
+  \pgfmathsetmacro{\flagH}{3.9}
+  \pgfmathsetmacro{\connPad}{3.5}
+
+  \node[inner sep=0pt, anchor=center] (scrapehub) at (0,0) {%
+    \includegraphics[width=7.2mm]{\landtagflowsearchglass}%
+  };
+
+  \foreach \name/\ang/\img in {
+    flagbw/90/\landtagflowflagbw,
+    flagberlin/45/\landtagflowflagberlin,
+    flagsaxonyanhalt/0/\landtagflowflagsaxonyanhalt,
+    flaghamburg/-45/\landtagflowflaghamburg,
+    flaglowersaxony/-90/\landtagflowflaglowersaxony,
+    flagnrw/-135/\landtagflowflagnrw,
+    flagrhineland/180/\landtagflowflagrhineland,
+    flagsh/135/\landtagflowflagsh
+  } {
+    \draw[gray!75!black, line width=0.26pt]
+      ($(scrapehub.center)!{\connPad/\r}!(\ang:\r)$) -- (\ang:\r);
+    \node[inner sep=0pt, anchor=center] (\name) at (\ang:\r) {%
+      \includegraphics[width=\flagW mm,height=\flagH mm,keepaspectratio]{\img}%
+    };
+  }
+\end{tikzpicture}
+\end{lrbox}
+
+\newsavebox{\landtagflowboxscrapehtml}
+\begin{lrbox}{\landtagflowboxscrapehtml}
+\begin{tikzpicture}[x=1mm, y=1mm, baseline=(current bounding box.center)]
+  \pgfmathsetmacro{\r}{12.2}
+  \pgfmathsetmacro{\connPad}{3.5}
+  \coordinate (scrapehub) at (0,0);
+  \foreach \name/\ang in {
+    flagbw/90,
+    flagberlin/45,
+    flagsaxonyanhalt/0,
+    flaghamburg/-45,
+    flaglowersaxony/-90,
+    flagnrw/-135,
+    flagrhineland/180,
+    flagsh/135
+  } {
+    \draw[gray!75!black, line width=0.26pt]
+      ($(scrapehub)!{\connPad/\r}!(\ang:\r)$) -- (\ang:\r);
+  }
+\end{tikzpicture}
+\end{lrbox}
+
+\newsavebox{\landtagflowboxjson}
+\begin{lrbox}{\landtagflowboxjson}
+\begin{minipage}{\LandtagFlowInnerWd}
+\raggedright
+\fontsize{6.5}{7.5}\selectfont\ttfamily
+\setlength{\baselineskip}{7.5pt}%
+\setlength{\parskip}{0pt}%
+\setlength{\parindent}{0pt}%
+\noindent\hspace*{2mm}{\textcolor{LandtagFlowJsonKey}{"bw"}}\textcolor{gray}{: \{}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"complex\_columns"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{1}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"line\_mult"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{1.5}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"det\_day\_begin"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{0}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"del\_first\_perpage"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{1}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"inline\_names"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{1}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"party\_separator"}}\textcolor{gray}{: }\textcolor{LandtagFlowStr}{\ttfamily\char34\char32\char34}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"zap\_first\_page"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{1}\\[-1pt]
+\noindent\hspace*{2mm}\textcolor{gray}{\},}\\[-1pt]
+\noindent\hspace*{2mm}{\textcolor{LandtagFlowJsonKey}{"hamburg"}}\textcolor{gray}{: \{}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"del\_first\_perpage"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{1}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}{\textcolor{LandtagFlowJsonKey}{"line\_mult"}}\textcolor{gray}{: }\textcolor{LandtagFlowKw}{1.5}\textcolor{gray}{,}\\[-1pt]
+\noindent\hspace*{4mm}\textcolor{gray}{...}%
+\end{minipage}
+\end{lrbox}
+
+\newcommand{\landtagflowdailyhist}{%
+  \raisebox{-0.10em}{%
+    \begin{tikzpicture}[x=0.72mm,y=0.72mm,baseline=(baseLine.base)]
+      \coordinate (baseLine) at (0,0);
+      \draw[gray!70!black, line width=0.28pt] (0,0) -- (11.2,0);
+      \foreach \x/\h in {0.6/2.8,2.0/1.8,3.4/1.2,4.8/0.3,6.2/0.2,7.6/1.5} {
+        \fill[gray!70!black] (\x,0) rectangle ({\x+1.0},\h);
+      }
+    \end{tikzpicture}%
+  }%
+}
+
+\newsavebox{\landtagflowboxdailyreport}
+\begin{lrbox}{\landtagflowboxdailyreport}
+\begin{minipage}{\LandtagFlowInnerWd}
+\raggedright
+\fontsize{7.5}{8.7}\selectfont\ttfamily
+\setlength{\baselineskip}{8.7pt}%
+\setlength{\parskip}{0pt}%
+\setlength{\parindent}{0pt}%
+\noindent Date: 2018-05-14\\[-1pt]
+\noindent Pages: 114\\[2pt]
+\noindent Chunk count: \landtagflowdailyhist\par\vspace{4.5pt}%
+\noindent\textcolor{LTFpartyCDU}{CDU}: 108\\[-1pt]
+\noindent\textcolor{LTFpartySPD}{SPD}: 71\\[-1pt]
+\noindent\textcolor{LTFpartyAfD}{AfD}: 55\\[-1pt]
+\noindent\textcolor{LTFpartyGruene}{Gr\"une}: 49\\[-1pt]
+\noindent\textcolor{LTFpartyFDP}{FDP}: 16\\[-1pt]
+\noindent\textcolor{LTFpartyLinke}{Linke}: 8\\[-1pt]
+\noindent\textcolor{LTFpartyParteilos}{parteilos}: 2
+\end{minipage}
+\end{lrbox}
+
+\newlength{\landtagflowjsonboxht}
+\setlength{\landtagflowjsonboxht}{\ht\landtagflowboxjson}
+\addtolength{\landtagflowjsonboxht}{\dp\landtagflowboxjson}
+\newcommand{\landtagflowjsonplaceholder}{%
+  \parbox[c][\landtagflowjsonboxht][c]{\LandtagFlowInnerWd}{}%
+}
+
+\newlength{\landtagflowdailyboxht}
+\setlength{\landtagflowdailyboxht}{\ht\landtagflowboxdailyreport}
+\addtolength{\landtagflowdailyboxht}{\dp\landtagflowboxdailyreport}
+\newcommand{\landtagflowdailyplaceholder}{%
+  \parbox[c][\landtagflowdailyboxht][c]{\LandtagFlowInnerWd}{}%
+}
+
+\newcommand{\landtagflowpresidinghist}{%
+  \begin{tikzpicture}[x=1mm, y=1mm, baseline=(current bounding box.center)]
+    \pgfmathsetmacro{\xL}{1.8}
+    \pgfmathsetmacro{\xR}{27.8}
+    \pgfmathsetmacro{\yB}{5.0}
+    \pgfmathsetmacro{\yT}{19.0}
+    \draw[line width=0.34pt, -{Stealth[length=1.6mm, width=1.2mm]}] (\xL,\yB) -- (\xL,\yT);
+    \draw[line width=0.34pt, -{Stealth[length=1.6mm, width=1.2mm]}] (\xL,\yB) -- (\xR,\yB);
+    \fill[gray!85!black, sharp corners] (4.2,\yB) rectangle (6.7,15.8);
+    \fill[gray!85!black, sharp corners] (7.6,\yB) rectangle (10.1,13.1);
+    \fill[gray!85!black, sharp corners] (11.0,\yB) rectangle (13.5,10.0);
+    \fill[gray!85!black, sharp corners] (14.4,\yB) rectangle (16.9,7.6);
+    \fill[gray!85!black, sharp corners] (23.2,\yB) rectangle (25.7,6.8);
+    \draw[line width=0.34pt, -{Stealth[length=1.6mm, width=1.2mm]}] (24.45,15.2) -- (24.45,7.3);
+    \ifLandtagFlowHtmlOverlay
+      \ifLandtagFlowTightIcon\else
+        \node[font=\fontsize{6.4}{7.2}\selectfont, align=center, anchor=north, opacity=0] at (14.8,3.0) {Speech\\Segments};
+      \fi
+    \else
+      \node[font=\fontsize{6.4}{7.2}\selectfont, align=center, anchor=north] at (14.8,3.0) {Speech\\Segments};
+    \fi
+    \ifLandtagFlowTightIcon
+      \path[use as bounding box] (\xL,\yB) rectangle (\xR,\yT);
+    \fi
+  \end{tikzpicture}%
+}
+
+\newcommand{\LTFHdrTextHt}{16pt}
+\newcommand{\flowhdr}[1]{%
+  \vspace{3pt}%
+  {\centering
+    \parbox[c][\LTFHdrTextHt][c]{\LandtagFlowTxtWd}{\centering\textbf{#1}}\par
+  }%
+  \vspace{0.5pt}%
+  {\centering\rule{\LandtagFlowCapWd}{0.28pt}\par}%
+  \vspace{1.5pt}%
+}
+\newcommand{\LTFhdrspacer}{%
+  \vspace{3pt}%
+  {\centering\parbox[c][\LTFHdrTextHt][c]{\LandtagFlowTxtWd}{}\par}%
+  \vspace{0.5pt}%
+  \vspace{1.5pt}%
+}
+\newcommand{\LTFcellhdr}[1]{%
+  \ifLandtagFlowHtmlOverlay
+    \LTFhdrspacer
+  \else
+    \flowhdr{#1}%
+  \fi
+}
+
+% Center body material horizontally in the column; pair with surrounding \vfil for vertical center.
+\newcommand{\LTFcellbody}[1]{%
+  \leavevmode\hbox to \LandtagFlowTxtWd{\hfil\makebox[\LandtagFlowTxtWd][c]{#1}\hfil}%
+}
+
+% Mid-box raise for plain \includegraphics / lrbox rasters so \vfil centers them visually.
+% Do not use with TikZ pictures that set baseline=(current bounding box.center); do not wrap minipages.
+\newcommand{\LTFvcframe}[1]{%
+  \begingroup
+  \setbox0=\hbox{#1}%
+  \raisebox{-0.5\dimexpr\ht0+\dp0\relax}{\usebox0}%
+  \endgroup
+}
+
+% \vbox to <rowht> + \vfil: header takes natural height (incl. wrapped titles); body centers below.
+\newcommand{\ParboxCellCode}[3]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{#3}%
+    \vfil
+  }%
+}
+
+% Single boxed PDF raster — every thumbnail uses the same \usebox (avoids per-node size drift).
+\newcommand{\landtagflowshot}{\usebox{\landtagflowshotbox}}
+
+\newcommand{\ParboxCellShot}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\LTFvcframe{\usebox{\landtagflowshotbox}}}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellShotAnnotate}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\LTFvcframe{\usebox{\landtagflowannotatebox}}}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellShotPcbd}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\LTFvcframe{\usebox{\landtagflowpcbdshotbox}}}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellSpeakerId}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowspeakeridstack}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellGrid}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowgrid}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellPage}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowpagelog}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellPageParagraphs}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowpageparagraphs}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellTrim}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowtrimpage}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellCsv}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowcsvicon}%
+    \vfil
+  }%
+}
+
+\newcommand{\ParboxCellOutputs}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vskip 7pt
+    \LTFcellbody{\landtagflowcsviconoutputs}%
+    \vskip 3pt
+    \vfil
+    \LTFcellbody{\LTFvcframe{\usebox{\landtagflowoutputsannotatebox}}}%
+    \vfil
+  }%
+}
+
+% Remove Interruptions: single-page icon with highlighted interruption "( ... )".
+% Coordinate units match \landtagflowpageparagraphs ($pw{\times}ph$ mm box identical).
+\newcommand{\landtagflowinterruptions}{%
+  \begin{tikzpicture}[
+    x=2.35mm,
+    y=2.35mm,
+    baseline=(current bounding box.center),
+    execute at end picture={%
+      \pgfresetboundingbox
+      \path[use as bounding box] (0,0) rectangle (\pw,\ph);
+    },
+  ]
+    \pgfmathsetmacro{\pw}{12.2}
+    \pgfmathsetmacro{\ph}{20.4}
+    \pgfmathsetmacro{\mg}{1.45}
+    \pgfmathsetmacro{\pin}{2.05}
+    \pgfmathsetmacro{\xi}{\mg + \pin}
+    \pgfmathsetmacro{\xr}{\pw - \mg}
+    \pgfmathsetmacro{\xw}{\pw - 2*\mg}
+    \pgfmathsetmacro{\dy}{1.22}
+
+    % Lines (8 total), vertically centered on the page.
+    \pgfmathsetmacro{\iyOne}{0.5*\ph + 3.5*\dy}
+    \pgfmathsetmacro{\iyTwo}{\iyOne - \dy}
+    \pgfmathsetmacro{\iyThree}{\iyTwo - \dy}
+    \pgfmathsetmacro{\iyFour}{\iyThree - \dy}
+    \pgfmathsetmacro{\iyFive}{\iyFour - \dy}
+    \pgfmathsetmacro{\iySix}{\iyFive - \dy}
+    \pgfmathsetmacro{\iySeven}{\iySix - \dy}
+    \pgfmathsetmacro{\iyEight}{\iySeven - \dy}
+
+    % Where "(" appears: halfway through the 4th line. Where ")" appears: near end of 5th.
+    \pgfmathsetmacro{\xOpen}{\mg + 0.50*\xw}
+    \pgfmathsetmacro{\xClose}{\mg + 0.86*\xw}
+    \pgfmathsetmacro{\xParenGap}{0.35}
+
+    % Two strict rectangular highlight boxes (one per line), explicitly axis-aligned.
+    \pgfmathsetmacro{\hlPadY}{0.72}
+    \pgfmathsetmacro{\xTopL}{\xOpen - 0.72}
+    \pgfmathsetmacro{\xTopR}{\xr + 0.04}
+    \pgfmathsetmacro{\xBotL}{\mg - 0.04}
+    \pgfmathsetmacro{\xBotR}{\xClose + 0.72}
+    \pgfmathsetmacro{\yTopU}{\iyFour + \hlPadY}
+    \pgfmathsetmacro{\yTopD}{\iyFour - \hlPadY}
+    \pgfmathsetmacro{\yBotU}{\iyFive + \hlPadY}
+    \pgfmathsetmacro{\yBotD}{\iyFive - \hlPadY}
+
+    % Page outline.
+    \draw[line width=0.34pt, rounded corners=0.6pt] (0,0) rectangle (\pw,\ph);
+
+    % Paragraph lines (single paragraph).
+    % Line 1: indented.
+    \draw[line width=0.32pt] (\xi, \iyOne) -- (\xr, \iyOne);
+    % Lines 2-3: full.
+    \foreach \yy in {\iyTwo,\iyThree} {
+      \draw[line width=0.32pt] (\mg, \yy) -- (\xr, \yy);
+    }
+    % Line 4: split for "(".
+    \draw[line width=0.32pt] (\mg, \iyFour) -- ({\xOpen - \xParenGap}, \iyFour);
+    \node[font=\fontsize{5.4}{5.4}\selectfont, inner sep=0pt, anchor=center] at (\xOpen, \iyFour) {(};
+    \draw[line width=0.32pt] ({\xOpen + \xParenGap}, \iyFour) -- (\xr, \iyFour);
+    % Line 5: split/stop for ")": stop near end of line 5.
+    \draw[line width=0.32pt] (\mg, \iyFive) -- ({\xClose - \xParenGap}, \iyFive);
+    \node[font=\fontsize{5.4}{5.4}\selectfont, inner sep=0pt, anchor=center] at (\xClose, \iyFive) {)};
+    % Lines 6-7: full.
+    \foreach \yy in {\iySix,\iySeven} {
+      \draw[line width=0.32pt] (\mg, \yy) -- (\xr, \yy);
+    }
+    % Line 8: partial.
+    \pgfmathsetmacro{\xLastEnd}{\mg + 0.55*\xw}
+    \draw[line width=0.32pt] (\mg, \iyEight) -- (\xLastEnd, \iyEight);
+
+    % Red highlight (fill only) over interruption spans.
+    \fill[red!32, opacity=0.50] (\xTopL, \yTopU) rectangle (\xTopR, \yTopD);
+    \fill[red!32, opacity=0.50] (\xBotL, \yBotU) rectangle (\xBotR, \yBotD);
+    % Red X marks inside highlighted interruption region.
+    \pgfmathsetmacro{\xTopA}{\xTopL + (1/3)*(\xTopR - \xTopL)}
+    \pgfmathsetmacro{\xTopB}{\xTopL + (2/3)*(\xTopR - \xTopL)}
+    \pgfmathsetmacro{\xBotA}{\xBotL + (1/3)*(\xBotR - \xBotL)}
+    \pgfmathsetmacro{\xBotB}{\xBotL + (2/3)*(\xBotR - \xBotL)}
+    \pgfmathsetmacro{\xRad}{0.42}
+    \pgfmathsetmacro{\yRad}{0.34}
+    \foreach \xm/\ym in {\xTopA/\iyFour,\xTopB/\iyFour,\xBotA/\iyFive,\xBotB/\iyFive} {
+      \draw[red!85!black, line width=0.28mm]
+        ({\xm-\xRad},{\ym+\yRad}) -- ({\xm+\xRad},{\ym-\yRad})
+        ({\xm-\xRad},{\ym-\yRad}) -- ({\xm+\xRad},{\ym+\yRad});
+    }
+  \end{tikzpicture}%
+}
+
+\newcommand{\ParboxCellInterruptions}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowinterruptions}%
+    \vfil
+  }%
+}
+
+\newcommand{\landtagflowautolookup}[1][1.12]{%
+  \begin{tikzpicture}[x=1mm, y=1mm, baseline=(current bounding box.center)]
+    % Scale about origin keeps the stack (anchored on $x=0$) centered horizontally in the bbox.
+    \begin{scope}[scale around={#1:(0,0)}, transform shape]
+    \pgfmathsetmacro{\imgW}{13.0}
+    \pgfmathsetmacro{\imgHalf}{0.5*\imgW}
+    \pgfmathsetmacro{\xC}{0.0}
+    % Rebalanced coordinates so the full stack is centered in the icon.
+    \pgfmathsetmacro{\yText}{9.3}
+    \pgfmathsetmacro{\yImgTop}{4.3}
+    \pgfmathsetmacro{\yImgCenter}{\yImgTop - \imgHalf}
+    % Explicit spacing: large text->arrow gap, then clear arrow->portrait gap.
+    \pgfmathsetmacro{\yArrowStart}{7.5}
+    \ifLandtagFlowHtmlOverlay
+      % Invisible placeholders preserve the stack bbox for HTML overlay alignment.
+      \node[font=\scriptsize, inner sep=0pt, anchor=center, opacity=0] (altext) at (\xC, \yText) {%
+        Meier?\hspace{1.3mm}\raisebox{-0.7ex}{\rule{3.2mm}{3.2mm}}%
+      };
+      \draw[-{Stealth[length=2.4mm, width=1.7mm]}, line width=0.42mm]
+        (\xC, \yArrowStart) -- (\xC, \yImgTop);
+      \node[inner sep=0pt, anchor=center, opacity=0, minimum width=13mm, minimum height=13mm] (alportrait) at (\xC, \yImgCenter) {};
+      \node[below=1.0mm of alportrait, font=\scriptsize, inner sep=0pt, align=center, opacity=0] {%
+        \strut Meier, Karl: SPD%
+      };
+    \else
+      % Center as one unit: text + search-glass together.
+      \node[font=\scriptsize, inner sep=0pt, anchor=center] (altext) at (\xC, \yText) {%
+        Meier?\hspace{1.3mm}\raisebox{-0.7ex}{\includegraphics[width=3.2mm]{\landtagflowsearchglass}}%
+      };
+      % Arrow to top center of portrait
+      \draw[-{Stealth[length=1.7mm, width=1.25mm]}, line width=0.34mm]
+        (\xC, \yArrowStart) -- (\xC, \yImgTop);
+      % Portrait image
+      \node[inner sep=0pt, anchor=center] (alportrait) at (\xC, \yImgCenter) {%
+        \includegraphics[width=13mm]{\landtagflowautolookupportrait}%
+      };
+      % Highlighted label under portrait
+      \node[below=1.0mm of alportrait, font=\scriptsize, inner sep=0pt, align=center] {%
+        \strut Meier, Karl: \textcolor{LTFpartySPD}{SPD}%
+      };
+    \fi
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% Identify Speakers: page+portrait stack with auto-lookup (former s9a) underneath.
+\newcommand{\landtagflowspeakeridstack}{%
+  \centering
+  \begin{minipage}[c]{34.2mm}%
+    \centering
+    \landtagflowspeakerid\\[-5mm]
+    \landtagflowautolookup[0.90]%
+  \end{minipage}%
+}
+
+\newcommand{\ParboxCellAutoLookup}[2]{%
+  \vbox to #1 {\hsize=\LandtagFlowTxtWd
+    \scriptsize
+    \setlength{\parskip}{0pt}%
+    \setlength{\parindent}{0pt}%
+    \LTFcellhdr{#2}%
+    \vfil
+    \LTFcellbody{\landtagflowautolookup}%
+    \vfil
+  }%
+}
+
+% Portrait cells with tiny gutters so “pages” don’t touch.
+\newcommand{\landtagflowgrid}{%
+  \begin{tikzpicture}[x=1.48mm, y=1.48mm, baseline=(current bounding box.center)]
+      \pgfmathsetmacro{\cellW}{3.4}
+      \pgfmathsetmacro{\cellH}{5.45}
+      \pgfmathsetmacro{\gx}{0.36}
+      \pgfmathsetmacro{\gy}{0.36}
+      \pgfmathsetmacro{\stepX}{\cellW + \gx}
+      \pgfmathsetmacro{\stepY}{\cellH + \gy}
+      \foreach \cx in {0,...,4} {
+        \foreach \cy in {0,...,4} {
+          \pgfmathsetmacro{\xlo}{\cx*\stepX}%
+          \pgfmathsetmacro{\ytop}{-\cy*\stepY}%
+          \pgfmathsetmacro{\xhi}{\xlo + \cellW}%
+          \pgfmathsetmacro{\ybot}{\ytop - \cellH}%
+          \draw[line width=0.22pt, sharp corners, line join=miter, line cap=rect]
+            (\xlo, \ytop) rectangle (\xhi, \ybot);
+        }
+      }
+      \foreach \idx in {1,20,21,22,23,24,25} {
+        \pgfmathtruncatemacro{\cy}{floor((\idx-1)/5)}%
+        \pgfmathtruncatemacro{\cx}{mod(\idx-1,5)}%
+        \pgfmathsetmacro{\xm}{\cx*\stepX + 0.5*\cellW}%
+        \pgfmathsetmacro{\ym}{-\cy*\stepY - 0.5*\cellH}%
+        \pgfmathsetmacro{\rx}{0.33*\cellW}%
+        \pgfmathsetmacro{\ry}{0.33*\cellH}%
+        \draw[red!85!black, line width=0.32mm]
+          ({\xm-\rx},{\ym+\ry}) -- ({\xm+\rx},{\ym-\ry})
+          ({\xm-\rx},{\ym-\ry}) -- ({\xm+\rx},{\ym+\ry});
+      }
+  \end{tikzpicture}%
+}
+
+\definecolor{LTFparaRed}{RGB}{255,218,218}
+\definecolor{LTFparaYellow}{RGB}{255,252,210}
+\definecolor{LTFspeechBlue}{RGB}{205,222,250}
+\definecolor{LTFparaGreen}{RGB}{215,245,220}
+\definecolor{LTFpageParaBlue}{RGB}{52,108,190}
+
+% One page (same pw/ph as \landtagflowpagelog): real paragraphs; footer pinned low;
+% header 0–25% / 75–100%; footer 0–60% / 80–100%; light strike marks (sparse).
+\newcommand{\landtagflowtrimpage}{%
+  % Strikes extend outside the page rectangle; reset bbox at end so TeX height / baseline.center
+  % match the page only (avoids vertical drift in the cell without fragile baseline macros).
+  \begin{tikzpicture}[
+      x=2.05mm,
+      y=2.05mm,
+      baseline=(current bounding box.center),
+      execute at end picture={%
+        \pgfresetboundingbox
+        \path[use as bounding box] (0,0) rectangle (\pw,\ph);
+      },
+    ]
+      \pgfmathsetmacro{\pw}{12.2}
+      \pgfmathsetmacro{\ph}{20.4}
+      \pgfmathsetmacro{\mg}{1.45}
+      \pgfmathsetmacro{\pin}{2.12}
+      \pgfmathsetmacro{\dy}{1.23}
+      \pgfmathsetmacro{\gpara}{0.46}
+      \pgfmathsetmacro{\xw}{\pw - 2*\mg}
+      \pgfmathsetmacro{\xr}{\pw - \mg}
+      \pgfmathsetmacro{\xi}{\mg + \pin}
+      % Footer rule sits just inside bottom margin; extra gap above footer and below header band.
+      \pgfmathsetmacro{\yFt}{\mg + 0.38}
+      \pgfmathsetmacro{\gapFt}{0.92}
+      \pgfmathsetmacro{\hdrGap}{1.08}
+      \pgfmathsetmacro{\yBot}{\yFt + \gapFt}
+      % Para 1 = 7 lines + gap + para 2 = 6 lines (no closing partial above footer) → 12·dy + gpara.
+      \pgfmathsetmacro{\yTop}{\yBot + 12*\dy + \gpara}
+      \pgfmathsetmacro{\yHdr}{\yTop + \hdrGap}
+      % Near-square extent (~2× prior size) so strikes stay legible when the figure is scaled down.
+      \pgfmathsetmacro{\mkRx}{0.52}
+      \pgfmathsetmacro{\mkRy}{0.48}
+      % Para 2 starts after para 1 (7 lines) + gap.
+      \pgfmathsetmacro{\yPtwo}{\yTop - 7*\dy - \gpara}
+      \draw[line width=0.28pt, rounded corners=0.6pt] (0,0) rectangle (\pw,\ph);
+      % Paragraph 1: indented first line; flush-left block lines; short closing line.
+      \draw[line width=0.26pt] (\xi, \yTop) -- (\xr, \yTop);
+      \foreach \k in {1,...,5} {
+        \pgfmathsetmacro{\yy}{\yTop - \k*\dy}%
+        \draw[line width=0.26pt] (\mg, \yy) -- (\xr, \yy);
+      }
+      \draw[line width=0.26pt] (\mg, {\yTop - 6*\dy}) -- ({\mg + 0.53*\xw}, {\yTop - 6*\dy});
+      % Paragraph 2: indented opener + five full lines (no short final line above footer).
+      \draw[line width=0.26pt] (\xi, \yPtwo) -- (\xr, \yPtwo);
+      \foreach \k in {1,...,5} {
+        \pgfmathsetmacro{\yy}{\yPtwo - \k*\dy}%
+        \draw[line width=0.26pt] (\mg, \yy) -- (\xr, \yy);
+      }
+      % Header / footer stubs (fractions of inner width \xw).
+      \draw[line width=0.26pt] (\mg, \yHdr) -- ({\mg + 0.25*\xw}, \yHdr);
+      \draw[line width=0.26pt] ({\mg + 0.75*\xw}, \yHdr) -- (\xr, \yHdr);
+      \draw[line width=0.26pt] (\mg, \yFt) -- ({\mg + 0.60*\xw}, \yFt);
+      \draw[line width=0.26pt] ({\mg + 0.80*\xw}, \yFt) -- (\xr, \yFt);
+      % Strike marks: thin/small; one per header stub; two on long footer stub; one on short footer stub.
+      \pgfmathsetmacro{\xhL}{\mg + 0.125*\xw}
+      \pgfmathsetmacro{\xhR}{\mg + 0.875*\xw}
+      \foreach \xm/\yy in {\xhL/\yHdr,\xhR/\yHdr} {
+        \draw[red!85!black, line width=0.28mm]
+          ({\xm-\mkRx},{\yy+\mkRy}) -- ({\xm+\mkRx},{\yy-\mkRy})
+          ({\xm-\mkRx},{\yy-\mkRy}) -- ({\xm+\mkRx},{\yy+\mkRy});
+      }
+      \foreach \t in {0.38, 0.72} {
+        \pgfmathsetmacro{\xm}{\mg + \t*0.60*\xw}%
+        \draw[red!85!black, line width=0.28mm]
+          ({\xm-\mkRx},{\yFt+\mkRy}) -- ({\xm+\mkRx},{\yFt-\mkRy})
+          ({\xm-\mkRx},{\yFt-\mkRy}) -- ({\xm+\mkRx},{\yFt+\mkRy});
+      }
+      \pgfmathsetmacro{\xfR}{\mg + 0.90*\xw}
+      \draw[red!85!black, line width=0.28mm]
+        ({\xfR-\mkRx},{\yFt+\mkRy}) -- ({\xfR+\mkRx},{\yFt-\mkRy})
+        ({\xfR-\mkRx},{\yFt-\mkRy}) -- ({\xfR+\mkRx},{\yFt+\mkRy});
+  \end{tikzpicture}%
+}
+
+% Identify Speakers: one tinted page (6 lines), bold name + red oval, parabolic arrow to portrait + label.
+\newcommand{\landtagflowspeakerid}{%
+  \begin{tikzpicture}[x=1mm, y=1mm, baseline=(current bounding box.center)]
+    \begin{scope}
+      \pgfmathsetmacro{\colW}{34.2}
+      \pgfmathsetmacro{\pw}{12.5}
+      \pgfmathsetmacro{\ph}{17.0}
+      \pgfmathsetmacro{\mg}{1.4}
+      \pgfmathsetmacro{\pin}{2.05}
+      \pgfmathsetmacro{\dy}{1.42}
+      \pgfmathsetmacro{\xw}{\pw - 2*\mg}
+      \pgfmathsetmacro{\xrR}{\pw - \mg}
+      \pgfmathsetmacro{\xiR}{\mg + \pin}
+      \pgfmathsetmacro{\xPageL}{0.5*(\colW - \pw)}
+      \pgfmathsetmacro{\yPb}{24.0}
+      \pgfmathsetmacro{\yLone}{\yPb + \ph/2 + 2.5*\dy}
+      \pgfmathsetmacro{\xMid}{\xiR + 0.5*(\xrR - \xiR)}
+      \pgfmathsetmacro{\xPageXi}{\xPageL + \xiR}
+      \pgfmathsetmacro{\xPageMid}{\xPageL + \xMid}
+      \pgfmathsetmacro{\xPageXr}{\xPageL + \xrR}
+      \pgfmathsetmacro{\ellCx}{\xPageL + (\xiR + \xMid)/2}
+      \pgfmathsetmacro{\ellRx}{(\xMid - \xiR)/2 + 0.48}
+      \pgfmathsetmacro{\ellRy}{0.98}
+      \pgfmathsetmacro{\gapPgPort}{3.55}
+      \pgfmathsetmacro{\portraitHalf}{6.5}
+      \pgfmathsetmacro{\portraitTop}{\yPb - \gapPgPort}
+      \pgfmathsetmacro{\portraitCy}{\portraitTop - \portraitHalf + 2.00}
+      \pgfmathsetmacro{\yLsix}{\yLone - 5*\dy}
+      \ifLandtagFlowParabolaOnly\else
+      % Green tint only behind the six body lines (not whole page)
+      \fill[LTFparaGreen, opacity=0.62, rounded corners=0.55pt]
+        ({\xPageL + \mg - 0.24}, {\yLsix - 0.22}) rectangle ({\xPageL + \xrR + 0.24}, {\yLone + 0.22});
+      \draw[line width=0.28pt, rounded corners=0.85pt] (\xPageL, \yPb) rectangle ({\xPageL + \pw}, {\yPb + \ph});
+      % Line 1: thickened first half for extra “bold text” feel
+      \draw[line width=1.12pt] (\xPageXi, \yLone) -- (\xPageMid, \yLone);
+      \draw[line width=0.26pt] (\xPageMid, \yLone) -- (\xPageXr, \yLone);
+      \foreach \k in {1,...,4} {
+        \pgfmathsetmacro{\yy}{\yLone - \k*\dy}%
+        \draw[line width=0.26pt] ({\xPageL + \mg}, \yy) -- ({\xPageL + \xrR}, \yy);
+      }
+      \draw[line width=0.26pt] ({\xPageL + \mg}, \yLsix) -- ({\xPageL + \mg + 0.5*\xw}, \yLsix);
+      % Red oval around bold segment (rounder: larger minor axis)
+      \draw[red!82!black, line width=0.32pt] (\ellCx, \yLone) ellipse ({\ellRx} and {\ellRy});
+      \fi
+    \ifLandtagFlowParabolaOnly
+      \pgfmathsetmacro{\imgWmm}{13}
+      \pgfmathsetmacro{\imgHalfW}{\imgWmm/2}
+      \pgfmathsetmacro{\portraitCx}{\colW/2 - 2.2}
+      \pgfmathsetmacro{\imgLeftX}{\portraitCx - \imgHalfW}
+      \pgfmathsetmacro{\arrSx}{\xPageL - 1.15}
+      \pgfmathsetmacro{\arrSy}{\yLone}
+      \pgfmathsetmacro{\parApexX}{min(\arrSx,\imgLeftX) - 3.6}
+      \pgfmathsetmacro{\parCtrlX}{2*\parApexX - \arrSx/2 - \imgLeftX/2}
+      \pgfmathsetmacro{\parCtrlYTop}{\arrSy - 0.62}
+      \pgfmathsetmacro{\parCtrlYBot}{\portraitCy + 0.62}
+      \coordinate (ltfImgLeftMid) at (\imgLeftX, \portraitCy);
+      \coordinate (ltfArrStart) at (\arrSx, \arrSy);
+      \draw[-{Stealth[length=1.85mm, width=1.35mm]}, line width=0.26mm, shorten >=0pt]
+        (ltfArrStart)
+        .. controls ({\parCtrlX}, {\parCtrlYTop}) and ({\parCtrlX}, {\parCtrlYBot}) .. (ltfImgLeftMid);
+      \path[use as bounding box]
+        ({\parApexX - 0.35}, {\portraitCy - 1.2})
+        rectangle ({\imgLeftX + 0.35}, {\arrSy + 1.2});
+    \else
+    % Portrait raster: anchor=center so the node center matches the bitmap; caption is a separate node.
+    \pgfmathsetmacro{\imgWmm}{13}
+    \pgfmathsetmacro{\imgHalfW}{\imgWmm/2}
+    \pgfmathsetmacro{\portraitCx}{\colW/2 - 2.2}
+    \pgfmathsetmacro{\imgLeftX}{\portraitCx - \imgHalfW}
+    \ifLandtagFlowHtmlOverlay
+      \node[inner sep=0pt, anchor=center, opacity=0, minimum width=13mm, minimum height=13mm] (ltfportrait) at (\portraitCx, \portraitCy) {};
+    \else
+      \node[inner sep=0pt, anchor=center] (ltfportrait) at (\portraitCx, \portraitCy) {%
+        \includegraphics[width=13mm]{\landtagflowspeakerportrait}%
+      };
+    \fi
+      % Parabola ends at the left midpoint of the *image* (13mm box), not a loose node anchor.
+      \coordinate (ltfImgLeftMid) at (\imgLeftX, \portraitCy);
+      % Same y as the speech line / oval, but start x left of the page frame (not at the oval).
+      \pgfmathsetmacro{\arrSx}{\xPageL - 1.15}
+      \pgfmathsetmacro{\arrSy}{\yLone}
+      \pgfmathsetmacro{\arrEx}{\imgLeftX}
+      \pgfmathsetmacro{\arrEy}{\portraitCy}
+      % Flatter apex than the old strict quadratic arc: keep the bend broad with split controls.
+      \pgfmathsetmacro{\parMidY}{(\arrSy + \arrEy)/2}
+      \pgfmathsetmacro{\parApexX}{min(\arrSx,\arrEx) - 3.6}
+      \pgfmathsetmacro{\parCtrlX}{2*\parApexX - \arrSx/2 - \arrEx/2}
+      \pgfmathsetmacro{\parCtrlYTop}{\arrSy - 0.62}
+      \pgfmathsetmacro{\parCtrlYBot}{\arrEy + 0.62}
+      \coordinate (ltfArrStart) at (\arrSx, \arrSy);
+      \ifLandtagFlowHtmlOverlay\else
+      \draw[-{Stealth[length=1.85mm, width=1.35mm]}, line width=0.26mm, shorten >=0pt]
+        (ltfArrStart)
+        .. controls ({\parCtrlX}, {\parCtrlYTop}) and ({\parCtrlX}, {\parCtrlYBot}) .. (ltfImgLeftMid);
+      \fi
+      % Mirror the parabola apex on the right so the block centers in the cell.
+      \ifLandtagFlowTightIcon
+        % Web export: bbox page + portrait only; parabola sticks out left and must not shift centering.
+        \path[use as bounding box]
+          (\xPageL, {\portraitCy - \portraitHalf}) rectangle ({\portraitCx + 6.5}, {\yPb + \ph + 0.5});
+      \else
+        \path[use as bounding box]
+          ({\parApexX - 0.3}, 0)
+          rectangle ({2*\colW/2 - \parApexX + 0.3}, {\yPb + \ph + 0.8});
+      \fi
+    \fi
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% Two pages: P1 = red / yellow / blue paragraphs; P2 = blue (cont.) then green (2nd para).
+\newcommand{\landtagflowpagelog}{%
+  \begin{tikzpicture}[x=1.22mm, y=1.22mm, baseline=(current bounding box.center)]
+      \pgfmathsetmacro{\pw}{12.2}
+      \pgfmathsetmacro{\ph}{20.4}
+      \pgfmathsetmacro{\mg}{1.45}
+      \pgfmathsetmacro{\inx}{3.45}
+      \pgfmathsetmacro{\dy}{1.22}
+      \pgfmathsetmacro{\gpara}{0.46}
+      \pgfmathsetmacro{\gap}{2.0}
+      \pgfmathsetmacro{\yt}{\ph - \mg}
+      \pgfmathsetmacro{\xw}{\pw - 2*\mg}
+      \pgfmathsetmacro{\bx}{\pw + \gap}
+      \pgfmathsetmacro{\bxR}{\bx + \mg}
+      \pgfmathsetmacro{\bxRm}{\bx + \pw - \mg}
+      % Page A: para1 (2 full + half); para2 yellow indented + 5 lines; para3 blue indent + 4
+      \pgfmathsetmacro{\nYellow}{5}
+      \pgfmathsetmacro{\yPtwoA}{\yt - 3*\dy - \gpara}
+      \pgfmathsetmacro{\yPthrA}{\yPtwoA - (\nYellow - 1)*\dy - \gpara - \dy}
+      \pgfmathsetmacro{\yYellowBot}{\yPtwoA - (\nYellow - 1)*\dy}
+      \draw[line width=0.28pt, rounded corners=0.6pt] (0,0) rectangle (\pw,\ph);
+      \fill[LTFparaRed, opacity=0.72] (\mg, {\yt - 3*\dy - 0.1}) rectangle ({\pw - \mg}, {\yt + 0.12});
+      \fill[LTFparaYellow, opacity=0.78] (\mg, {\yYellowBot - 0.12}) rectangle ({\pw - \mg}, {\yPtwoA + 0.12});
+      \fill[LTFspeechBlue, opacity=0.62] (\mg, {\yPthrA - 4*\dy - 0.12}) rectangle ({\pw - \mg}, {\yPthrA + 0.12});
+      \draw[line width=0.26pt] (\mg, \yt) -- ({\pw - \mg}, \yt);
+      \draw[line width=0.26pt] (\mg, {\yt - \dy}) -- ({\pw - \mg}, {\yt - \dy});
+      \draw[line width=0.26pt] (\mg, {\yt - 2*\dy}) -- ({\mg + 0.5*\xw}, {\yt - 2*\dy});
+      \draw[line width=0.26pt] (\inx, \yPtwoA) -- ({\pw - \mg}, \yPtwoA);
+      \foreach \ln in {1,...,4} {
+        \pgfmathsetmacro{\yy}{\yPtwoA - \ln*\dy}%
+        \draw[line width=0.26pt] (\mg, \yy) -- ({\pw - \mg}, \yy);
+      }
+      \draw[line width=0.26pt] (\inx, \yPthrA) -- ({\pw - \mg}, \yPthrA);
+      \draw[line width=0.26pt] (\mg, {\yPthrA - \dy}) -- ({\pw - \mg}, {\yPthrA - \dy});
+      \draw[line width=0.26pt] (\mg, {\yPthrA - 2*\dy}) -- ({\pw - \mg}, {\yPthrA - 2*\dy});
+      \draw[line width=0.26pt] (\mg, {\yPthrA - 3*\dy}) -- ({\pw - \mg}, {\yPthrA - 3*\dy});
+      \draw[line width=0.26pt] (\mg, {\yPthrA - 4*\dy}) -- ({\pw - \mg}, {\yPthrA - 4*\dy});
+      % Page B: blue = first para (3 full + half); green = second para only (indent + 6 body lines)
+      \pgfmathsetmacro{\ytB}{\yt}
+      \pgfmathsetmacro{\yBparaTwo}{\ytB - 3*\dy - \gpara - \dy}
+      \pgfmathsetmacro{\nGreenBody}{6}
+      \pgfmathsetmacro{\yGreenBot}{\yBparaTwo - \nGreenBody*\dy}
+      \draw[line width=0.28pt, rounded corners=0.6pt] (\bx,0) -- ({\bx + \pw},0) -- ({\bx + \pw},\ph) -- (\bx,\ph) -- cycle;
+      \fill[LTFspeechBlue, opacity=0.62] (\bxR, {\ytB - 3*\dy - 0.1}) rectangle (\bxRm, {\ytB + 0.12});
+      \fill[LTFparaGreen, opacity=0.72] (\bxR, {\yGreenBot - 0.12}) rectangle (\bxRm, {\yBparaTwo + 0.12});
+      \draw[line width=0.26pt] (\bxR, \ytB) -- (\bxRm, \ytB);
+      \draw[line width=0.26pt] (\bxR, {\ytB - \dy}) -- (\bxRm, {\ytB - \dy});
+      \draw[line width=0.26pt] (\bxR, {\ytB - 2*\dy}) -- (\bxRm, {\ytB - 2*\dy});
+      \draw[line width=0.26pt] (\bxR, {\ytB - 3*\dy}) -- ({\bxR + 0.5*\xw}, {\ytB - 3*\dy});
+      \draw[line width=0.26pt] ({\bx + \inx}, \yBparaTwo) -- (\bxRm, \yBparaTwo);
+      \foreach \ln in {1,...,6} {
+        \pgfmathsetmacro{\yy}{\yBparaTwo - \ln*\dy}%
+        \draw[line width=0.26pt] (\bxR, \yy) -- (\bxRm, \yy);
+      }
+  \end{tikzpicture}%
+}
+
+% Page $\rightarrow$ Paragraphs: single page, three paragraph blocks with tight blue outlines (sharp rects).
+% Larger unit scale vs.\ other page mocks — stays bbox-reset + \LTFcellbody-centered in the row cell.
+\newcommand{\landtagflowpageparagraphs}{%
+  \begin{tikzpicture}[
+    x=2.35mm,
+    y=2.35mm,
+    baseline=(current bounding box.center),
+    execute at end picture={%
+      \pgfresetboundingbox
+      \path[use as bounding box] (0,0) rectangle (\pw,\ph);
+    },
+  ]
+    \pgfmathsetmacro{\pw}{12.2}
+    \pgfmathsetmacro{\ph}{20.4}
+    \pgfmathsetmacro{\mg}{1.45}
+    \pgfmathsetmacro{\pin}{2.08}
+    \pgfmathsetmacro{\dy}{1.22}
+    \pgfmathsetmacro{\gpara}{0.46}
+    \pgfmathsetmacro{\xw}{\pw - 2*\mg}
+    \pgfmathsetmacro{\xr}{\pw - \mg}
+    \pgfmathsetmacro{\xi}{\mg + \pin}
+    \pgfmathsetmacro{\vpad}{0.48}
+    \pgfmathsetmacro{\hpad}{0.40}
+    % 14 lines + 2 gaps; vertical midpoint of block at ph/2.
+    \pgfmathsetmacro{\yZero}{0.5*\ph + 0.5*(13*\dy + 2*\gpara)}
+    \pgfmathsetmacro{\yTwo}{\yZero - 4*\dy - \gpara}
+    \pgfmathsetmacro{\yThr}{\yZero - 11*\dy - 2*\gpara}
+    \draw[line width=0.34pt, rounded corners=0.6pt] (0,0) rectangle (\pw,\ph);
+    % Blue outlines first (behind text strokes).
+    \draw[LTFpageParaBlue, line width=0.55pt, sharp corners, line join=miter, line cap=rect]
+      ({\mg-\hpad}, {\yZero+\vpad}) rectangle ({\xr+\hpad}, {\yZero-3*\dy-\vpad});
+    \draw[LTFpageParaBlue, line width=0.42pt, sharp corners, line join=miter, line cap=rect]
+      ({\mg-\hpad}, {\yTwo+\vpad}) rectangle ({\xr+\hpad}, {\yTwo-6*\dy-\vpad});
+    \draw[LTFpageParaBlue, line width=0.42pt, sharp corners, line join=miter, line cap=rect]
+      ({\mg-\hpad}, {\yThr+\vpad}) rectangle ({\xr+\hpad}, {\yThr-2*\dy-\vpad});
+    % Paragraph 1: three full lines + short third.
+    \draw[line width=0.32pt] (\mg, \yZero) -- (\xr, \yZero);
+    \draw[line width=0.32pt] (\mg, {\yZero-\dy}) -- (\xr, {\yZero-\dy});
+    \draw[line width=0.32pt] (\mg, {\yZero-2*\dy}) -- (\xr, {\yZero-2*\dy});
+    \draw[line width=0.32pt] (\mg, {\yZero-3*\dy}) -- ({\mg+\xw/3}, {\yZero-3*\dy});
+    % Paragraph 2: indent + five full + three-quarter line.
+    \draw[line width=0.32pt] (\xi, \yTwo) -- (\xr, \yTwo);
+    \foreach \k in {1,...,5} {
+      \pgfmathsetmacro{\yy}{\yTwo-\k*\dy}%
+      \draw[line width=0.32pt] (\mg, \yy) -- (\xr, \yy);
+    }
+    \draw[line width=0.32pt] (\mg, {\yTwo-6*\dy}) -- ({\mg+0.75*\xw}, {\yTwo-6*\dy});
+    % Paragraph 3: indent + two full lines.
+    \draw[line width=0.32pt] (\xi, \yThr) -- (\xr, \yThr);
+    \draw[line width=0.32pt] (\mg, {\yThr-\dy}) -- (\xr, {\yThr-\dy});
+    \draw[line width=0.32pt] (\mg, {\yThr-2*\dy}) -- (\xr, {\yThr-2*\dy});
+  \end{tikzpicture}%
+}
+
+% Save Data: mock CSV table with black grid, gray text strokes, and continuation ellipses.
+\newcommand{\landtagflowcsvicon}{%
+  \begin{tikzpicture}[
+    x=1.90mm,
+    y=1.80mm,
+    baseline=(current bounding box.center),
+    execute at end picture={%
+      \pgfresetboundingbox
+      % Tight bbox so centering reflects table + right/bottom continuation dots.
+      \path[use as bounding box] (\xL,{\yB - 2.30}) rectangle ({\xR + 2.45},\yT);
+    },
+  ]
+    \pgfmathsetmacro{\pw}{12.2}
+    \pgfmathsetmacro{\ph}{20.4}
+    \pgfmathsetmacro{\mg}{1.20}
+    \pgfmathsetmacro{\xL}{0.25}
+    \pgfmathsetmacro{\xR}{\pw - 0.65}
+    \pgfmathsetmacro{\yB}{\mg + 3.85}
+    \pgfmathsetmacro{\yT}{\ph - \mg - 3.85}
+    \pgfmathsetmacro{\tw}{\xR - \xL}
+    \pgfmathsetmacro{\th}{\yT - \yB}
+    \pgfmathsetmacro{\nCols}{6}
+    \pgfmathsetmacro{\nRows}{7}
+    \pgfmathsetmacro{\cw}{\tw/\nCols}
+    \pgfmathsetmacro{\rh}{\th/\nRows}
+    \draw[line width=0.38pt, sharp corners, line join=miter, line cap=rect] (\xL,\yB) rectangle (\xR,\yT);
+    \foreach \c in {1,2,3,4,5} {
+      \draw[line width=0.34pt, line join=miter, line cap=rect] ({\xL + \c*\cw}, \yB) -- ({\xL + \c*\cw}, \yT);
+    }
+    \foreach \r in {1,2,3,4,5,6} {
+      \draw[line width=0.34pt, line join=miter, line cap=rect] (\xL, {\yB + \r*\rh}) -- (\xR, {\yB + \r*\rh});
+    }
+    % Mock cell text as gray lines.
+    \foreach \row in {0,1,2,3,4,5,6} {
+      \foreach \col/\frac in {0/0.64,1/0.56,2/0.61,3/0.52,4/0.59,5/0.54} {
+        \pgfmathsetmacro{\xCell}{\xL + \col*\cw}
+        \pgfmathsetmacro{\yCell}{\yT - (\row+1)*\rh}
+        \pgfmathsetmacro{\xTxtL}{\xCell + 0.16*\cw}
+        \pgfmathsetmacro{\xTxtR}{\xTxtL + \frac*0.68*\cw}
+        \pgfmathsetmacro{\yTxt}{\yCell + 0.52*\rh}
+        \draw[gray!60!black, line width=0.26pt] (\xTxtL,\yTxt) -- (\xTxtR,\yTxt);
+      }
+    }
+    % Continuation marks: medium dots, clearly separated, with visible gap from table.
+    \foreach \xd in {0.52,1.34,2.16} {
+      \fill[gray!30!black] ({\xR + \xd}, {0.5*(\yB+\yT)}) circle[radius=0.22];
+    }
+    \foreach \yd in {0.00,0.58,1.16} {
+      \fill[gray!30!black] ({0.5*(\xL+\xR)}, {\yB - 0.80 - \yd}) circle[radius=0.22];
+    }
+  \end{tikzpicture}%
+}
+
+% Outputs cell: compact spreadsheet (no vertical ellipsis). Sized in TikZ units only —
+% \resizebox on TikZ mis-measures the bbox and scales the drawing up, not down.
+\newcommand{\landtagflowcsviconoutputs}{%
+  \begin{tikzpicture}[
+    x=1.52mm,
+    y=1.42mm,
+    baseline=(current bounding box.center),
+    execute at end picture={%
+      \pgfresetboundingbox
+      \path[use as bounding box] (\xL,\yB) rectangle ({\xR + 2.55},\yT);
+    },
+  ]
+    \pgfmathsetmacro{\pw}{12.4}
+    \pgfmathsetmacro{\ph}{16.0}
+    \pgfmathsetmacro{\mg}{0.78}
+    \pgfmathsetmacro{\xL}{0.28}
+    \pgfmathsetmacro{\xR}{\pw - 0.62}
+    \pgfmathsetmacro{\yB}{\mg + 2.30}
+    \pgfmathsetmacro{\yT}{\ph - \mg - 2.30}
+    \pgfmathsetmacro{\tw}{\xR - \xL}
+    \pgfmathsetmacro{\th}{\yT - \yB}
+    \pgfmathsetmacro{\nCols}{6}
+    \pgfmathsetmacro{\nRows}{5}
+    \pgfmathsetmacro{\cw}{\tw/\nCols}
+    \pgfmathsetmacro{\rh}{\th/\nRows}
+    \draw[line width=0.38pt, sharp corners, line join=miter, line cap=rect] (\xL,\yB) rectangle (\xR,\yT);
+    \foreach \c in {1,2,3,4,5} {
+      \draw[line width=0.34pt, line join=miter, line cap=rect] ({\xL + \c*\cw}, \yB) -- ({\xL + \c*\cw}, \yT);
+    }
+    \foreach \r in {1,2,3,4} {
+      \draw[line width=0.34pt, line join=miter, line cap=rect] (\xL, {\yB + \r*\rh}) -- (\xR, {\yB + \r*\rh});
+    }
+    \foreach \row in {0,1,2,3,4} {
+      \foreach \col/\frac in {0/0.64,1/0.56,2/0.61,3/0.52,4/0.59,5/0.54} {
+        \pgfmathsetmacro{\xCell}{\xL + \col*\cw}
+        \pgfmathsetmacro{\yCell}{\yT - (\row+1)*\rh}
+        \pgfmathsetmacro{\xTxtL}{\xCell + 0.16*\cw}
+        \pgfmathsetmacro{\xTxtR}{\xTxtL + \frac*0.68*\cw}
+        \pgfmathsetmacro{\yTxt}{\yCell + 0.52*\rh}
+        \draw[gray!60!black, line width=0.26pt] (\xTxtL,\yTxt) -- (\xTxtR,\yTxt);
+      }
+    }
+    \foreach \xd in {0.60,1.52,2.44} {
+      \fill[gray!30!black] ({\xR + \xd}, {0.5*(\yB+\yT)}) circle[radius=0.22];
+    }
+  \end{tikzpicture}%
+}
+
+\begin{center}
+\scalebox{\LandtagFlowFigureScale}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  arr/.style={-{Stealth[length=1.8mm]}, thick, shorten <=0.5pt, shorten >=0.5pt},
+  arrloop/.style={-{Stealth[length=1.8mm]}, thick, dashed, shorten <=0.5pt, shorten >=0.5pt},
+  flowstep/.style={
+    draw,
+    fill=white,
+    rounded corners=2pt,
+    inner sep=0.5pt,
+    outer sep=0pt,
+    minimum width=\dimexpr\LandtagFlowTxtWd+4pt\relax,
+    align=center,
+    anchor=center,
+  },
+]
+\pgfdeclarelayer{bg}
+\pgfsetlayers{bg,main}
+
+% 6×2 layout:
+% Row 1: Scrape → State Params → Remove Titles → Remove Header/Footer → PCBD → Column→Para.
+% Row 2: Text→Speeches → Interruptions → Identify Speakers → Presiding Officer → Daily Report → Outputs
+\matrix (M) [
+  matrix anchor=north west,
+  column sep=\LTFMatrixColSep,
+  row sep=\LTFMatrixRowSep,
+  ampersand replacement=\&,
+]
+{
+  \node (s1) [flowstep] {\ParboxCellCode{\LTFRowOneHt}{Scrape Speeches}{%
+    \ifLandtagFlowHtmlOverlay\usebox{\landtagflowboxscrapehtml}\else\usebox{\landtagflowboxscrape}\fi
+  }}; \&
+  \node (s2) [flowstep] {\ParboxCellCode{\LTFRowTwoHt}{State \\ Parameters}{%
+    \ifLandtagFlowHtmlOverlay\landtagflowjsonplaceholder\else\usebox{\landtagflowboxjson}\fi
+  }}; \&
+  \node (s3) [flowstep] {\ParboxCellGrid{\LTFRowThreeHt}{Remove Title Page \\ and Appendices}}; \&
+  \node (s4) [flowstep] {\ParboxCellTrim{\LTFRowFourHt}{Remove Header/Footer}}; \&
+  \node (s5) [flowstep] {\ParboxCellShotPcbd{\LTFRowOneHt}{Columns (PCBD)}}; \&
+  \node (s6) [flowstep] {\ParboxCellPageParagraphs{\LTFRowTwoHt}{Column $\rightarrow$ Para.}}; \\
+  \node (s7) [flowstep] {\ParboxCellPage{\LTFRowFourHt}{Text $\rightarrow$ Speeches}}; \&
+  \node (s8) [flowstep] {\ParboxCellInterruptions{\LTFRowThreeHt}{Remove \\ Interruptions}}; \&
+  \node (s9) [flowstep] {\ParboxCellSpeakerId{\LTFSpanNineHt}{Identify Speakers}}; \&
+  \node (s9b) [flowstep] {\ParboxCellCode{\LTFSpanTenHt}{Identify \\ Presiding Officer}{\landtagflowpresidinghist}}; \&
+  \node (s10) [flowstep] {\ParboxCellCode{\LTFSpanTenHt}{Daily Report}{%
+    \ifLandtagFlowHtmlOverlay\landtagflowdailyplaceholder\else\usebox{\landtagflowboxdailyreport}\fi
+  }}; \&
+  \node (s11a) [flowstep] {\ParboxCellOutputs{\LTFSpanElevenHt}{Outputs}}; \\
+};
+% Commented out for 6×2 slide layout (12 cells):
+% \node (s9a) [flowstep] {\ParboxCellAutoLookup{\LTFSpanNineHt}{Auto Lookup for \\ Unknown Speakers}};
+% \node (s11b) [flowstep] {\ParboxCellShotAnnotate{\LTFSpanTenHt}{Output: \\ Annotated PDF}};
+
+% Output container (around data output).
+\coordinate (outNW) at ($(s11a.north west)+(-2.2mm,2.1mm)$);
+\coordinate (outSE) at ($(s11a.south east)+(2.2mm,-2.1mm)$);
+\begin{pgfonlayer}{bg}
+\draw[
+  draw=black,
+  rounded corners=2pt,
+  fill=LTFparaGreen,
+  fill opacity=0.55
+] (outNW) rectangle (outSE);
+\end{pgfonlayer}
+
+% Row 1: left to right.
+\draw[arr] (s1.east) -- (s2.west);
+\draw[arr] (s2.east) -- (s3.west);
+\draw[arr] (s3.east) -- (s4.west);
+\draw[arr] (s4.east) -- (s5.west);
+\draw[arr] (s5.east) -- (s6.west);
+
+% Row 2: left to right.
+\draw[arr] (s7.east) -- (s8.west);
+\draw[arr] (s8.east) -- (s9.west);
+\draw[arr] (s9.east) -- (s9b.west);
+\draw[arr] (s9b.east) -- (s10.west);
+\draw[arr] (s10.east) -- (s11a.west);
+
+% Serpentine wrap: s6 (row 1 col 6) → s7 (row 2 col 1): down, left, down.
+% Pre-change vertical reach to the horizontal was ~\LTFMatrixRowSep (11mm), not \LTFBridgeStub (5mm).
+\coordinate (drop67full) at ($(s6.south)+(0,-\LTFMatrixRowSep)$);
+\coordinate (drop67) at ($(s6.south)!0.5!(drop67full)$);
+\draw[arr] (s6.south) -- (drop67) -- (drop67 -| s7.north) -- (s7.north);
+
+% Commented out with s9a / s11b:
+% \draw[arr] (s9.south) -- (s9a.north);
+% \coordinate (a11bend) at ($(s10.south |- outInB)$);
+% \draw[arr] (s10.south) -- (a11bend) -- (outInB);
+% \coordinate (retT) at ($(s9.north east)!0.56!(s9.south east)$);
+% \coordinate (retA) at ($(s9a.east)+(4.0mm,0)$);
+% \path let \p1=(retA), \p2=(retT) in coordinate (retB) at (\x1,\y2);
+% \coordinate (retC) at ($(retT)+(2.2mm,0)$);
+% \draw[arrloop] (s9a.east) -- (retA) -- (retB) -- (retC) -- (retT);
+% \coordinate (br45) at ($(s4.east)+(\LTFBridgeStub,0)$);
+% \path let \p1=(s4.south), \p2=(s5.north), \p3=(br45), \p4=(s5.north)
+%   in coordinate (mid45) at (\x3,{(\y1+\y2)/2})
+%      coordinate (turn45) at (\x4,{(\y1+\y2)/2});
+% \draw[arr] (s4.east) -- (br45) -- (mid45) -- (turn45) -- (s5.north);
+% \coordinate (br89) at ($(s8.east)+(\LTFBridgeStub,0)$);
+% \path let \p1=(s8.south), \p2=(s9.north), \p3=(br89), \p4=(s9.north)
+%   in coordinate (mid89) at (\x3,{\y1 + 0.38*(\y2-\y1)})
+%      coordinate (turn89) at (\x4,{\y1 + 0.38*(\y2-\y1)});
+% \draw[arr] (s8.east) -- (br89) -- (mid89) -- (turn89) -- (s9.north);
+
+\end{tikzpicture}%
+}%
+\end{center}
+
+\end{document}

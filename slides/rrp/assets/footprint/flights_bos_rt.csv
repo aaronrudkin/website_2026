@@ -1,0 +1,11 @@
+destination_city,airport_code,destination_airport,one_way_gcd_km,rt_pkm_with_uplift,haul_class,co2e_kg_with_rf,co2e_kg_without_rf,co2e_t_with_rf,co2e_kg_domestic_factor_sensitivity
+NYC,LGA,LaGuardia (LGA),296.6,640.6,short_haul,80.6,47.6,0.081,146.9
+Los Angeles,LAX,Los Angeles (LAX),4192.7,9056.2,long_haul,1059.9,627.2,1.06,2076.4
+"Madison, WI",MSN,Dane County Regional (MSN),1495.9,3231.2,short_haul,406.4,240.2,0.406,740.9
+"Detroit, MI",DTW,Detroit Metro (DTW),1014.7,2191.9,short_haul,275.6,163.0,0.276,502.5
+Chicago,ORD,O'Hare (ORD),1391.0,3004.5,short_haul,377.8,223.4,0.378,688.9
+"London, UK",LHR,Heathrow (LHR),5240.4,11319.2,long_haul,1324.8,784.0,1.325,2595.3
+"Toronto, ON",YYZ,Pearson (YYZ),715.0,1544.5,short_haul,194.2,114.8,0.194,354.1
+"Houston, TX",IAH,George Bush Intercontinental (IAH),2566.6,5543.9,short_haul,697.2,412.2,0.697,1271.1
+"Vancouver, BC",YVR,Vancouver Intl (YVR),4033.5,8712.4,long_haul,1019.7,603.4,1.02,1997.6
+"Washington, DC",DCA,Reagan National (DCA),641.5,1385.6,short_haul,174.3,103.0,0.174,317.7

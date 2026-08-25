@@ -1,0 +1,147 @@
+% This file is a TikZ snippet, not a standalone LaTeX document.
+% Render it with `assets/render_neural_net_figure.sh`, which wraps
+% the snippet in a standalone document and exports SVG for Reveal/Quarto.
+\usetikzlibrary{decorations.pathreplacing, calc, positioning, fit}
+  \begin{tikzpicture}[
+      neuron/.style={
+        circle,
+        draw,
+        inner sep=0pt,
+        inner ysep=0pt,
+        minimum size=10mm,
+        fill=#1!30,
+        font=\footnotesize,
+        text height=0pt,
+        text depth=0pt,
+        align=center,
+      },
+      dots/.style={font=\Large, inner sep=0pt},
+      conn/.style={->, thin, opacity=0.5},
+      box/.style={draw, rounded corners, inner sep=6pt},
+      label/.style={font=\scriptsize}
+  ]
+
+  % -------------------------------------------------
+  % Input layer (input_dim features; matches NN3 linear in code)
+  % -------------------------------------------------
+  \node[neuron=blue] (in1) {$x_{i,1}$};
+  \node[neuron=blue, below=2mm of in1] (in2) {$x_{i,2}$};
+  \node[below=2mm of in2, dots] (indots) {$\vdots$};
+  \node[neuron=blue, below=2mm of indots] (in5) {$x_{i,d-1}$};
+  \node[neuron=blue, below=2mm of in5] (in6) {$x_{i,d}$};
+
+  \node[box, fit=(in1)(in6)] (inbox) {};
+
+  % -------------------------------------------------
+  % Hidden layer 1: d -> 256
+  % -------------------------------------------------
+  \node[neuron=green, right=1.5cm of in1] (h11) {$h_{i,1}$};
+  \node[neuron=green, below=2mm of h11] (h12) {$h_{i,2}$};
+  \node[below=2mm of h12, dots] (h1dots) {$\vdots$};
+  \node[neuron=green, below=2mm of h1dots] (h15) {$h_{i,255}$};
+  \node[neuron=green, below=2mm of h15] (h16) {$h_{i,256}$};
+
+  \node[box, fit=(h11)(h16)] (h1box) {};
+
+  \foreach \i in {in1,in2,in5,in6}
+    \foreach \j in {h11,h12,h15,h16}
+      \draw[conn] (\i) -- (\j);
+
+  % -------------------------------------------------
+  % Hidden layer 2: 256 -> 128
+  % -------------------------------------------------
+  \node[neuron=teal, right=1.35cm of h11] (h21) {$h_{i,1}$};
+  \node[neuron=teal, below=2mm of h21] (h22) {$h_{i,2}$};
+  \node[below=2mm of h22, dots] (h2dots) {$\vdots$};
+  \node[neuron=teal, below=2mm of h2dots] (h25) {$h_{i,127}$};
+  \node[neuron=teal, below=2mm of h25] (h26) {$h_{i,128}$};
+
+  \node[box, fit=(h21)(h26)] (h2box) {};
+
+  \foreach \j in {h11,h12,h16}
+    \foreach \k in {h21,h22,h25,h26}
+      \draw[conn] (\j) -- (\k);
+
+  % Dropout illustrative: $h_{i,255}$ blocked toward layer 2
+  \coordinate (h15mid) at ($(h15)!0.46!(h25.center)$);
+  \draw[conn] (h15) -- (h15mid);
+  \coordinate (h15xmark) at ($(h15)!0.49!(h25.center)$);
+  \draw[line width=1.8pt, opacity=0.85, color=red]
+    ($(h15xmark)+(-3pt,-3pt)$) -- ($(h15xmark)+(3pt,3pt)$)
+    ($(h15xmark)+(-3pt,3pt)$) -- ($(h15xmark)+(3pt,-3pt)$);
+
+  % -------------------------------------------------
+  % Hidden layer 3: 128 -> 64
+  % -------------------------------------------------
+  \node[neuron=orange, right=1.35cm of h21] (h31) {$h_{i,1}$};
+  \node[neuron=orange, below=2mm of h31] (h32) {$h_{i,2}$};
+  \node[below=2mm of h32, dots] (h3dots) {$\vdots$};
+  \node[neuron=orange, below=2mm of h3dots] (h35) {$h_{i,63}$};
+  \node[neuron=orange, below=2mm of h35] (h36) {$h_{i,64}$};
+
+  \node[box, fit=(h31)(h36)] (h3box) {};
+
+  \foreach \j in {h22,h25,h26}
+    \foreach \k in {h31,h32,h35,h36}
+      \draw[conn] (\j) -- (\k);
+
+  % Dropout illustrative: $h_{i,1}$ (layer 2) blocked toward layer 3
+  \coordinate (h21mid) at ($(h21)!0.5!(h31.center)$);
+  \draw[conn] (h21) -- (h21mid);
+  \coordinate (h21xmark) at ($(h21)!0.53!(h31.center)$);
+  \draw[line width=1.8pt, opacity=0.85, color=red]
+    ($(h21xmark)+(-3pt,-3pt)$) -- ($(h21xmark)+(3pt,3pt)$)
+    ($(h21xmark)+(-3pt,3pt)$) -- ($(h21xmark)+(3pt,-3pt)$);
+
+  % -------------------------------------------------
+  % Logit + probability
+  % -------------------------------------------------
+  \node[neuron=cyan] (z) at ($(h3box.east)+(1.75cm,0)$)
+    {$z_i$};
+  \node[box, fit=(z)] (zbox) {};
+
+  \foreach \j in {h31,h35,h36}
+    \draw[conn] (\j) -- (z);
+
+  % Dropout illustrative (layer 3): $h_{i,2}$ blocked toward $z_i$
+  \coordinate (h32mid) at ($(h32)!0.5!(z)$);
+  \draw[conn] (h32) -- (h32mid);
+  \coordinate (h32xmark) at ($(h32)!0.55!(z)$);
+  \draw[line width=1.8pt, opacity=0.85, color=red]
+    ($(h32xmark)+(-3pt,-3pt)$) -- ($(h32xmark)+(3pt,3pt)$)
+    ($(h32xmark)+(-3pt,3pt)$) -- ($(h32xmark)+(3pt,-3pt)$);
+
+  \node[
+        neuron=purple,
+        minimum size=13mm,
+        inner sep=2pt,
+        font=\scriptsize,
+        right=1.9cm of z,
+      ] (out)
+    {$\Pr(Y_i{=}1)$};
+  \node[box, fit=(out)] (outbox) {};
+
+  \draw[->, thin] (z) -- node[midway, above=0.2pt, text=black, font=\footnotesize] {sigmoid}
+    (out);
+
+  % -------------------------------------------------
+  % Braces
+  % -------------------------------------------------
+  \coordinate (braceY) at ($(h1box.north)+(0,0.5cm)$);
+
+  \draw[decorate, decoration={brace, amplitude=6pt}, thick]
+    ($(inbox.north west |- braceY)$) --
+    ($(inbox.north east |- braceY)$)
+    node[midway, above=3pt, font=\bfseries] {Input};
+
+  \draw[decorate, decoration={brace, amplitude=6pt}, thick]
+    ($(h1box.north west |- braceY)$) --
+    ($(zbox.north east |- braceY)$)
+    node[midway, above=3pt, font=\bfseries] {Hidden Layers};
+
+  \draw[decorate, decoration={brace, amplitude=6pt}, thick]
+    ($(outbox.north west |- braceY)$) --
+    ($(outbox.north east |- braceY)$)
+    node[midway, above=3pt, font=\bfseries] {Output};
+
+  \end{tikzpicture}

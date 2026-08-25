@@ -1,0 +1,128 @@
+\begin{figure}[!ht]
+    \centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\small,
+  >=Latex,
+  box/.style={draw, align=center, minimum height=12mm, minimum width=28mm, inner xsep=2mm, inner ysep=3mm, anchor=north west},
+  sbox/.style={draw, align=center, inner sep=1mm},
+  outer/.style={draw, align=center, inner sep=2mm},
+]
+
+% -------------------------
+% Top level (top-aligned)
+% -------------------------
+\node[box] (t1) at (0mm,0mm) {Austrian\\Parl. Corpus};
+
+% -------------------------
+% Bottom level (top-aligned)
+% -------------------------
+\node[box, anchor=north west] (b1) at ($(t1.south west)+(0mm,-26mm)$) {Scrape\\Landtage (16)};
+\node[box, anchor=north west] (b2) at ($(b1.north east)+(9mm,0mm)$) {Extract\\Speeches\\From PDFs};
+\node[box, anchor=north west] (b3) at ($(b2.north east)+(9mm,0mm)$) {Sample for\\Test Data};
+
+% Horizontal anchors for Document Embeddings and Coding
+\coordinate (t2west) at ($(b3.north east |- t1.north)+(14mm,0mm)$);
+\coordinate (t3west) at ($(t2west)+(22mm,0mm)$);
+
+% Coding sub-boxes: keep header sized to text, but center it above the two lower boxes
+\node[sbox, font=\scriptsize, minimum width=22mm, minimum height=12mm, inner sep=0.5mm, anchor=north west] (t3b) at ($(t3west)+(0mm,-16mm)$) {\smaller ``Distant''\\ supervision};
+\node[sbox, font=\scriptsize, minimum width=22mm, minimum height=12mm, inner sep=0.5mm, anchor=north west] (t3c) at ($(t3b.north east)+(4.3mm,0mm)$) {\smaller LLM Labelers};
+\node[sbox, font=\scriptsize, minimum width=22mm, minimum height=12mm, inner sep=0.5mm, anchor=north west] (t3d) at ($(t3c.north east)+(4mm,0mm)$) {\smaller LLM-as-a-Judge};
+
+\node[sbox, minimum height=12mm, inner xsep=2mm, inner ysep=2.5mm, anchor=south] (t3a) at ($(t3b.north west)!0.5!(t3d.north east)+(0mm,4mm)$) {Labeling: Populist or Not?};
+\node[outer, fit=(t3a)(t3b)(t3c)(t3d)] (t3) {};
+
+% Top-row Document Embeddings: center aligned with Coding container
+\node[box, minimum width=8mm, minimum height=42mm, anchor=west] (t2) at (t2west |- t3.center) {\rotatebox{90}{\strut \textbf{Document Embeddings}}};
+
+\coordinate (t3mid) at ($(t3.north east)!0.5!(t3.south east)$);
+
+\node[sbox, minimum width=28mm, minimum height=10mm,
+      inner sep=0.6mm, anchor=center] (t4b)
+      at ($(t3mid)+(30mm,0)$) {\smaller Test};
+
+\node[sbox, minimum width=28mm, minimum height=10mm,
+      inner sep=0.6mm, anchor=center] (t4a)
+      at ($(t4b)+(0,14mm)$) {\smaller Training};
+
+\node[sbox, minimum width=28mm, minimum height=10mm,
+      inner sep=0.6mm, anchor=center] (t4c)
+      at ($(t4b)+(0,-14mm)$) {\smaller Calibration};
+
+\node[outer, fit=(t4a)(t4b)(t4c)] (t4) {};
+
+\node[box, minimum width=28mm, anchor=center] (t6)
+at ($(t4b.north east)!0.5!(t4b.south east)+(24mm,0)$) {Build Final \\ Detector};
+
+% Shared y-level for top-row arrows: a fixed offset below the (aligned) top edges
+\coordinate (trow) at ($(t1.north)+(0mm,-6mm)$);
+
+% Left label vertically centered on Box 1
+\node[rotate=90, font=\scriptsize\bfseries] at ($(t1.west)+(-6mm,0mm)$) {Populism Detector};
+
+% Entry point on left side of Coding box (used by Test Data arrow)
+\coordinate (t3inLow)  at ($(t3.north west)!0.82!(t3.south west)$);
+
+% Top row arrows: strictly horizontal and on the box borders (shared y = trow)
+\draw[->] (t1.east |- trow) -- node[above] {(n=29,917)} (t2.west |- trow);
+\draw[->] (t2.east |- trow) -- (t3.west |- trow);
+
+% East of Labeling to Model Training
+\coordinate (mtCenter) at (t4a.center);
+\draw[->] (t3.east |- mtCenter) -- (t4.west |- mtCenter);
+
+% East of Training/Eval to Build Final
+\draw[->] (t4.east |- t6.center) -- (t6.west |- t6.center);
+% \draw[->] (t5.east |- trow) -- (t6.west |- trow);
+
+% Inner arrows in top Box 3
+\draw[->] ($(t3a.south west)!0.10!(t3a.south east)$) -- ($(t3b.north west)!0.50!(t3b.north east)$);
+\draw[->] ($(t3a.south west)!0.50!(t3a.south east)$) -- ($(t3c.north west)!0.50!(t3c.north east)$);
+\draw[->] ($(t3a.south west)!0.90!(t3a.south east)$) -- ($(t3d.north west)!0.50!(t3d.north east)$);
+
+% LLM -> as a Judge
+\draw[->, >=stealth, line width=0.4pt] ($(t3c.north east)!0.3!(t3c.south east)$) -- ($(t3d.north west)!0.3!(t3d.south west)$);
+\draw[->, >=stealth, line width=0.4pt] ($(t3c.north east)!0.5!(t3c.south east)$) -- ($(t3d.north west)!0.5!(t3d.south west)$);
+\draw[->, >=stealth, line width=0.4pt] ($(t3c.north east)!0.7!(t3c.south east)$) -- ($(t3d.north west)!0.7!(t3d.south west)$);
+
+% Inner arrows in top box 4
+\draw[->] ($(t4a.south west)!0.50!(t4a.south east)$) -- ($(t4b.north west)!0.50!(t4b.north east)$);
+\draw[->] ($(t4b.south west)!0.50!(t4b.south east)$) -- ($(t4c.north west)!0.50!(t4c.north east)$);
+
+\node[rotate=90, font=\scriptsize\bfseries] at ($(b1.west)+(-6mm,0mm)$) {Landtag Corpus};
+
+\coordinate (brow) at (b1.center);
+
+% Bottom row arrows: strictly horizontal
+\draw[->] (b1.east |- brow) -- (b2.west |- brow);
+\draw[->] (b2.east |- brow) -- (b3.west |- brow);
+
+% Bottom Box 4/5: x-aligned under Embedding+Model Selection (t6), y-aligned with bottom row
+\node[box, anchor=north] (b4) at ($(t6.center |- b1.north)$) {Document\\Embeddings};
+\node[box, anchor=north west] (b5) at ($(b4.north east)+(9mm,0mm)$) {Predict\\Populism};
+\draw[->] (b4.east |- brow) -- (b5.west |- brow);
+
+% Vertical arrow from top Box 6 down to bottom Box 4
+\draw[->] (t6.south) -- (b4.north);
+
+% --- Test Data flow: originate at Sample-for-Test-Data, then stay horizontal ---
+\coordinate (tdY) at (t3b.center);
+\coordinate (tdCorner) at (b3.north |- tdY);
+\draw[->] (b3.north) -- (tdCorner) -- node[above] {Test Data} node[below] {(n=10,000)} (t2.west |- tdY);
+\draw[->] (t2.east |- tdY) -- (t3.west |- tdY);
+
+\coordinate (edY) at (t4c.center);
+\draw[->] (t3.east |- edY) -- (t4.west |- edY);
+
+\coordinate (cdY) at (t3.center);
+\draw[->] (t3.east |- cdY) -- (t4.west |- cdY);
+
+% Whole Corpus: straight arrow from Sample-for-Test-Data into Document Embeddings
+\draw[->] (b3.east |- brow) -- node[below] {Rest of Corpus (n $\approx$ 573,000)} (b4.west |- brow);
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Populism Detector Workflow}: In order to estimate the effect of AfD's entry into Landtage on levels of far-right populist speech, I need a measure of far-right populist speech. To build a populism detector, I use a corpus of Austrian parliamentary speech, along with test data taken from the German Landtag corpus. I use document embedding models to embed the speeches and label them using several labeling techniques. I fit many classes of model to the data and calibrate them. The best-performing embedder--labeler--model--calibration detector is kept and yields a measure of populism for the entire corpus.}
+    \label{fig:workflow}
+    \end{figure}
