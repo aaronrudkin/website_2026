@@ -277,10 +277,13 @@ def _youtube_id(block: str) -> str | None:
 
 
 def _youtube_html(video_id: str) -> str:
-    src = html.escape(f"https://www.youtube-nocookie.com/embed/{video_id}", quote=True)
+    src = html.escape(
+        f"https://www.youtube-nocookie.com/embed/{video_id}?cc_load_policy=0",
+        quote=True,
+    )
     return (
         '<div class="video">'
-        f'<iframe src="{src}" title="YouTube video" '
+        f'<iframe src="{src}" title="YouTube video" width="560" height="315" '
         'allow="accelerometer; autoplay; clipboard-write; encrypted-media; '
         'gyroscope; picture-in-picture; web-share" '
         'referrerpolicy="strict-origin-when-cross-origin" '
