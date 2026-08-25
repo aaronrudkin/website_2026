@@ -38,4 +38,4 @@ I am published in the **American Political Science Review** (one of the first me
 
 [*Do commodity price shocks cause armed conflict? A meta-analysis of natural experiments*](assets/papers/blair_christensen_rudkin_meta.pdf), with Graeme Blair and Darin Christensen, 2021, [*American Political Science Review*](https://www.cambridge.org/core/journals/american-political-science-review/article/do-commodity-price-shocks-cause-armed-conflict-a-metaanalysis-of-natural-experiments/469E8F1CBA02E4E5D525E3355DC401D9).
 
-For a complete publication list, please view my [CV](assets/cv.pdf).
+For a complete publication list, please view my [CV](assets/cv-2026-08.pdf).
