@@ -6,8 +6,8 @@
 <script src="job_talk_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="job_talk_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="job_talk_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="job_talk_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.37">
+<link href="job_talk_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.32">
 
   <meta name="author" content="Aaron Rudkin">
   <title>Dunstkreis: Detecting Radical Right Populist Speech Contagion in German State Legislatures</title>
@@ -17,9 +17,6 @@
   <link rel="stylesheet" href="job_talk_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="job_talk_files/libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
     div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -32,7 +29,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="job_talk_files/libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="job_talk_files/libs/revealjs/dist/theme/quarto-f563837468303362081e247dddd440d0.css">
   <link rel="stylesheet" href="includes/job_talk.css">
   <link href="job_talk_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="job_talk_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -157,45 +154,41 @@ Aaron Rudkin
 <p>Russia’s war against Ukraine has shaken Europe and sparked an unprecedented crisis that threatens the peace and stability that has long been taken for granted. High inflation, economic distress and stagnation, <span class="fragment marker-highlight marker-yellow" data-fragment-index="2">the rise of far-right parties</span>, and energy supply concerns <span class="fragment marker-highlight marker-yellow" data-fragment-index="2">imperil the continent’s democracy even further.</span><br> These phenomena come at a time where democracy is stagnating, and often contracting, in most of the region. Although democracy remains the main form of government (see Figure 18), <span class="fragment marker-highlight marker-yellow" data-fragment-index="2">43 per cent of democracies in Europe have suffered democratic erosion in the last five years.</span> The percentage is even higher for those that are considered high performing.</p>
 </div>
 <p><img data-src="assets/news/vdem_headline_wlogo.png" class="fragment absolute" style="top: 0px; left: 800px; width: 600px; " data-fragment-index="3"> <img data-src="assets/news/german_president_en_wlogo.png" class="fragment absolute" style="top: 250px; left: 800px; width: 600px; " data-fragment-index="4"></p>
-<p><img data-src="assets/news/reuters_france_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="5"> <img data-src="assets/news/guardian_nl_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="6"> <img data-src="assets/news/reuters_sweden_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="7"> <img data-src="assets/news/bbc_austria_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="8"> <img data-src="assets/news/reuters_italy_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="9"> <img data-src="assets/news/euronews_threat_ep_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="10"> <img data-src="assets/news/ap_india_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="11"> <img data-src="assets/news/inquirer_ph_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="12"> <img data-src="assets/news/abc_australia_wlogo.png" class="fragment absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="13"></p>
+<p><img data-src="assets/news/reuters_france_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="5"> <img data-src="assets/news/guardian_nl_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="6"> <img data-src="assets/news/reuters_sweden_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="7"> <img data-src="assets/news/reuters_italy_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="8"> <img data-src="assets/news/inquirer_ph_wlogo.png" class="fragment fade-in-then-out absolute" style="top: 714px; left: 800px; width: 600px; " data-fragment-index="9"></p>
 </section>
 <section id="introduction" class="slide level2 incremental" data-roadmap="none">
 <h2>Introduction</h2>
 <ul>
 <li class="fragment" data-fragment-index="0">Governments, interest groups, and scholars are worried about <span class="fragment marker-highlight marker-yellow" data-fragment-index="1">radical right populist (RRP)</span> parties.</li>
 <li class="fragment" data-fragment-index="2">If these parties win, they can dismantle key components of liberal democratic consensus.</li>
-<li class="fragment" data-fragment-index="3">Even if they don't win, concern about ...
+<li class="fragment" data-fragment-index="3">Even if they don't win, concern about ... <small><a href="#/extra-oecd">OECD RRP Performance</a></small>
 <ul>
 <li class="fragment" data-fragment-index="4">blackmail potential in multiparty systems <span style="color:grey;font-size:0.8em;">Downs 1957; Sartori 1976; De Lange PS 2012; Riera &amp; Pastor PP 2022</span></li>
 <li class="fragment" data-fragment-index="5">parliamentary disruption <span style="color:grey;font-size:0.8em;">Linz 1978; Mares CPS 2026</span></li>
-<li class="fragment" data-fragment-index="6">contagion risk <span style="color:grey;font-size:0.8em;">Alonso &amp; Fonseca PP 2012; Burstzyn et al. AER 2020; Wagner et al. P&amp;G 2025</span></li>
+<li class="fragment" data-fragment-index="6"><span class="fragment marker-highlight marker-orange" data-fragment-index="7">contagion risk</span> <span style="color:grey;font-size:0.8em;">Alonso &amp; Fonseca PP 2012; Burstzyn et al. AER 2020; Wagner et al. P&amp;G 2025</span></li>
 </ul></li>
-<li class="fragment" data-fragment-index="7">Electoral thresholds increasingly not a viable way to keep RRP parties out. <small><a href="#/extra-oecd">OECD RRP Performance</a></small></li>
+<!--<li class="fragment" data-fragment-index="7">Electoral thresholds increasingly not a viable way to keep RRP parties out. <small><a href="#/extra-oecd">OECD RRP Performance</a></small></li>-->
 </ul>
-<div class="fragment" data-fragment-index="8">
+<div class="fragment intro-birds-eye" data-fragment-index="7">
 <div class="r-stack">
-<strong>Agenda: What are the downstream impacts of RRP parties?</strong>
+<strong>Birds-Eye View: What are the downstream impacts of RRP parties?</strong>
 </div>
 </div>
 </section>
-<section id="evidence-for-downstream-contagion-effects-mixed" class="slide level2" data-roadmap="none">
+<section id="evidence-for-downstream-contagion-effects-mixed" class="slide level2 mixed-evidence-slide" data-roadmap="none">
 <h2>Evidence for Downstream Contagion Effects: Mixed</h2>
 <ul>
-<li class="fragment mixed-first-item" data-fragment-index="0">
-Existing studies on downstream impacts are mixed.
+<li class="fragment mixed-first-item" data-fragment-index="1">
+<span class="mixed-first-original">Existing studies on downstream impacts are mixed.</span><span class="mixed-first-synthesis">Synthesis: <em>Limited</em> impact, <em>Center-Right</em> Adaptation, <em>Immigration</em> focus.</span>
 <ul class="mixed-sub-bullets">
-<li class="fragment" data-fragment-index="1">
+<li class="fragment" data-fragment-index="2">
 Mainstream adaptation in manifestos (platforms) and campaign speech?<br>
 <div class="mixed-answers">
 <span>Yes</span><span class="mixed-cite">Abou-Chadi BJPS 2016; Abou-Chadi &amp; Krause BJPS 2020 </span><span>No</span><span class="mixed-cite">Alonso &amp; de Fonesca PP 2011; Kortmann &amp; Stecker CEP 2019; Heinisch et al.&nbsp;PP 2021; Gessler &amp; Hunger PSRM 2022</span>
 </div>
 </li>
-<li class="fragment" data-fragment-index="2">
-Party system realignment?<br>
-<div class="mixed-answers">
-<span>Yes</span><span class="mixed-cite">Rydgren SAIS 2010; De Lange PS 2012; Abi-Hassan 2016</span><span>No</span><span class="mixed-cite">Mudde PP 2014</span>
-</div>
-</li>
+<!-- <li class="fragment" data-fragment-index="3">Party system realignment?<br/>
+<div class="mixed-answers"><span>Yes</span><span class="mixed-cite">Rydgren SAIS 2010; De Lange PS 2012; Abi-Hassan 2016</span><span>No</span><span class="mixed-cite">Mudde PP 2014</span></div></li> -->
 <li class="fragment" data-fragment-index="3">
 Increased focus on RRP pet issues?<br>
 <div class="mixed-answers">
@@ -209,44 +202,101 @@ Changes in legislative speech? <small><a href="#/legislative-speech-deep-dive">M
 </div>
 </li>
 </ul>
-<span class="fragment mixed-sub-hide" data-fragment-index="5" aria-hidden="true"></span>
-</li>
-<li class="fragment" data-fragment-index="6">
-Measures are often researcher-directed; studies often cross-sectional, little focus on identification.
+<span class="fragment mixed-sub-hide" data-fragment-index="5" aria-hidden="true"></span> <span class="fragment mixed-synthesis-reveal" data-fragment-index="6" aria-hidden="true"></span>
 </li>
 <li class="fragment" data-fragment-index="7">
-RRP party threat is frequently confounded with general electoral “demand effects” for RRP policy despite greatly different consequences for democratic governance.
+<p>Measures are often researcher-directed; studies often cross-sectional, little focus on identification.</p>
+<div class="demand-entry-timeline mixed-contagion-timeline">
+  <div class="demand-entry-track">
+    <div class="demand-entry-overbraces">
+      <div class="demand-entry-overbrace demand-entry-overbrace-before">
+        <span class="demand-entry-overbrace-label">RRP Speech<br>Before Entry</span>
+        <div class="demand-entry-brace" aria-hidden="true">
+          <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
+            <path d="M 3,22 C 3,9 3,9 16,9 L 100,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+          </svg>
+          <svg class="demand-entry-brace-tip" viewbox="0 0 44 24" preserveaspectratio="none">
+            <path d="M 0,9 C 8,9 12,9 14,9 C 18,9 19,5 22,1.5 C 25,5 26,9 30,9 C 32,9 36,9 44,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+          </svg>
+          <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
+            <path d="M 0,9 L 84,9 C 97,9 97,9 97,22" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="demand-entry-overbrace demand-entry-overbrace-after">
+        <span class="demand-entry-overbrace-label">RRP Speech<br>After Entry</span>
+        <div class="demand-entry-brace" aria-hidden="true">
+          <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
+            <path d="M 3,22 C 3,9 3,9 16,9 L 100,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+          </svg>
+          <svg class="demand-entry-brace-tip" viewbox="0 0 44 24" preserveaspectratio="none">
+            <path d="M 0,9 C 8,9 12,9 14,9 C 18,9 19,5 22,1.5 C 25,5 26,9 30,9 C 32,9 36,9 44,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+          </svg>
+          <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
+            <path d="M 0,9 L 84,9 C 97,9 97,9 97,22" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="demand-entry-regions">
+      <div class="demand-entry-region demand-entry-region-left">
+        <span class="demand-entry-region-label">Latent Electoral Demand</span>
+      </div>
+      <div class="demand-entry-region demand-entry-region-mid">
+        <span class="demand-entry-region-label">Observed Demand</span>
+      </div>
+      <div class="demand-entry-region demand-entry-region-right">
+        <span class="demand-entry-region-label">Observed Demand +<br>“Supply” Effect of Party Entry/Participation</span>
+      </div>
+    </div>
+
+    <svg class="demand-entry-axis-svg" viewbox="0 0 1000 28" preserveaspectratio="none" aria-hidden="true">
+      <line x1="18" y1="14" x2="982" y2="14" stroke="#111827" stroke-width="2.5"></line>
+      <polygon points="0,14 18,7 18,21" fill="#111827"></polygon>
+      <polygon points="1000,14 982,7 982,21" fill="#111827"></polygon>
+      <circle class="demand-entry-svg-election" cx="360" cy="14" r="7" fill="#111827" stroke="#fff" stroke-width="2"></circle>
+      <circle class="demand-entry-svg-entry" cx="560" cy="14" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"></circle>
+    </svg>
+
+    <div class="demand-entry-marker demand-entry-election">
+      <span class="demand-entry-marker-label">Election</span>
+    </div>
+    <div class="demand-entry-marker demand-entry-entry">
+      <span class="demand-entry-marker-label">Entry</span>
+    </div>
+  </div>
+</div>
+</li>
+<li class="fragment" data-fragment-index="8">
+RRP party threat (“supply”) is bundles with general electoral “demand” effects for RRP policy despite greatly different consequences for democratic governance.
 </li>
 </ul>
-<div class="fragment">
-<p><br></p>
-<div class="r-stack narrow-focus-question">
-<p><strong>Question: What are the downstream impacts of RRP Party <span style="color:#2a76dd;">entry/presence</span> on <span style="color:#2a76dd;">legislative speech by mainstream parties</span>?</strong></p>
+<p><span class="fragment mixed-regions-reveal" data-fragment-index="8" aria-hidden="true"></span></p>
+<div class="fragment r-stack narrow-focus-question mixed-focus-question" data-fragment-index="9">
+<p><strong>Question: What are the downstream impacts of RRP Party legislative <span class="accent-blue">entry and participation</span> on <span class="accent-blue">legislative speech by mainstream parties</span>?</strong></p>
 </div>
-</div>
-<div class="fragment">
-<div class="r-stack narrow-focus-question">
-<p><br> <strong>Case:</strong> Staggered election of <em>Alternative für Deutschland</em> into each of Germany’s sixteen <em>Landtage</em> (state legislatures)</p>
-</div>
+<div class="fragment r-stack narrow-focus-question mixed-focus-case" data-fragment-index="10">
+<p><strong>Case:</strong> Staggered election of <em>Alternative für Deutschland</em> into each of Germany’s sixteen <em>Landtage</em> (state legislatures)</p>
 </div>
 </section>
 <section id="goals-and-contributions" class="slide level2 goals-contributions-slide" data-roadmap="none" data-transition="none-out">
 <h2>Goals and Contributions</h2>
 <ol type="1">
-<li class="fragment">A computational social science framework for data-driven probabilistic speech classification (populism detection) using <em>document embeddings</em>, <em>LLM labels</em> (including the use of <em>LLM-as-a-Judge</em>), and <em>model selection</em>.</li>
-<li class="fragment">A comprehensive cleaned corpus of all speech in German state legislatures from 2008 to 2024.</li>
-<li class="fragment">Robust empirical evidence that entry of the <em>Alternative für Deutschland</em> into German state legislatures causes a moderately large (≈ 60%, 3.0 p.p.) and sustained increase in the use of (radical right) populist speech by mainstream parties, <em>net of electoral demand</em>.</li>
+<li class="fragment">A computational social science framework, <span class="accent-blue"><strong>DEAL</strong></span>, for data-driven probabilistic speech classification (RRP detection): <em><span class="accent-blue"><strong>D</strong></span>ocument <span class="accent-blue"><strong>E</strong></span>mbeddings</em>, <em><span class="accent-blue"><strong>A</strong></span>utomated Model Selection</em>, and <em><span class="accent-blue"><strong>L</strong></span>LM training labels</em> (including <em>LLM-as-a-Judge</em>).</li>
+<li class="fragment">Robust empirical evidence that entry of the <em>Alternative für Deutschland</em> into German state legislatures causes a moderately large (≈ 60%, 3.0 p.p.) and sustained increase in the use of (radical right) populist speech by mainstream parties, <em>net of electoral demand, across parties and topics.</em></li>
+<li class="fragment">A comprehensive cleaned corpus of all speech in German state legislatures from 2008 to 2024. <span class="accent-blue">Ask in the Q&amp;A!</span></li>
 </ol>
 </section>
 <section id="goals-and-contributions-1" class="slide level2 goals-contributions-slide" data-roadmap="Background" data-transition="none-in" data-visibility="uncounted">
 <h2>Goals and Contributions</h2>
 <ol type="1">
-<li>A computational social science framework for data-driven probabilistic speech classification (populism detection) using <em>document embeddings</em>, <em>LLM labels</em> (including the use of <em>LLM-as-a-Judge</em>), and <em>model selection</em>.</li>
-<li>A comprehensive cleaned corpus of all speech in German state legislatures from 2008 to 2024.</li>
-<li>Robust empirical evidence that entry of the <em>Alternative für Deutschland</em> into German state legislatures causes a moderately large (≈ 60%, 3.0 p.p.) and sustained increase in the use of (radical right) populist speech by mainstream parties, <em>net of electoral demand</em>.</li>
+<li>A computational social science framework, <span class="accent-blue"><strong>DEAL</strong></span>, for data-driven probabilistic speech classification (RRP detection): <em><span class="accent-blue"><strong>D</strong></span>ocument <span class="accent-blue"><strong>E</strong></span>mbeddings</em>, <em><span class="accent-blue"><strong>A</strong></span>utomated Model Selection</em>, and <em><span class="accent-blue"><strong>L</strong></span>LM training labels</em> (including <em>LLM-as-a-Judge</em>).</li>
+<li>Robust empirical evidence that entry of the <em>Alternative für Deutschland</em> into German state legislatures causes a moderately large (≈ 60%, 3.0 p.p.) and sustained increase in the use of (radical right) populist speech by mainstream parties, <em>net of electoral demand, across parties and topics.</em></li>
+<li>A comprehensive cleaned corpus of all speech in German state legislatures from 2008 to 2024. <span class="accent-blue">Ask in the Q&amp;A!</span></li>
 </ol>
 </section>
-<section id="definitions" class="slide level2 definitions-collage-slide" data-roadmap="Background">
+<section id="definitions" class="slide level2 definitions-collage-slide" data-roadmap="Background" data-visibility="uncounted">
 <h2>Definitions</h2>
 <div class="definitions-collage-wrap">
 <textarea class="definitions-terms-source" hidden="" readonly="">alt-right
@@ -298,111 +348,230 @@ xenophobia</textarea>
 <div class="definitions-collage fragment" data-fragment-index="0"></div>
 <span class="fragment definitions-key-reveal" data-fragment-index="1" aria-hidden="true"></span>
 </div>
-</section>
-<section id="definitions-populism" class="slide level2 definitions-attribution-slide" data-roadmap="Background">
-<h2>Definitions: Populism</h2>
-<div class="columns definitions-attribution-columns">
-<div class="column" style="width:22%;">
-<div class="definitions-attribution">
-<p><img data-src="assets/portraits/researchers/cas_mudde_academic_2.webp"> <small>Cas Mudde<br><em>The Populist Zeitgeist</em>, 2004</small></p>
-</div>
-</div><div class="column" style="width:78%;">
+<!--
+## Definitions: Populism {.definitions-attribution-slide .definitions-populism-slide data-roadmap="Background" data-transition="none-out"}
+
+
+:::: {.columns .definitions-attribution-columns}
+
+::: {.column width="22%"}
+::: {.definitions-attribution}
+![](assets/portraits/researchers/cas_mudde_academic_2.webp){}
+<small>Cas Mudde<br/><em>The Populist Zeitgeist</em>, 2004</small>
+:::
+:::
+
+::: {.column width="78%"}
+
 <blockquote>
-<p class="fragment" data-fragment-index="0">
-… an ideology that considers society to be ultimately separated into two homogeneous and antagonistic groups, <span class="fragment marker-highlight marker-yellow" data-fragment-index="4">“the pure people” versus “the corrupt elite”</span>, and which argues that politics should be an expression of the <em>volonté générale</em> (general will) of the people. <span class="fragment marker-highlight marker-orange" data-fragment-index="5">Populism, so defined, has two opposites: elitism and pluralism</span>…
-</p>
-<p class="fragment" data-fragment-index="3">
-As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6">thin-centered ideology</span>, [populism] can easily be combined with very different […] ideologies, including communism, nationalism, or socialism.
-</p>
+<p class="fragment" data-fragment-index="0">... an ideology that considers society to be ultimately separated into two homogeneous and antagonistic groups,  <span class="fragment marker-highlight marker-yellow" data-fragment-index="1">"the pure people" versus "the corrupt elite"</span>, and which argues that politics should be an expression of the <em>volonté générale</em> (general will) of the people. <span class="fragment marker-highlight marker-orange" data-fragment-index="1">Populism, so defined, has two opposites: elitism and pluralism</span>...</p>
+<p class="fragment" data-fragment-index="0">As a <span class="fragment marker-highlight marker-pink" data-fragment-index="1">thin-centered ideology</span>, [populism] can easily be combined with very different [...] ideologies, including communism, nationalism, or socialism.</p>
 </blockquote>
-</div></div>
-<ul>
-<li class="fragment">Being “thin-centered” allows for left-populism (e.g., Chavez, Morales, AMLO, Mélenchon, Tsipras; <span style="color:grey;font-size:0.8em;">see e.g.&nbsp;Hawkins CPS 2009; Hunger and Paxton PSRM 2021</span>) as well as right-populism.</li>
-<li class="fragment">Measurement characteristics: ① Good vs.&nbsp;Evil; ② Anti-Elite; ③ Anti-Pluralist.</li>
-</ul>
-</section>
-<section id="definitions-radical-right" class="slide level2 definitions-attribution-slide definitions-radical-right-slide" data-roadmap="Background">
-<h2>Definitions: Radical Right</h2>
-<div class="columns definitions-attribution-columns">
-<div class="column" style="width:22%;">
-<div class="definitions-attribution">
-<p><img data-src="assets/portraits/researchers/cas_mudde_academic_2.webp"> <small>Cas Mudde<br><em>Populist Radical-Right Parties in Europe</em>, 2007</small></p>
+
+:::
+::::
+
+```{=html}
+<div class="definitions-footer-bullets">
+  <div class="definitions-footer-slot definitions-footer-slot-1">
+    <div class="fragment fade-in-then-out" data-fragment-index="2">Being &ldquo;thin-centered&rdquo; allows for left-populism (e.g., Chavez, Morales, AMLO, Mélenchon, Tsipras; <span style="color:grey;font-size:0.8em;">see e.g. Hawkins CPS 2009; Hunger and Paxton PSRM 2021</span>) as well as right-populism.</div>
+    <div class="fragment" data-fragment-index="3">Measuring Populism: ① Good vs. Evil; ② Anti-Elite; ③ Anti-Pluralist.</div>
+  </div>
 </div>
-</div><div class="column" style="width:78%;">
+```
+
+## Definitions: Radical Right {.definitions-attribution-slide .definitions-radical-right-slide data-roadmap="Background" data-transition="none-in"}
+
+
+:::: {.columns .definitions-attribution-columns}
+
+::: {.column width="22%"}
+::: {.definitions-attribution}
+![](assets/portraits/researchers/cas_mudde_academic_2.webp){}
+<small>Cas Mudde<br/><em>Populist Radical-Right Parties in Europe</em>, 2007</small>
+:::
+:::
+
+::: {.column width="78%"}
+
+```{=html}
 <div class="rr-definitions-panel">
-<div class="rr-definitions-flow">
-  <div class="rr-flow-slot rr-flow-slot-chevron">
-    <div class="fragment" data-fragment-index="0">
-      <div class="rr-chevron rr-chevron-first">Nationalism</div>
+<div class="fragment rr-definitions-flow" data-fragment-index="0">
+  <div class="rr-flow-slot rr-flow-slot-chevron" data-rr-def="nationalism">
+    <div class="rr-chevron rr-chevron-first">Nationalism</div>
+  </div>
+  <div class="rr-flow-slot rr-flow-slot-connector" data-rr-def="nativism">
+    <div class="rr-flow-connector">
+      <span class="rr-flow-plus" aria-hidden="true">+</span>
+      <span>Xenophobia</span>
     </div>
   </div>
-  <div class="rr-flow-slot rr-flow-slot-connector">
-    <div class="fragment" data-fragment-index="1">
-      <div class="rr-flow-connector">
-        <span class="rr-flow-plus" aria-hidden="true">+</span>
-        <span>Xenophobia</span>
-      </div>
+  <div class="rr-flow-slot rr-flow-slot-chevron" data-rr-def="nativism">
+    <div class="rr-chevron">Nativism</div>
+  </div>
+  <div class="rr-flow-slot rr-flow-slot-connector" data-rr-def="authoritarianism">
+    <div class="rr-flow-connector">
+      <span class="rr-flow-plus" aria-hidden="true">+</span>
+      <span>Political<br/>Authoritarianism</span>
     </div>
   </div>
-  <div class="rr-flow-slot rr-flow-slot-chevron">
-    <div class="fragment" data-fragment-index="2">
-      <div class="rr-chevron">Nativism</div>
+  <div class="rr-flow-slot rr-flow-slot-chevron" data-rr-def="radical">
+    <div class="rr-chevron rr-chevron-key">Radical<br/>Right</div>
+  </div>
+  <div class="rr-flow-slot rr-flow-slot-connector" data-rr-def="extreme">
+    <div class="rr-flow-connector">
+      <span class="rr-flow-plus" aria-hidden="true">+</span>
+      <span>Opposition to<br>Electoral<br>Democracy</span>
     </div>
   </div>
-  <div class="rr-flow-slot rr-flow-slot-connector">
-    <div class="fragment" data-fragment-index="3">
-      <div class="rr-flow-connector">
-        <span class="rr-flow-plus" aria-hidden="true">+</span>
-        <span>Political<br>Authoritarianism</span>
-      </div>
-    </div>
-  </div>
-  <div class="rr-flow-slot rr-flow-slot-chevron">
-    <div class="fragment" data-fragment-index="4">
-      <div class="rr-chevron rr-chevron-key">Radical<br>Right</div>
-    </div>
-  </div>
-  <div class="rr-flow-slot rr-flow-slot-connector">
-    <div class="fragment" data-fragment-index="5">
-      <div class="rr-flow-connector">
-        <span class="rr-flow-plus" aria-hidden="true">+</span>
-        <span>Opposition to<br>Electoral<br>Democracy</span>
-      </div>
-    </div>
-  </div>
-  <div class="rr-flow-slot rr-flow-slot-chevron">
-    <div class="fragment" data-fragment-index="6">
-      <div class="rr-chevron rr-chevron-last">Extreme<br>Right</div>
-    </div>
+  <div class="rr-flow-slot rr-flow-slot-chevron" data-rr-def="extreme">
+    <div class="rr-chevron rr-chevron-last">Extreme<br/>Right</div>
   </div>
 </div>
 <ul class="rr-definition-list">
-  <li class="fragment" data-fragment-index="0">
-    <strong>Nationalism:</strong> “A political doctrine that strives for the congruence of the cultural and the political unit, i.e. the nation and the state... and to bring all members of the nation within the territory of the state.”
+  <li data-rr-def="nationalism">
+    <strong>Nationalism:</strong> &ldquo;A political doctrine that strives for the congruence of the cultural and the political unit, i.e. the nation and the state... and to bring all members of the nation within the territory of the state.&rdquo;
   </li>
-  <li class="fragment" data-fragment-index="2">
-    <strong>Nativism:</strong> “An ideology which holds that states should be inhabited (<em>almost? ed.</em>) exclusively by members of the ‘native’ group and that ‘nonnative’ elements are fundamentally threatening to the homogeneous nation-state.”
+  <li data-rr-def="nativism">
+    <strong>Nativism:</strong> &ldquo;An ideology which holds that states should be inhabited (<em>almost? ed.</em>) exclusively by members of the &lsquo;native&rsquo; group and that &lsquo;nonnative&rsquo; elements are fundamentally threatening to the homogeneous nation-state.&rdquo;
   </li>
-  <li class="fragment" data-fragment-index="3">
-    <strong>Political Authoritarianism:</strong> “defined in line with... the Frankfurt School[:] ‘a general disposition to glorify, to be subservient to, and remain uncritical toward authoritative figures of the ingroup and to take an attitude of punishing outgroup figures in the name of some moral authority.’”
+  <li data-rr-def="authoritarianism">
+    <strong>Political Authoritarianism:</strong>  &ldquo;a general disposition to glorify, to be subservient to, and remain uncritical toward authoritative figures of the ingroup and to take an [punish] outgroup figures in the name of [morality].&rdquo;<br/>
+    <span style="font-size:0.8em;">See also: <span style="color:grey;">Eckhardt 1991; Altemeyer 1991; Oesterreich 2005; Norris &amp; Inglehart 2019</span></span>
   </li>
-  <li class="fragment" data-fragment-index="3" style="font-size:0.8em;">
-    See also: <span style="color:grey;">Eckhardt, Political Psychology 1991; Oesterreich, Political Psychology 2005; Norris &amp; Inglehart 2019</span>, and Altemeyer's RWA scale (<span style="color:grey;">1991</span>)
+  <li data-rr-def="radical">
+    <strong>Radical:</strong> &ldquo;Opposition to some key features of liberal democracy, most notably political pluralism and the constitutional protection of minorities&rdquo;.
   </li>
-  <li class="fragment" data-fragment-index="4">
-    <strong>Radical:</strong> “Opposition to some key features of liberal democracy, most notably political pluralism and the constitutional protection of minorities”.
-  </li>
-  <li class="fragment" data-fragment-index="6">
-    <!--<strong>Extreme Right:</strong> Conceptual counterpart of the German concept of <em>Rechtsextremismus</em>, parties so hostile to basic democratic order that the state can use surveillance powers, bans, or curtail freedom of association in order to stop them.-->
+  <li data-rr-def="extreme">
+    <strong>Extreme Right:</strong> Conceptual counterpart of the German concept of <em>Rechtsextremismus</em>, parties so hostile to basic democratic order that the state can use surveillance powers, bans, or curtail freedom of association in order to stop them.
   </li>
 </ul>
 </div>
-</div></div>
-<div class="rr-slide-footer-bullets">
-<ul>
-<li class="fragment">Observe that very little about the definition requires a particular attitude towards the market or scope of state economic intervention. <small><a href="#/even-longer-definition">Even Longer Definition</a>, <a href="#/some-rrp-parties-and-leaders">Example RRP Parties</a></small></li>
-<li class="fragment">Measurement characteristics: ④ Nationalism; ⑤ Nativism/Xenophobia; ⑥ Political Authoritarianism; <span style="color:gray;">⑦ Rejection of Electoral Democracy</span>.</li>
-</ul>
+```
+
+:::
+
+::::
+
+```{=html}
+<div class="definitions-footer-bullets">
+  <div class="definitions-footer-slot definitions-footer-slot-1">
+    <div class="definitions-footer-carry">Measuring Populism: ① Good vs. Evil; ② Anti-Elite; ③ Anti-Pluralist.</div>
+  </div>
+  <div class="definitions-footer-slot definitions-footer-slot-2">
+    <div class="fragment fade-in-then-out" data-fragment-index="1">Observe that very little about the definition requires a particular attitude towards the market or scope of state economic intervention. <small><a href="#/even-longer-definition">Even Longer Definition</a>, <a href="#/some-rrp-parties-and-leaders">Example RRP Parties</a></small></div>
+    <div class="fragment" data-fragment-index="2">Measuring &ldquo;Radical Right&rdquo;: ④ Nationalism; ⑤ Nativism/Xenophobia; ⑥ Political Authoritarianism; <span style="color:gray;">⑦ Rejection of Electoral Democracy</span>.</div>
+  </div>
+</div>
+```
+-->
+</section>
+<section id="definitions-rrp" class="slide level2 definitions-combined-slide" data-roadmap="Background">
+<h2>Definitions: Populism &amp; Radical Right</h2>
+<div class="def-combined">
+  <div class="def-combined-half def-combined-populism">
+    <div class="fragment def-combined-section-title" data-fragment-index="1">Populism</div>
+
+    <div class="def-combined-populism-align">
+      <div class="def-combined-books-sizer" aria-hidden="true">
+        <img src="assets/books/mudde_populist_radical_right.jpg" alt="">
+        <img src="assets/books/hawkins_ideational_approach.jpg" alt="">
+        <img src="assets/books/mueller_what_is_populism.jpg" alt="">
+        <img src="assets/books/norris_radical_right.jpg" alt="">
+      </div>
+      <div class="def-combined-populism-stage">
+        <div class="fragment fade-in-then-out def-combined-books" data-fragment-index="0">
+          <img src="assets/books/mudde_populist_radical_right.jpg" alt="The Populist Radical Right: A reader, edited by Cas Mudde">
+          <img src="assets/books/hawkins_ideational_approach.jpg" alt="The Ideational Approach to Populism, edited by Hawkins et al.">
+          <img src="assets/books/mueller_what_is_populism.jpg" alt="What is Populism? by Jan-Werner Müller">
+          <img src="assets/books/norris_radical_right.jpg" alt="Radical Right: Voters and Parties in the Electoral Market, by Pippa Norris">
+        </div>
+
+        <div class="fragment fade-in-then-out def-combined-quote-row" data-fragment-index="1">
+          <div class="def-combined-mudde">
+            <img src="assets/portraits/researchers/cas_mudde_academic_2.webp" alt="Cas Mudde">
+            <small>Cas Mudde<br><em>The Populist Zeitgeist</em>, 2004</small>
+          </div>
+          <blockquote class="def-combined-quote">
+            <p>... an ideology that considers society to be ultimately separated into two homogeneous and antagonistic groups, <span class="fragment marker-highlight marker-yellow" data-fragment-index="1">“the pure people” versus “the corrupt elite”</span>, and which argues that politics should be an expression of the <em>volonté générale</em> (general will) of the people. <span class="fragment marker-highlight marker-orange" data-fragment-index="1">Populism, so defined, has two opposites: elitism and pluralism</span>...</p>
+          </blockquote>
+        </div>
+
+        <div class="fragment def-combined-measure def-combined-measure-populism" data-fragment-index="2">
+          <span>① Good vs. Evil</span>
+          <span>② Anti-Elite</span>
+          <span>③ Anti-Pluralist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="def-combined-half def-combined-radical-right">
+    <div class="fragment def-combined-section-title" data-fragment-index="3">Radical Right</div>
+
+    <div class="def-combined-rr-stage">
+      <div class="fragment fade-in-then-out rr-definitions-panel def-combined-chyrons" data-fragment-index="4">
+        <div class="rr-definitions-flow">
+          <div class="rr-flow-slot rr-flow-slot-chevron" data-rr-def="nationalism">
+            <div class="rr-chevron rr-chevron-first">Nationalism</div>
+          </div>
+          <div class="rr-flow-slot rr-flow-slot-connector" data-rr-def="nativism">
+            <div class="rr-flow-connector">
+              <span class="rr-flow-plus" aria-hidden="true">+</span>
+              <span>Xenophobia</span>
+            </div>
+          </div>
+          <div class="rr-flow-slot rr-flow-slot-chevron" data-rr-def="nativism">
+            <div class="rr-chevron">Nativism</div>
+          </div>
+          <div class="rr-flow-slot rr-flow-slot-connector" data-rr-def="authoritarianism">
+            <div class="rr-flow-connector">
+              <span class="rr-flow-plus" aria-hidden="true">+</span>
+              <span>Political<br>Authoritarianism</span>
+            </div>
+          </div>
+          <div class="rr-flow-slot rr-flow-slot-chevron" data-rr-def="radical">
+            <div class="rr-chevron rr-chevron-key">Radical<br>Right</div>
+          </div>
+          <div class="rr-flow-slot rr-flow-slot-connector rr-flow-dimmed" data-rr-def="extreme">
+            <div class="rr-flow-connector">
+              <span class="rr-flow-plus" aria-hidden="true">+</span>
+              <span>Opposition to<br>Electoral<br>Democracy</span>
+            </div>
+          </div>
+          <div class="rr-flow-slot rr-flow-slot-chevron rr-flow-dimmed" data-rr-def="extreme">
+            <div class="rr-chevron rr-chevron-last">Extreme<br>Right</div>
+          </div>
+        </div>
+        <div class="def-combined-chyron-cite">(Mudde 2007)</div>
+        <ul class="rr-definition-list">
+          <li data-rr-def="nationalism">
+            <strong>Nationalism:</strong> “A political doctrine that strives for the congruence of the cultural and the political unit, i.e. the nation and the state... and to bring all members of the nation within the territory of the state.”
+          </li>
+          <li data-rr-def="nativism">
+            <strong>Nativism:</strong> “An ideology which holds that states should be inhabited (<em>almost? ed.</em>) exclusively by members of the ‘native’ group and that ‘nonnative’ elements are fundamentally threatening to the homogeneous nation-state.”
+          </li>
+          <li data-rr-def="authoritarianism">
+            <strong>Political Authoritarianism:</strong> “a general disposition to glorify, to be subservient to, and remain uncritical toward authoritative figures of the ingroup and to take an [punish] outgroup figures in the name of [morality].”<br>
+            <span style="font-size:0.6em;">See also: <span style="color:grey;">Eckhardt 1991; Altemeyer 1991; Oesterreich 2005; Norris &amp; Inglehart 2019</span></span>
+          </li>
+          <li data-rr-def="radical">
+            <strong>Radical:</strong> “Opposition to some key features of liberal democracy, most notably political pluralism and the constitutional protection of minorities”.
+          </li>
+          <li data-rr-def="extreme">
+            <strong>Extreme Right:</strong> Conceptual counterpart of the German concept of <em>Rechtsextremismus</em>, parties so hostile to basic democratic order that the state can use surveillance powers, bans, or curtail freedom of association in order to stop them.
+          </li>
+        </ul>
+      </div>
+
+      <div class="fragment def-combined-measure def-combined-measure-rr" data-fragment-index="5">
+        <span>④ Nationalism</span>
+        <span>⑤ Nativism</span>
+        <span>⑥ Political Authoritarianism</span>
+        <span class="def-combined-measure-dimmed">⑦ Reject Electoral Democracy</span>
+      </div>
+    </div>
+  </div>
 </div>
 </section>
 <section id="is-the-afd-a-radical-right-populist-party" class="slide level2">
@@ -420,21 +589,7 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
   <div class="afd-ev-caption">Frauke Petry (AfD) with<br>other European Radical-Right Populist leaders</div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-photo afd-ev-photo-farage" data-fragment-index="0">
-  <div class="afd-ev-photo-frame">
-    <img src="assets/photos/leader_photo_afd_farage_2.jpg" alt="AfD leadership with Nigel Farage">
-  </div>
-  <div class="afd-ev-caption">Beatrix von Storch (AfD)<br>with Nigel Farage</div>
-</div>
-
-<div class="fragment afd-ev-card afd-ev-headline afd-ev-headline-fpo" data-fragment-index="0">
-  <img class="afd-ev-headline-logo" src="assets/news/der_standard_logo.png" alt="Der Standard">
-  <div class="afd-ev-headline-date">February 18, 2016</div>
-  <div class="afd-ev-headline-text">Germany's AfD and the FPÖ agree to cooperate.</div>
-  <div class="afd-ev-headline-deck">Vienna – The nationalist opposition party Alternative for Germany (AfD) has announced closer cooperation with the FPÖ. This "Blue Alliance" is the result of the "Visions for Europe" conference held in Düsseldorf, the AfD’s Bavarian state branch announced on Thursday evening.</div>
-</div>
-
-<div class="fragment afd-ev-card afd-ev-ep" data-fragment-index="1">
+<div class="fragment afd-ev-card afd-ev-ep" data-fragment-index="0">
   <div class="afd-ev-ep-chart">
     <img class="slide-image-lightbox" src="assets/photos/seating_chart_ep_2024.png" alt="European Parliament seating chart, 2024–2029">
     <svg class="afd-ev-ep-highlight" viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true">
@@ -478,54 +633,58 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
   </div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-populist" data-fragment-index="2">
+<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-populist" data-fragment-index="1">
   <img class="afd-ev-coding-logo" src="assets/logos/logo_populist_1.png" alt="PopuList">
   <div class="afd-ev-coding-value"><strong>Populist</strong><br><strong>Far-Right (2015–)</strong></div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-parlgov" data-fragment-index="2">
+<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-parlgov" data-fragment-index="1">
   <img class="afd-ev-coding-logo" src="assets/logos/logo_parlgov_1.png" alt="ParlGov">
   <div class="afd-ev-coding-value">8.7/10 Right<br>2.3/10 Pro-EU<br><strong>Right-Wing</strong></div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-manifesto" data-fragment-index="2">
+<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-manifesto" data-fragment-index="1">
   <img class="afd-ev-coding-logo" src="assets/logos/logo_manifesto_project_1.png" alt="Manifesto Project">
   <div class="afd-ev-coding-value">+30 Right<br>+10 Conservative<br>−5 European Integration<br>0 Multiculturalism<br><strong>Nationalist</strong></div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-ches" data-fragment-index="2">
+<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-ches" data-fragment-index="1">
   <img class="afd-ev-coding-logo" src="assets/logos/logo_chapel_hill.png" alt="Chapel Hill Expert Survey">
   <div class="afd-ev-coding-value">9.26/10 Right<br>9.39/10 Authoritarian<br>1.89/7 Pro-EU<br><strong>Radical Right</strong></div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-poppa" data-fragment-index="2">
+<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-poppa" data-fragment-index="1">
   <img class="afd-ev-coding-logo" src="assets/logos/logo_poppa_1.png" alt="POPPA">
   <div class="afd-ev-coding-value">9.44/10 Right<br>9.39/10 Populist<br><strong>Radical Right</strong></div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-gps" data-fragment-index="2">
+<div class="fragment afd-ev-card afd-ev-coding afd-ev-coding-gps" data-fragment-index="1">
   <img class="afd-ev-coding-logo" src="assets/logos/logo_gps.png" alt="Global Party Survey">
   <div class="afd-ev-coding-value">9.47/10 Populist<br>10/10 Restrictive Immigration<br>9.25/10 Anti-Lib. Dem.</div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-bfv" data-fragment-index="3">
-  <img class="afd-ev-bfv-logo" src="assets/logos/logo_bundesamt_fuer_verfassungsschutz_1.png" alt="BfV">
-  <div class="afd-ev-bfv-body">
-    <div class="afd-ev-bfv-label">Certified Extreme Right-Wing<br><span class="afd-ev-bfv-label-de">(gesichert rechtsextrem)</span></div>
-    <div class="afd-ev-bfv-quote">The "ethnicity-and ancestry-based conception of the people that predominates within the party is not compatible with the free democratic order."</div>
-  </div>
-</div>
-
-<div class="fragment afd-ev-card afd-ev-photo afd-ev-photo-remigration" data-fragment-index="4">
+<div class="fragment afd-ev-card afd-ev-photo afd-ev-photo-remigration" data-fragment-index="2">
   <div class="afd-ev-photo-frame">
     <img src="assets/photos/rally_photo_remigration_jetzt_1.jpg" alt="AfD rally with Remigration Jetzt sign">
   </div>
 </div>
 
-<div class="fragment afd-ev-card afd-ev-quote" data-fragment-index="5">
+<div class="fragment afd-ev-card afd-ev-photo afd-ev-photo-poster-land" data-fragment-index="2">
+  <div class="afd-ev-photo-frame">
+    <img src="assets/photos/afd_poster_unser_land.jpg" alt="AfD election poster: Unser Land, unsere Regeln">
+  </div>
+</div>
+
+<div class="fragment afd-ev-card afd-ev-photo afd-ev-photo-poster-islam" data-fragment-index="2">
+  <div class="afd-ev-photo-frame">
+    <img src="assets/photos/afd_poster_islamisierung.jpg" alt="AfD election billboard: Islamisierung stoppen">
+  </div>
+</div>
+
+<div class="fragment afd-ev-card afd-ev-quote" data-fragment-index="3">
   <img class="afd-ev-quote-photo" src="assets/photos/interview_photo_christian_lueth_1.webp" alt="Christian Lüth">
   <div class="afd-ev-quote-body">
-    <div class="afd-ev-quote-text fragment" data-fragment-index="6">
+    <div class="afd-ev-quote-text fragment" data-fragment-index="4">
       <span class="afd-ev-word" style="--i:0">"[T]he</span>
       <span class="afd-ev-word" style="--i:1">worse</span>
       <span class="afd-ev-word" style="--i:2">it</span>
@@ -577,7 +736,7 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 
 <div class="afd-ev-quote-alts" hidden="">
   <template class="afd-ev-quote-alt" data-photo="assets/portraits/afd_leaders/bjoern_hoecke_afd_3.jpg" data-alt="Björn Höcke" data-attr="Björn Höcke, AfD Thuringia Chairman, 2018" data-object-position="center 12%">
-    “A large-scale remigration project will be necessary. And in that, I fear, one will not be able to avoid a policy of ‘well-tempered cruelty,’ […] That means… ugly scenes will not always be avoidable. Even if we will unfortunately lose a few parts of the people who are too weak or unwilling to resist the advancing Africanization[…] and Islamization.”
+    “A large-scale remigration project will be necessary... [We] will not be able to avoid a policy of ‘well-tempered cruelty,’ [… U]gly scenes will not always be avoidable. Even if we will unfortunately lose a few parts of the people who are too weak or unwilling to resist the advancing Africanization[…] and Islamization.”
   </template>
   <template class="afd-ev-quote-alt" data-photo="assets/portraits/afd_leaders/alexander_gauland_afd_1.jpg" data-alt="Alexander Gauland" data-attr="Alexander Gauland, AfD Co-Chairman, 2018" data-object-position="center 18%">
     “Yes, we accept responsibility for the 12 years. But, dear friends, Hitler and the Nazis are just bird shit in more than 1,000 years of successful German history.”
@@ -607,7 +766,7 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 </div>
 <div class="fragment" data-fragment-index="1">
 <ul>
-<li>Fixed election schedules create plausibly exogenous variation in entry timing, while seat share creates variation in treatment dose.</li>
+<li>Fixed election schedules create plausibly exogenous variation in entry timing, while seat share creates variation in treatment dose; ideally suited for diff-in-diff estimation strategy.</li>
 </ul>
 </div>
 <div class="fragment" data-fragment-index="2">
@@ -636,74 +795,73 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 <h2>Past Techniques in Text-as-Data</h2>
 <div class="past-tech-slide">
 <div class="past-tech-lede">
-<ul>
-<li>Key methodological question: How do we code texts as RRP or not?</li>
-</ul>
+<p>How do we code a text as being radical right populist or not?</p>
 </div>
 <div class="past-tech-columns">
 <div class="fragment past-tech-box past-tech-sentiment" data-fragment-index="0">
 <div class="past-tech-title">
-<p>Sentiment Analysis</p>
+<p>Sentiment Analysis<br><small>Dictionary Approach</small></p>
 </div>
-<div class="fragment past-tech-bullets" data-fragment-index="1">
+<div class="past-tech-bullets">
 <ul>
-<li>Unilingual.</li>
-<li>Researcher discretion driven.</li>
-<li>Dictionary operationalization and stopping point unclear.</li>
-<li>Additivity assumption false.</li>
-<li>Struggles with context, sarcasm, quotations, stance. <span style="color:grey;font-size:0.8em;">(Bestvater and Monroe PA 2023)</span></li>
+<li>Unilingual</li>
+<li>Researcher discretion</li>
+<li>Stopping point unclear</li>
+<li>Additivity assumption false</li>
+<li>Bag-of-Words struggles with context, negation, sarcasm, quotations, stance</li>
 </ul>
 </div>
 <p><span class="past-tech-thumb" aria-hidden="true">👎</span></p>
 </div>
-<div class="fragment past-tech-box past-tech-scaling" data-fragment-index="2">
+<div class="fragment past-tech-box past-tech-scaling" data-fragment-index="1">
 <div class="past-tech-title">
-<p>Scaling / Clustering</p>
+<p>Scaling / Clustering<br><small>Wordscore / Wordfish</small></p>
 </div>
-<div class="fragment past-tech-bullets" data-fragment-index="3">
+<div class="past-tech-bullets">
 <ul>
-<li>Unilingual.</li>
-<li>Researcher discretion driven.</li>
-<li>Anchor texts (Wordscores) = weak concept encoding.</li>
-<li>No anchor texts (Wordfish) = All text assumed to be relevant.</li>
-<li>Struggles with context, sarcasm, quotations.</li>
+<li>Unilingual</li>
+<li>Researcher discretion</li>
+<li>Weak concept encoding</li>
+<li>Single topic</li>
+<li>Bag-of-Words struggles with context, negation, sarcasm, quotations, stance</li>
 </ul>
 </div>
 <p><span class="past-tech-thumb" aria-hidden="true">👎</span></p>
 </div>
-<div class="fragment past-tech-box past-tech-bow" data-fragment-index="4">
+<div class="fragment past-tech-box past-tech-bow" data-fragment-index="2">
 <div class="past-tech-title">
-<p>Supervised Learning<br><small>Bag of Words + Human Coders</small></p>
+<p>Supervised Learning<br><small>Human Coders</small></p>
 </div>
-<div class="fragment past-tech-bullets" data-fragment-index="5">
+<div class="past-tech-bullets">
 <ul>
-<li>Unilingual (Features <span class="math inline">\(\leftrightarrow\)</span> Labels).</li>
-<li>Researcher discretion driven.</li>
-<li>Human coding is expensive, ICR issues.</li>
-<li>Sensitivity to estimation model.</li>
-<li>Struggles with context, sarcasm, quotations (feature-side).</li>
+<li>Unilingual</li>
+<li>Researcher discretion</li>
+<li>Human coding is expensive</li>
+<li>Inter-coder reconciliation</li>
+<li>Bag-of-Words struggles with context, negation, sarcasm, quotations, stance</li>
 </ul>
 </div>
 <p><span class="past-tech-thumb" aria-hidden="true">😐</span></p>
 </div>
 </div>
-<div class="fragment past-tech-box past-tech-ideal" data-fragment-index="6">
+<div class="fragment past-tech-box past-tech-ideal" data-fragment-index="3">
 <div class="past-tech-title">
 <p>Ideal Method</p>
 </div>
-<div class="fragment past-tech-eq" data-fragment-index="7">
-<p><span class="past-tech-term">Multilingual</span> <span class="past-tech-plus">+</span> <span class="past-tech-term">Rule-Driven<br>(No Researcher Discretion)</span> <span class="past-tech-plus">+</span> <span class="past-tech-term"><strong>Scales Cheaply</strong></span> <span class="past-tech-plus">+</span> <span class="past-tech-term">Understands<br>Actual Speech</span></p>
+<div class="past-tech-eq">
+<p><span class="past-tech-term">Understands<br>Actual Speech</span> <span class="past-tech-plus">+</span> <span class="past-tech-term">Multilingual</span> <span class="past-tech-plus">+</span> <span class="past-tech-term">Data-Driven<br>(No Researcher Discretion)</span> <span class="past-tech-plus">+</span> <span class="past-tech-term"><strong>Scales Cheaply</strong></span></p>
+</div>
+<p><span class="past-tech-thumb" aria-hidden="true">🤔</span></p>
 </div>
 </div>
-</div>
-<span class="fragment past-tech-chat-trigger" data-fragment-index="8" aria-hidden="true"></span>
+<span class="fragment past-tech-chat-trigger" data-fragment-index="4" aria-hidden="true"></span>
 <div class="past-tech-chat-overlay" hidden="">
   <div class="past-tech-chat-modal past-tech-chat-modal--welcome" role="dialog" aria-modal="true" aria-label="AI chat">
     <div class="past-tech-chat-greeting">Good to see you, Aaron.</div>
     <div class="past-tech-chat-scroll"></div>
     <div class="past-tech-chat-footer">
       <div class="past-tech-chat-disclaimer" hidden="">
-        AI can make mistakes. Check important info. Or use a multi-agentic LLM-as-a-Judge framework (Spoiler Alert: Slide #18).
+        AI can make mistakes. Check important info. Or use a LLM-as-a-Judge framework with multiple agents (Spoiler Alert: Slide #12).
       </div>
       <div class="past-tech-chat-composer" hidden="">
         <span class="past-tech-chat-composer-plus" aria-hidden="true">+</span>
@@ -723,12 +881,12 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 <div class="workflow-items">
 <div class="fragment workflow-item" data-fragment-index="1">
 <div class="workflow-item-title">
-<p>① Supervised Learning with LLMs.</p>
+<p>① <span class="accent-blue">DEAL</span> Framework for Text Classification.</p>
 </div>
 <ul>
-<li>Use Document Embedding Models to transform text into vector feature representations.</li>
-<li>Estimation Models learn mapping from feature space <span class="math inline">\(\mathbb{R}^n \rightarrow [0, 1]\)</span>.</li>
-<li>Label training data with LLMs (and LLM-as-a-Judge).</li>
+<li><span class="accent-blue">D</span>ocument <span class="accent-blue">E</span>mbedding Models transform text into vectors <span class="math inline">\(\mathbb{R}^n\)</span>.</li>
+<li><span class="accent-blue">A</span>utomatic selection of estimation model to learn mapping from feature space <span class="math inline">\(\mathbb{R}^n \rightarrow [0, 1]\)</span>.</li>
+<li><span class="accent-blue">L</span>LMs (and <em>LLM-as-a-Judge</em>) label training data.</li>
 </ul>
 </div>
 <div class="fragment workflow-item" data-fragment-index="2">
@@ -746,33 +904,32 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 </div>
 <div class="fragment workflow-box workflow-data" data-fragment-index="3">
 <div class="workflow-title">
-<p>Data</p>
+<p>Data (<span class="accent-blue">Ask in the Q&amp;A!</span>)</p>
 </div>
 <div class="workflow-items">
-<div class="fragment workflow-item workflow-item--austria" data-fragment-index="4">
+<div class="workflow-item">
 <div class="workflow-item-title">
-<p>③ Austrian National Council Corpus (Training)</p>
+<p>③ German Landtage Corpus</p>
 </div>
 <ul>
-<li><span class="math inline">\(n = 29{,}917\)</span> speeches (2010–2016)</li>
-<li>Used only for developing Populism Detector.</li>
-<li>Used for training as an exogeneous source of German-language populist speech.</li>
-</ul>
-</div>
-<div class="fragment workflow-item" data-fragment-index="5">
-<div class="workflow-item-title">
-<p>④ German Landtage Corpus</p>
-</div>
-<ul>
-<li><span class="math inline">\(n \approx 583{,}000\)</span> speeches (2008–2024) <a href="#/german-lantage-corpus">Corpus Scraping / Cleaning</a></li>
-<li>Used for developing Populism Detector (<span class="math inline">\(n = 10{,}000\)</span>) and estimation (<span class="math inline">\(n \approx 573{,}000\)</span>)</li>
+<li>n&nbsp;≈&nbsp;583,000 speeches (2008–2024). <a href="#/german-lantage-corpus">Corpus Scraping / Cleaning</a></li>
+<li>Used for developing Populism Detector (n&nbsp;=&nbsp;10,000) and estimation.</li>
 <li>Used for training to mitigate transfer loss from Austrian corpus.</li>
 </ul>
 </div>
+<div class="workflow-item">
+<div class="workflow-item-title">
+<p>④ Austrian National Council Corpus (Training)</p>
+</div>
+<ul>
+<li>n&nbsp;=&nbsp;29,917 speeches (2010–2016).</li>
+<li>Used only for developing Populism Detector.</li>
+<li>Exogenous source of German language legislative speech to augment size of training corpus.</li>
+</ul>
 </div>
 </div>
 </div>
-<span class="fragment workflow-fade-austria-trigger" data-fragment-index="6" aria-hidden="true"></span>
+</div>
 </section>
 <section id="training-data-pipeline" class="slide level2 data-pipeline-slide">
 <h2>Training: Data Pipeline</h2>
@@ -787,7 +944,7 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 <div class="pipeline-walk-pred-block">
 <div class="pipeline-walk-pred-steps">
 <div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle X_i\)</span></p>
+<p><span class="math inline">\(\displaystyle X_{i}^{\text{tr}}\)</span></p>
 <div class="pipeline-walk-label">
 <p>raw&nbsp;speech<br>text</p>
 </div>
@@ -821,7 +978,7 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 </div>
 </div>
 <div class="pipeline-walk-annotation">
-<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{X_i \rightarrow f(\cdot) \rightarrow g(\cdot) \rightarrow h(\cdot)}}}_{\scriptstyle\text{Predicted Probability of Populist Speech}}\)</span></p>
+<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{X_{i}^{\text{tr}} \rightarrow f(\cdot) \rightarrow g(\cdot) \rightarrow h(\cdot)}}}_{\scriptstyle\text{Predicted Probability of Populist Speech}}\)</span></p>
 </div>
 </div>
 </div>
@@ -833,13 +990,13 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 <div class="pipeline-walk-j-col">
 <div class="pipeline-walk-j-block">
 <div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle j(X_i)\)</span></p>
+<p><span class="math inline">\(\displaystyle j(X_{i}^{\text{tr}})\)</span></p>
 <div class="pipeline-walk-label">
 <p>LLM-based labeler<br>{0, 1}</p>
 </div>
 </div>
 <div class="pipeline-walk-annotation">
-<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{j(X_i)}}}_{\scriptstyle\text{``Ground Truth''}}\)</span></p>
+<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{j(X_{i}^{\text{tr}})}}}_{\scriptstyle\text{``Ground Truth''}}\)</span></p>
 </div>
 </div>
 </div>
@@ -852,7 +1009,7 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 <div class="pipeline-walk-pred-steps">
 <div class="fragment" data-fragment-index="1">
 <div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle X_i\)</span></p>
+<p><span class="math inline">\(\displaystyle X_{i}^{\text{tr}}\)</span></p>
 <div class="pipeline-walk-label">
 <p>raw&nbsp;speech<br>text</p>
 </div>
@@ -898,31 +1055,31 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 </div>
 </div>
 </div>
-<div class="fragment" data-fragment-index="5">
+<div class="fragment pipeline-walk-annot-frag" data-fragment-index="4">
 <div class="pipeline-walk-annotation">
-<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{X_i \rightarrow f(\cdot) \rightarrow g(\cdot) \rightarrow h(\cdot)}}}_{\scriptstyle\text{Predicted Probability of Populist Speech}}\)</span></p>
+<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{X_{i}^{\text{tr}} \rightarrow f(\cdot) \rightarrow g(\cdot) \rightarrow h(\cdot)}}}_{\scriptstyle\text{Predicted Probability of Populist Speech}}\)</span></p>
 </div>
 </div>
 </div>
 </div>
 <div class="pipeline-walk-gap">
-<div class="fragment pipeline-walk-vs" data-fragment-index="6">
+<div class="fragment pipeline-walk-vs" data-fragment-index="5">
 <p>vs.</p>
 </div>
 </div>
 <div class="pipeline-walk-j-col">
 <div class="pipeline-walk-j-block">
-<div class="fragment" data-fragment-index="6">
+<div class="fragment" data-fragment-index="5">
 <div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle j(X_i)\)</span></p>
+<p><span class="math inline">\(\displaystyle j(X_{i}^{\text{tr}})\)</span></p>
 <div class="pipeline-walk-label">
 <p>LLM-based<br>labeler<br>{0, 1}</p>
 </div>
 </div>
 </div>
-<div class="fragment" data-fragment-index="7">
+<div class="fragment pipeline-walk-annot-frag" data-fragment-index="5">
 <div class="pipeline-walk-annotation">
-<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{j(X_i)}}}_{\scriptstyle\text{``Ground Truth''}}\)</span></p>
+<p><span class="math inline">\(\displaystyle \underbrace{\smash{\phantom{j(X_{i}^{\text{tr}})}}}_{\scriptstyle\text{``Ground Truth''}}\)</span></p>
 </div>
 </div>
 </div>
@@ -932,11 +1089,11 @@ As a <span class="fragment marker-highlight marker-pink" data-fragment-index="6"
 </div>
 </div>
 <div class="data-pipeline-qa">
-<div class="fragment" data-fragment-index="8">
+<div class="fragment" data-fragment-index="6">
 <p><strong>Question:</strong> What <span class="math inline">\(f, g, h,\)</span> and <span class="math inline">\(j\)</span> should I use?</p>
 </div>
-<div class="fragment" data-fragment-index="9">
-<p><strong>Answer:</strong> To avoid <em>researcher degrees of freedom</em>, select them dynamically from a pool of candidates.</p>
+<div class="fragment" data-fragment-index="7">
+<p><strong>Answer:</strong> To avoid <em>researcher degrees of freedom</em> <span style="color:grey;font-size:0.8em;">(Simonsohn 2011)</span>, select them dynamically from a pool of candidates.</p>
 </div>
 </div>
 <div class="data-pipeline-equations">
@@ -958,7 +1115,7 @@ j \in \mathcal{J} &amp;&amp; \text{training labelers}
 </div>
 <div class="pipeline-eq-row pipeline-argmin-eq-row">
 <p><span class="math display">\[
-\class{pipeline-mjx-hl-stars}{(f^{*}, g^{*}, h^{*}, j^{*})} = \class{pipeline-mjx-hl-argmin}{\underset{f,g,h,j}{\operatorname{arg\mkern2mu min}}} \, \class{pipeline-mjx-hl-loss}{\mathcal{L}\big(\class{pipeline-mjx-hl-orange}{h(g(f(X)))},\, \class{pipeline-mjx-hl-blue}{j(X)}\big)}
+\class{pipeline-mjx-hl-stars}{(f^{*}, g^{*}, h^{*}, j^{*})} = \class{pipeline-mjx-hl-argmin}{\underset{f,g,h,j}{\operatorname{argmin}}} \, \class{pipeline-mjx-hl-loss}{\mathcal{L}\big(\class{pipeline-mjx-hl-orange}{h(g(f(X_{i}^{\text{tr}})))},\, \class{pipeline-mjx-hl-blue}{j(X_{i}^{\text{tr}})}\big)}
 \]</span></p>
 </div>
 <div class="pipeline-argmin-bullet">
@@ -1009,32 +1166,32 @@ j \in \mathcal{J} &amp;&amp; \text{training labelers}
 </div>
 <div class="pipeline-eq-row pipeline-argmin-eq-row">
 <p><span class="math display">\[
-\class{pipeline-mjx-hl-stars}{(f^{*}, g^{*}, h^{*}, j^{*})} = \class{pipeline-mjx-hl-argmin}{\underset{f,g,h,j}{\operatorname{arg\mkern2mu min}}} \, \class{pipeline-mjx-hl-loss}{\mathcal{L}\big(\class{pipeline-mjx-hl-orange}{h(g(f(X)))},\, \class{pipeline-mjx-hl-blue}{j(X)}\big)}
+\class{pipeline-mjx-hl-stars}{(f^{*}, g^{*}, h^{*}, j^{*})} = \class{pipeline-mjx-hl-argmin}{\underset{f,g,h,j}{\operatorname{argmin}}} \, \class{pipeline-mjx-hl-loss}{\mathcal{L}\big(\class{pipeline-mjx-hl-orange}{h(g(f(X_{i}^{\text{tr}})))},\, \class{pipeline-mjx-hl-blue}{j(X_{i}^{\text{tr}})}\big)}
 \]</span></p>
 </div>
 <div class="pipeline-argmin-bullet-stack">
-<div class="fragment" data-fragment-index="12">
+<div class="fragment" data-fragment-index="10">
 <div class="pipeline-argmin-bullet">
 <ul>
 <li><strong>argmin</strong>: Loop over every embedder, estimation model, calibrator, and labeler.<br>Select those that <em>minimize</em>…</li>
 </ul>
 </div>
 </div>
-<div class="fragment" data-fragment-index="13">
+<div class="fragment" data-fragment-index="11">
 <div class="pipeline-argmin-bullet">
 <ul>
 <li>… the loss function over the training data…</li>
 </ul>
 </div>
 </div>
-<div class="fragment" data-fragment-index="14">
+<div class="fragment" data-fragment-index="12">
 <div class="pipeline-argmin-bullet">
 <ul>
 <li>… comparing the modeled output probability to the LLM labels…</li>
 </ul>
 </div>
 </div>
-<div class="fragment" data-fragment-index="15">
+<div class="fragment" data-fragment-index="13">
 <div class="pipeline-argmin-bullet">
 <ul>
 <li>Store these optimum functions for use on the full corpus…</li>
@@ -1056,6 +1213,12 @@ j \in \mathcal{J} &amp;&amp; \text{training labelers}
 </div>
 </div>
 <div class="pipeline-eq-stack">
+<div class="fragment pipeline-eq-frag-trigger" data-fragment-index="8">
+
+</div>
+<div class="fragment pipeline-eq-frag-trigger" data-fragment-index="9">
+
+</div>
 <div class="fragment pipeline-eq-frag-trigger" data-fragment-index="10">
 
 </div>
@@ -1074,23 +1237,17 @@ j \in \mathcal{J} &amp;&amp; \text{training labelers}
 <div class="fragment pipeline-eq-frag-trigger" data-fragment-index="15">
 
 </div>
-<div class="fragment pipeline-eq-frag-trigger" data-fragment-index="16">
-
-</div>
-<div class="fragment pipeline-eq-frag-trigger" data-fragment-index="17">
-
 </div>
 </div>
 </div>
-</div>
-<div class="fragment pipeline-slide-footer" data-fragment-index="17">
+<div class="fragment pipeline-slide-footer" data-fragment-index="15">
 <ul>
 <li>Focus today on embedders, estimation, and labelers.<br> <small>Need more? <a href="./#calibration-models-mathcalh">Calibration Models</a>, <a href="./#loss-function-mathcall">Loss Function</a></small></li>
 </ul>
 </div>
 </section>
 <section id="document-embedders-mathcalf" class="slide level2 document-embedders-slide">
-<h2>Document Embedders (<span class="math inline">\(\mathcal{F}\)</span>) → Estimation Models (<span class="math inline">\(\mathcal{G}\)</span>)</h2>
+<h2><span class="doc-emb-title-f"><span class="accent-blue">D</span>ocument <span class="accent-blue">E</span>mbedders</span> → <span class="doc-emb-title-g"><span class="accent-blue">A</span>uto. Select Estimation Model</span></h2>
 <div class="columns document-embedders-columns">
 <div class="column" style="width:38%;">
 <div class="fragment" data-fragment-index="0">
@@ -1098,7 +1255,7 @@ j \in \mathcal{J} &amp;&amp; \text{training labelers}
 </div>
 <div class="fragment" data-fragment-index="2">
 <div class="embedding-models-table-wrap">
-<table class="caption-top" style="width:100%; border-collapse: collapse; font-size: 0.55em;">
+<table class="caption-top" data-quarto-postprocess="true" style="width:100%; border-collapse: collapse; font-size: 0.55em;">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Embedder</th>
@@ -1170,7 +1327,8 @@ The mapping of text to space involves a model trained on a massive corpus, optim
 </li>
 </ul>
 </div>
-<div class="fragment fade-out document-embedders-g-bullets" data-fragment-index="6">
+<div class="fragment document-embedders-g-panel" data-fragment-index="4">
+<div class="document-embedders-g-bullets">
 <ul>
 <li class="fragment" data-fragment-index="4">
 We have no belief <em>a priori</em> about how many and which features in the embedding space are useful for learning the gradient between output labels.
@@ -1184,7 +1342,7 @@ As a result, fit many different (25) model classes and take the winner.
 <div class="document-embedders-g-tables-inner">
 <div class="estimation-models-table-stack">
 
-<table class="caption-top" style="width:100%; border-collapse: collapse; font-size: 0.58em;">
+<table class="caption-top" data-quarto-postprocess="true" style="width:100%; border-collapse: collapse; font-size: 0.58em;">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Traditional Models</th>
@@ -1207,7 +1365,7 @@ As a result, fit many different (25) model classes and take the winner.
 </table>
 
 
-<table class="caption-top" style="width:100%; border-collapse: collapse; font-size: 0.58em; margin-top: 0.6em;">
+<table class="caption-top" data-quarto-postprocess="true" style="width:100%; border-collapse: collapse; font-size: 0.58em; margin-top: 0.6em;">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Machine Learning</th>
@@ -1223,173 +1381,295 @@ As a result, fit many different (25) model classes and take the winner.
 <tr class="odd">
 <td style="padding: 0.12em 0.4em">ExtraTrees</td>
 </tr>
-<tr class="even">
+</tbody>
+</table>
+
+<p class="estimation-models-column-links" style="font-size: 0.6em; margin-top: 0.75em; line-height: 1.4;">
+  <a href="#/model-parameterization">Model Parameterization</a>
+</p>
+</div>
+<div class="estimation-models-table-stack">
+
+<table class="caption-top" data-quarto-postprocess="true" style="width:100%; border-collapse: collapse; font-size: 0.58em;">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Machine Learning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
 <td style="padding: 0.12em 0.4em">LASSO Linear Regression</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="padding: 0.12em 0.4em">LightGBM</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="padding: 0.12em 0.4em">Random Forest</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="padding: 0.12em 0.4em">SVM (Linear)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="padding: 0.12em 0.4em">SVM (Gaussian)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="padding: 0.12em 0.4em">XGBoost</td>
 </tr>
 </tbody>
 </table>
 
-<p class="estimation-models-column-links" style="font-size: 0.6em; margin-top: 0.75em; line-height: 1.4;">
-  <a href="#/model-parameterization">Model Parameterization</a><br>
-  <a href="#/model-performance">Model Performance</a>
-</p>
-</div>
-<div class="embedding-models-table-wrap">
+<div class="embedding-models-table-wrap" style="margin-top: 0.6em;">
 
-<table class="caption-top" style="width:100%; border-collapse: collapse; font-size: 0.58em;">
+<table class="caption-top" data-quarto-postprocess="true" style="width:100%; border-collapse: collapse; font-size: 0.58em;">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Neural Networks</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
-<td style="padding: 0.12em 0.4em">Neural Network 1</td>
-</tr>
-<tr class="even">
-<td style="padding: 0.12em 0.4em">Neural Network 2</td>
-</tr>
 <tr class="embedding-models-row-highlight odd" style="--marker-color: rgba(255, 236, 140, 0.85);">
-<td style="padding: 0.12em 0.4em"><a href="#//neural-network-3">Neural Network 3</a></td>
-</tr>
-<tr class="even">
-<td style="padding: 0.12em 0.4em">Neural Network 4</td>
-</tr>
-<tr class="odd">
-<td style="padding: 0.12em 0.4em">Neural Network 5</td>
-</tr>
-<tr class="even">
-<td style="padding: 0.12em 0.4em">Neural Network 6</td>
-</tr>
-<tr class="odd">
-<td style="padding: 0.12em 0.4em">Neural Network 7</td>
-</tr>
-<tr class="even">
-<td style="padding: 0.12em 0.4em">Neural Network 8</td>
-</tr>
-<tr class="odd">
-<td style="padding: 0.12em 0.4em">Neural Network 9</td>
-</tr>
-<tr class="even">
-<td style="padding: 0.12em 0.4em">Neural Network 10</td>
-</tr>
-<tr class="odd">
-<td style="padding: 0.12em 0.4em">Attention-Gated Network</td>
+<td class="estimation-models-nn-cell" style="padding: 0.12em 0.4em"><span class="estimation-models-nn-label estimation-models-nn-variations fragment fade-out" data-fragment-index="7">11× architectural variations</span> <span class="estimation-models-nn-label estimation-models-nn-chosen fragment" data-fragment-index="7"><a href="#//neural-network-3">Neural Network 3</a></span></td>
 </tr>
 </tbody>
 </table>
 
 <span class="fragment embedding-models-row-highlight-trigger" data-fragment-index="7" style="position:absolute; width:0; height:0; overflow:hidden;"></span>
 </div>
+<p class="estimation-models-column-links" style="font-size: 0.6em; margin-top: 0.75em; line-height: 1.4;">
+  <a href="#/model-performance">Model Performance</a>
+</p>
+</div>
+</div>
 </div>
 </div>
 </div></div>
 </section>
-<section id="training-labelers-mathcalj" class="slide level2 training-labelers-slide">
-<h2>Training Labelers (<span class="math inline">\(\mathcal{J}\)</span>)</h2>
+<section id="llm-labelers-and-llm-as-a-judge" class="slide level2 training-labelers-slide">
+<h2><span class="accent-blue">L</span>LM Labelers and LLM-as-a-Judge</h2>
 <div class="training-labelers-layout">
 <div class="columns training-labelers-columns">
 
 <div class="column training-labelers-left" style="width:32%;">
-<div class="fragment" data-fragment-index="2">
+<div class="fragment" data-fragment-index="1">
 <div class="embedding-models-table-wrap">
 
-<table class="caption-top" style="width:100%; border-collapse: collapse; font-size: 0.72em;">
+<table class="training-labelers-table caption-top" data-quarto-postprocess="true" style="width:100%; border-collapse: collapse; font-size: 0.72em;">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Labeler</th>
-<th data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Type</th>
+<th class="training-labelers-type-col" data-quarto-table-cell-role="th" style="text-align: left; padding: 0.2em 0.4em;">Type</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="padding: 0.15em 0.4em">Distant Supervision</td>
-<td style="padding: 0.15em 0.4em">Baseline</td>
+<td style="padding: 0.15em 0.4em"><span style="color:grey;">Distant Supervision</span></td>
+<td class="training-labelers-type-col" style="padding: 0.15em 0.4em"><span style="color:grey;">Baseline</span></td>
 </tr>
 <tr class="even">
 <td style="padding: 0.15em 0.4em"><span style="font-variant-caps: small-caps;">OpenAI</span></td>
-<td style="padding: 0.15em 0.4em">$</td>
+<td class="training-labelers-type-col" style="padding: 0.15em 0.4em">$</td>
 </tr>
 <tr class="odd">
 <td style="padding: 0.15em 0.4em"><span style="font-variant-caps: small-caps;">Gemini</span></td>
-<td style="padding: 0.15em 0.4em">$</td>
+<td class="training-labelers-type-col" style="padding: 0.15em 0.4em">$</td>
 </tr>
 <tr class="even">
 <td style="padding: 0.15em 0.4em"><span style="font-variant-caps: small-caps;">Qwen</span></td>
-<td style="padding: 0.15em 0.4em">Open Source</td>
+<td class="training-labelers-type-col" style="padding: 0.15em 0.4em">Open Source</td>
 </tr>
-<tr class="embedding-models-row-highlight odd" style="--marker-color: rgba(255, 236, 140, 0.85);">
-<td style="padding: 0.15em 0.4em">LLM-as-a-Judge</td>
-<td style="padding: 0.15em 0.4em">$</td>
+<tr class="training-labelers-fifth-row embedding-models-row-highlight odd" style="--marker-color: rgba(255, 236, 140, 0.85);">
+<td style="padding: 0.15em 0.4em"><div class="training-labelers-fifth-swap">
+<span class="training-labelers-fifth-base" aria-hidden="true">Multiple Agents?</span> <span class="fragment training-labelers-fifth-swap-item" data-fragment-index="2">Multiple Agents?</span> <span class="fragment training-labelers-fifth-swap-item" data-fragment-index="12">LLM-as-a-Judge</span>
+</div></td>
+<td class="training-labelers-type-col" style="padding: 0.15em 0.4em"><div class="training-labelers-fifth-swap">
+<span class="training-labelers-fifth-base" aria-hidden="true">Open Source</span> <span class="fragment training-labelers-fifth-swap-item" data-fragment-index="2">?</span> <span class="fragment training-labelers-fifth-swap-item" data-fragment-index="12">$</span>
+</div></td>
 </tr>
 </tbody>
 </table>
 
 <p class="training-labelers-table-links" style="font-size: 0.6em; margin-top: 0.75em; line-height: 1.4;">
   <a href="#/labeler-correlations">Choice of Labelers</a><br>
+  <a href="#/llm-prompt">Prompt?</a><br>
   <a href="#/llm-reasons-for-coding-y_i-1">Example Reasoning</a><br>
   <a href="#/llm-as-a-judge-details">LLM-as-a-Judge Details</a><br>
   <a href="#/judge-selects">Which LLMs agree with Judge?</a>
 </p>
-<span class="fragment embedding-models-row-highlight-trigger" data-fragment-index="4" style="position:absolute; width:0; height:0; overflow:hidden;"></span>
+<span class="fragment embedding-models-row-highlight-trigger" data-fragment-index="13" style="position:absolute; width:0; height:0; overflow:hidden;"></span>
 </div>
 </div>
 </div><div class="column training-labelers-right" style="width:68%;">
 <div class="training-labelers-right-stage">
 
 <div class="training-labelers-bullets">
+<div class="fragment training-labelers-workflow-subhead" data-fragment-index="4">Multi-Agent Reconciliation Workflow:</div>
 <ul>
-<li class="fragment" data-fragment-index="0">Five labelers are asked to classify the speeches as <span style="white-space: nowrap;">(radical right) populist (<span class="math inline">\(y_i = 1\)</span>)</span> or not <span style="white-space: nowrap;">(<span class="math inline">\(y_i = 0\)</span>) or to discard them as boilerplate.</span></li>
-<li class="fragment" data-fragment-index="1">From informal experimentation, LLMs are not highly sensitive to the level of specificity in the prompt; the LLM’s internal knowledge of the concept is good. <small><a href="#/llm-prompt">Prompt?</a></small></li>
-<li class="fragment" data-fragment-index="3">LLM-as-a-Judge is a form of inter-coder reconciliation. When coders disagree, use an LLM to adjudicate who has it right.</li>
+<li class="fragment training-labelers-b1" data-fragment-index="0">Labelers asked to classify the speeches as (radical right) populist <span style="white-space: nowrap;">(<span class="math inline">\(y_i = 1\)</span>)</span> or not <span style="white-space: nowrap;">(<span class="math inline">\(y_i = 0\)</span>)</span> or to discard them as boilerplate.</li>
+<li class="fragment training-labelers-b2" data-fragment-index="2">Besides competing labelers against each other individually, what if we could make use of multiple agents to mitigate errors and risk of hallucination.</li>
+<li class="fragment training-labelers-b2" data-fragment-index="3">To combine results from multiple agents, we need a social choice mechanism.</li>
+<li class="fragment training-labelers-b-agree" data-fragment-index="4">
+  If coders all agree, move on.
+  <div class="fragment training-labelers-agree-fig" data-fragment-index="5" aria-hidden="true">
+    <div class="training-labelers-fig-spacer" aria-hidden="true"></div>
+    <svg class="training-labelers-diagram" viewbox="0 0 360 92" role="img" aria-label="Three coders agree on blue">
+      <rect x="14" y="4" width="40" height="32" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+      <circle cx="34" cy="20" r="10" fill="#3b82f6"></circle>
+      <text x="34" y="72" text-anchor="middle" font-size="32">🤖</text>
+      <rect x="70" y="4" width="40" height="32" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+      <circle cx="90" cy="20" r="10" fill="#3b82f6"></circle>
+      <text x="90" y="72" text-anchor="middle" font-size="32">🤖</text>
+      <rect x="126" y="4" width="40" height="32" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+      <circle cx="146" cy="20" r="10" fill="#3b82f6"></circle>
+      <text x="146" y="72" text-anchor="middle" font-size="32">🤖</text>
+      <line x1="184" y1="46" x2="268" y2="46" stroke="#444" stroke-width="3"></line>
+      <polygon points="268,38 286,46 268,54" fill="#444"></polygon>
+      <circle cx="308" cy="46" r="16" fill="#3b82f6"></circle>
+    </svg>
+  </div>
+</li>
+<li class="fragment" data-fragment-index="6">
+  But what happens when coders disagree?
+  <div class="training-labelers-fig-spacer" aria-hidden="true"></div>
+  <div class="training-labelers-dispute-figs">
+    <div class="fragment training-labelers-dispute-col" data-fragment-index="7">
+      <div class="training-labelers-diagram-label">1. Majority Choice</div>
+      <svg class="training-labelers-diagram" viewbox="0 0 160 128" role="img" aria-label="Majority choice yields red">
+        <rect x="14" y="2" width="34" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+        <circle cx="31" cy="16" r="8" fill="#ef4444"></circle>
+        <text x="31" y="58" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+        <rect x="63" y="2" width="34" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+        <circle cx="80" cy="16" r="8" fill="#ef4444"></circle>
+        <text x="80" y="58" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+        <rect x="112" y="2" width="34" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+        <circle cx="129" cy="16" r="8" fill="#3b82f6"></circle>
+        <text x="129" y="58" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+        <line x1="80" y1="72" x2="80" y2="90" stroke="#444" stroke-width="2.5"></line>
+        <polygon points="72,90 80,104 88,90" fill="#444"></polygon>
+        <circle cx="80" cy="118" r="12" fill="#ef4444"></circle>
+      </svg>
+    </div>
+    <div class="fragment training-labelers-dispute-col" data-fragment-index="8">
+      <div class="training-labelers-diagram-label">2. Jury Deliberation</div>
+      <div class="training-labelers-diagram-swap">
+        <div class="fragment training-labelers-diagram-swap-item" data-fragment-index="7">
+          <svg class="training-labelers-diagram" viewbox="0 0 180 148" role="img" aria-label="Jury deliberation with disagreement">
+            <defs>
+              <marker id="tl-jury-end-a" markerwidth="6" markerheight="6" refx="5" refy="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#666"></polygon>
+              </marker>
+              <marker id="tl-jury-start-a" markerwidth="6" markerheight="6" refx="1" refy="3" orient="auto">
+                <polygon points="6 0, 0 3, 6 6" fill="#666"></polygon>
+              </marker>
+            </defs>
+            <!-- Identical vote→robot gap for all three: box bottom 26px above robot center -->
+            <!-- top robot @58, box y=4..32; BL/BR robots @122, boxes y=68..96 -->
+            <line x1="80" y1="70" x2="50" y2="108" stroke="#666" stroke-width="1.6" marker-start="url(#tl-jury-start-a)" marker-end="url(#tl-jury-end-a)"></line>
+            <line x1="100" y1="70" x2="130" y2="108" stroke="#666" stroke-width="1.6" marker-start="url(#tl-jury-start-a)" marker-end="url(#tl-jury-end-a)"></line>
+            <line x1="54" y1="122" x2="126" y2="122" stroke="#666" stroke-width="1.6" marker-start="url(#tl-jury-start-a)" marker-end="url(#tl-jury-end-a)"></line>
+            <rect x="72" y="4" width="36" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="90" cy="18" r="8" fill="#ef4444"></circle>
+            <text x="90" y="58" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+            <rect x="18" y="68" width="36" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="36" cy="82" r="8" fill="#ef4444"></circle>
+            <text x="36" y="122" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+            <rect x="126" y="68" width="36" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="144" cy="82" r="8" fill="#3b82f6"></circle>
+            <text x="144" y="122" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+          </svg>
+        </div>
+        <div class="fragment training-labelers-diagram-swap-item" data-fragment-index="9">
+          <svg class="training-labelers-diagram" viewbox="0 0 180 148" role="img" aria-label="Jury reaches blue consensus">
+            <defs>
+              <marker id="tl-jury-end-b" markerwidth="6" markerheight="6" refx="5" refy="3" orient="auto">
+                <polygon points="0 0, 6 3, 0 6" fill="#666"></polygon>
+              </marker>
+              <marker id="tl-jury-start-b" markerwidth="6" markerheight="6" refx="1" refy="3" orient="auto">
+                <polygon points="6 0, 0 3, 6 6" fill="#666"></polygon>
+              </marker>
+            </defs>
+            <line x1="80" y1="70" x2="50" y2="108" stroke="#666" stroke-width="1.6" marker-start="url(#tl-jury-start-b)" marker-end="url(#tl-jury-end-b)"></line>
+            <line x1="100" y1="70" x2="130" y2="108" stroke="#666" stroke-width="1.6" marker-start="url(#tl-jury-start-b)" marker-end="url(#tl-jury-end-b)"></line>
+            <line x1="54" y1="122" x2="126" y2="122" stroke="#666" stroke-width="1.6" marker-start="url(#tl-jury-start-b)" marker-end="url(#tl-jury-end-b)"></line>
+            <rect x="72" y="4" width="36" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="90" cy="18" r="8" fill="#3b82f6"></circle>
+            <text x="90" y="58" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+            <rect x="18" y="68" width="36" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="36" cy="82" r="8" fill="#3b82f6"></circle>
+            <text x="36" y="122" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+            <rect x="126" y="68" width="36" height="28" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="144" cy="82" r="8" fill="#3b82f6"></circle>
+            <text x="144" y="122" text-anchor="middle" dominant-baseline="central" font-size="24">🤖</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="fragment training-labelers-dispute-col" data-fragment-index="10">
+      <div class="training-labelers-diagram-label">3. LLM-as-a-Judge</div>
+      <div class="training-labelers-diagram-swap">
+        <div class="fragment training-labelers-diagram-swap-item" data-fragment-index="9">
+          <svg class="training-labelers-diagram" viewbox="0 0 180 148" role="img" aria-label="Judge oversees disagreeing coders">
+            <image href="assets/icons/robot_judge.png" x="60" y="4" width="60" height="60" preserveaspectratio="xMidYMid meet"></image>
+            <rect x="10" y="72" width="32" height="26" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="26" cy="85" r="7" fill="#ef4444"></circle>
+            <text x="26" y="122" text-anchor="middle" dominant-baseline="central" font-size="22">🤖</text>
+            <rect x="74" y="72" width="32" height="26" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="90" cy="85" r="7" fill="#ef4444"></circle>
+            <text x="90" y="122" text-anchor="middle" dominant-baseline="central" font-size="22">🤖</text>
+            <rect x="138" y="72" width="32" height="26" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="154" cy="85" r="7" fill="#3b82f6"></circle>
+            <text x="154" y="122" text-anchor="middle" dominant-baseline="central" font-size="22">🤖</text>
+          </svg>
+        </div>
+        <div class="fragment training-labelers-diagram-swap-item" data-fragment-index="11">
+          <svg class="training-labelers-diagram" viewbox="0 0 180 148" role="img" aria-label="Judge announces red">
+            <image href="assets/icons/robot_judge.png" x="60" y="4" width="60" height="60" preserveaspectratio="xMidYMid meet"></image>
+            <rect x="128" y="18" width="40" height="30" rx="5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="148" cy="33" r="9" fill="#ef4444"></circle>
+            <rect x="10" y="72" width="32" height="26" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="26" cy="85" r="7" fill="#ef4444"></circle>
+            <text x="26" y="122" text-anchor="middle" dominant-baseline="central" font-size="22">🤖</text>
+            <rect x="74" y="72" width="32" height="26" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="90" cy="85" r="7" fill="#ef4444"></circle>
+            <text x="90" y="122" text-anchor="middle" dominant-baseline="central" font-size="22">🤖</text>
+            <rect x="138" y="72" width="32" height="26" rx="4" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"></rect>
+            <circle cx="154" cy="85" r="7" fill="#3b82f6"></circle>
+            <text x="154" y="122" text-anchor="middle" dominant-baseline="central" font-size="22">🤖</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</li>
 </ul>
 </div>
 
 <div class="training-labelers-ab-panel">
+<div class="training-labelers-ab-subhead">Reconciliation Results</div>
 <div class="training-labelers-ab-frame">
-<div class="fragment llm-judge-ab-swap" data-fragment-index="5">
-<img src="assets/figures/llm_as_a_judge_AB_frame1.png" alt="" decoding="async" loading="eager">
+<div class="fragment llm-judge-ab-swap" data-fragment-index="14">
+<img src="assets/figures/llm_as_a_judge_A_frame1.png" alt="" decoding="async" loading="eager">
 </div>
-<div class="fragment llm-judge-ab-swap" data-fragment-index="6">
-<img src="assets/figures/llm_as_a_judge_AB_frame2.png" alt="" decoding="async" loading="eager">
+<div class="fragment llm-judge-ab-swap" data-fragment-index="15">
+<img src="assets/figures/llm_as_a_judge_A_frame2.png" alt="" decoding="async" loading="eager">
 </div>
-<div class="fragment llm-judge-ab-swap" data-fragment-index="7">
-<img src="assets/figures/llm_as_a_judge_AB_frame3.png" alt="" decoding="async" loading="eager">
-</div>
-<div class="fragment llm-judge-ab-swap" data-fragment-index="8">
-<img class="slide-image-lightbox" src="assets/figures/llm_as_a_judge_AB_frame4.png" alt="LLM-as-a-Judge agreement and adjudication results" decoding="async" loading="eager">
+<div class="fragment llm-judge-ab-swap" data-fragment-index="16">
+<img src="assets/figures/llm_as_a_judge_A_frame3.png" alt="" decoding="async" loading="eager">
 </div>
 </div>
 
 <div class="training-labelers-ab-footer">
-<div class="fragment fade-in-then-out training-labelers-ab-footer-bullet" data-fragment-index="6">
+<div class="fragment fade-in-then-out training-labelers-ab-footer-bullet" data-fragment-index="15">
 <ul>
 <li>In ~80% of cases, all three LLMs agree, and we don’t engage the Judge.</li>
 </ul>
 </div>
-<div class="fragment fade-in-then-out training-labelers-ab-footer-bullet" data-fragment-index="7">
+<div class="fragment fade-in-then-out training-labelers-ab-footer-bullet" data-fragment-index="16">
 <ul>
-<li>Majority view is often correct, but there is a value add on top of majority vote.</li>
-</ul>
-</div>
-<div class="fragment fade-in-then-out training-labelers-ab-footer-bullet" data-fragment-index="8">
-<ul>
-<li>Benefits accrue across all three classifications.</li>
+<li>Judge improves over majority vote: picks minority view in 20-30% of cases.</li>
 </ul>
 </div>
 </div>
@@ -1465,7 +1745,7 @@ As a result, fit many different (25) model classes and take the winner.
 <div class="columns pipeline-results-columns">
 <div class="column" style="width:38%;">
 <div class="fragment" data-fragment-index="1">
-<table class="pipeline-results-table caption-top">
+<table class="pipeline-results-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Metric</th>
@@ -1509,20 +1789,19 @@ As a result, fit many different (25) model classes and take the winner.
 </div><div class="column" style="width:54%;">
 <ul class="pipeline-results-bullets">
 <li class="fragment" data-fragment-index="2">Performance is generally quite good.</li>
-<li class="fragment" data-fragment-index="3">Ample guarding against overfitting.</li>
-<li class="fragment" data-fragment-index="4"><span class="pipeline-results-bullet-parent">But “Ground Truth” are just LLM labels?!</span>
+<li class="fragment" data-fragment-index="3"><span class="pipeline-results-bullet-parent">But “Ground Truth” are just LLM labels?!</span>
   <ul class="pipeline-results-sub-bullets">
     <li>Common problem, also an issue with human coders.</li>
   </ul>
 </li>
-<li class="fragment" data-fragment-index="5">Next step: Validation.</li>
+<li class="fragment" data-fragment-index="4">Next step: Validation.</li>
 </ul>
 </div></div>
 </div>
 <!-- {{< include _validation.qmd >}} -->
 </section>
-<section id="measure-validation-sample" class="slide level2 validation-condensed-slide">
-<h2>Measure Validation Sample</h2>
+<section id="measure-validation" class="slide level2 validation-condensed-slide">
+<h2>Measure Validation</h2>
 <div class="validation-condensed-layout">
 
 <div class="validation-condensed-main">
@@ -1535,7 +1814,7 @@ As a result, fit many different (25) model classes and take the winner.
 <div class="validation-condensed-col-title">Measurement Characteristics <span class="math inline">\((y_i = 1)\)</span></div>
 <div>
 
-<table class="caption-top">
+<table class="caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Reason in LLM Coding</th>
@@ -1588,9 +1867,9 @@ As a result, fit many different (25) model classes and take the winner.
 
 <div class="validation-condensed-col validation-condensed-col-face fragment" data-fragment-index="1">
 <div class="validation-condensed-col-title">Face Validity (Germany)</div>
-<div class="condensed-row-highlight-wrap" data-highlight-fragment="2">
+<div class="condensed-row-highlight-wrap" data-highlight-fragment="2" data-highlight-until="4">
 
-<table class="caption-top">
+<table class="caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Party</th>
@@ -1682,96 +1961,88 @@ As a result, fit many different (25) model classes and take the winner.
 </div>
 
 </div>
+</section>
+<section id="measurement-takeaways" class="slide level2 measurement-takeaways-slide">
+<h2>Measurement Takeaways</h2>
+<div class="fragment" data-fragment-index="0">
+<div class="pipeline-results-walk">
+<div class="pipeline-walk-layout">
+<div class="pipeline-walk-pred-col">
+<div class="pipeline-walk-pred-block">
+<div class="pipeline-walk-pred-steps">
+<div class="pipeline-walk-step">
+<p><span class="math inline">\(\displaystyle X_i\)</span></p>
+<div class="pipeline-walk-label">
+<p>raw&nbsp;speech<br>text</p>
+</div>
+</div>
+<div class="pipeline-walk-arrow">
+<p><span class="math inline">\(\displaystyle \rightarrow\)</span></p>
+</div>
+<div class="pipeline-walk-step">
+<p><span class="math inline">\(\displaystyle f(\cdot)\)</span></p>
+<div class="pipeline-walk-label pipeline-results-embedder-label">
+<p><span style="font-variant-caps: small-caps;">Gemini-<br>Embedding-001</span><br><span class="math inline">\(\mathbb{R}^{768}\)</span></p>
+</div>
+</div>
+<div class="pipeline-walk-arrow">
+<p><span class="math inline">\(\displaystyle \rightarrow\)</span></p>
+</div>
+<div class="pipeline-walk-step">
+<p><span class="math inline">\(\displaystyle g(\cdot)\)</span></p>
+<div class="pipeline-walk-label">
+<p>Neural Network 3</p>
+</div>
+</div>
+<div class="pipeline-walk-arrow">
+<p><span class="math inline">\(\displaystyle \rightarrow\)</span></p>
+</div>
+<div class="pipeline-walk-step">
+<p><span class="math inline">\(\displaystyle h(\cdot)\)</span></p>
+<div class="pipeline-walk-label">
+<p>Platt<br>Scaling</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="pipeline-walk-gap">
+<div class="pipeline-walk-vs">
+<p>vs.</p>
+</div>
+</div>
+<div class="pipeline-walk-j-col">
+<div class="pipeline-walk-j-block">
+<div class="pipeline-walk-step">
+<p><span class="math inline">\(\displaystyle j(X_i)\)</span></p>
+<div class="pipeline-walk-label">
+<p>LLM-as-a-Judge<br>Labels</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<ul>
+<li class="fragment" data-fragment-index="0"><span class="accent-blue">D</span>ocument <span class="accent-blue">E</span>mbedding, <span class="accent-blue">A</span>utomated Model Selection, <span class="accent-blue">L</span>LM Labeler workflow broadly useful for text classification today.</li>
+<li class="fragment" data-fragment-index="1">LLM-as-a-Judge is both cheap and effective; improvements over majority vote.</li>
+<li class="fragment" data-fragment-index="2">Methodology entirely portable to all other OECD countries, conditional on state recordkeeping.</li>
+<li class="fragment" data-fragment-index="3">Pre-Trained model from this paper likely portable to other countries, subject to transfer loss (mitigate with extra training data).</li>
+<li class="fragment" data-fragment-index="4">Measurement of high-RRP speech passes wide variety of validation hurdles; other concepts likely to fare similarly.</li>
+</ul>
 </section></section>
 <section>
 <section id="results" class="title-slide slide level1 dunst-green center" data-roadmap="Results" data-visibility="uncounted">
 <h1>Results</h1>
 
 </section>
-<section id="separating-demand-from-entry" class="slide level2 demand-entry-slide">
-<h2>Separating Demand From Entry</h2>
-<div class="demand-entry-body">
-  <div class="fragment demand-entry-timeline" data-fragment-index="0">
-    <div class="demand-entry-track">
-      <div class="fragment demand-entry-overbraces" data-fragment-index="2">
-        <div class="demand-entry-overbrace demand-entry-overbrace-before">
-          <span class="demand-entry-overbrace-label">RRP Speech<br>Before Entry</span>
-          <div class="demand-entry-brace" aria-hidden="true">
-            <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
-              <path d="M 3,22 C 3,9 3,9 16,9 L 100,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
-            </svg>
-            <svg class="demand-entry-brace-tip" viewbox="0 0 44 24" preserveaspectratio="none">
-              <path d="M 0,9 C 8,9 12,9 14,9 C 18,9 19,5 22,1.5 C 25,5 26,9 30,9 C 32,9 36,9 44,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
-            </svg>
-            <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
-              <path d="M 0,9 L 84,9 C 97,9 97,9 97,22" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
-            </svg>
-          </div>
-        </div>
-        <div class="demand-entry-overbrace demand-entry-overbrace-after">
-          <span class="demand-entry-overbrace-label">RRP Speech<br>After Entry</span>
-          <div class="demand-entry-brace" aria-hidden="true">
-            <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
-              <path d="M 3,22 C 3,9 3,9 16,9 L 100,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
-            </svg>
-            <svg class="demand-entry-brace-tip" viewbox="0 0 44 24" preserveaspectratio="none">
-              <path d="M 0,9 C 8,9 12,9 14,9 C 18,9 19,5 22,1.5 C 25,5 26,9 30,9 C 32,9 36,9 44,9" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
-            </svg>
-            <svg class="demand-entry-brace-arm" viewbox="0 0 100 24" preserveaspectratio="none">
-              <path d="M 0,9 L 84,9 C 97,9 97,9 97,22" fill="none" stroke="#374151" stroke-width="2.25" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="fragment demand-entry-regions" data-fragment-index="6">
-        <div class="demand-entry-region demand-entry-region-left">
-          <span class="demand-entry-region-label">Latent Electoral Demand</span>
-        </div>
-        <div class="demand-entry-region demand-entry-region-mid">
-          <span class="demand-entry-region-label">Observed Demand</span>
-        </div>
-        <div class="demand-entry-region demand-entry-region-right">
-          <span class="demand-entry-region-label">Observed Demand +<br>Direct Impact of Entry/Presence</span>
-        </div>
-      </div>
-
-      <svg class="demand-entry-axis-svg" viewbox="0 0 1000 28" preserveaspectratio="none" aria-hidden="true">
-        <line x1="18" y1="14" x2="982" y2="14" stroke="#111827" stroke-width="2.5"></line>
-        <polygon points="0,14 18,7 18,21" fill="#111827"></polygon>
-        <polygon points="1000,14 982,7 982,21" fill="#111827"></polygon>
-        <circle class="demand-entry-svg-election" cx="360" cy="14" r="7" fill="#111827" stroke="#fff" stroke-width="2"></circle>
-        <circle class="demand-entry-svg-entry" cx="560" cy="14" r="7" fill="#dc2626" stroke="#fff" stroke-width="2"></circle>
-      </svg>
-
-      <div class="demand-entry-marker demand-entry-election">
-        <span class="demand-entry-marker-label">Election</span>
-      </div>
-      <div class="demand-entry-marker demand-entry-entry">
-        <span class="demand-entry-marker-label">Entry</span>
-      </div>
-    </div>
-  </div>
-
-  <ul class="demand-entry-bullets">
-    <li class="fragment" data-fragment-index="1">Most conventional studies of novel party entry rely on simple before-after comparisons.</li>
-    <li class="fragment demand-entry-problems" data-fragment-index="3">This design poses clear problems:
-      <ul class="demand-entry-sub-bullets">
-        <li class="fragment" data-fragment-index="4">Lack of post-treatment counterfactual without unit-variation</li>
-        <li class="fragment" data-fragment-index="5">Post-treatment period bundles ‘demand’ and ‘supply’ effects.</li>
-      </ul>
-    </li>
-    <li class="fragment" data-fragment-index="7">Bundled treatments raise different normative concerns, so the design should disentangle the two. Anticipatory adaptation should attenuate result.</li>
-    <li class="fragment" data-fragment-index="8">Design should absorb <em>national</em> demand shocks (time-varying but unit-invariant), local idiosyncracies (time-invariant but unit-varying), and allow for dynamic time trend after treatment.</li>
-  </ul>
-</div>
-</section>
 <section id="estimation-generalized-diff-in-diff-twfe" class="slide level2 twfe-slide">
 <h2>Estimation: Generalized Diff-in-Diff (“TWFE”)</h2>
 <div class="fragment" data-fragment-index="0">
 <div class="twfe-eq-row">
 <p><span class="math display">\[
-\class{twfe-mjx-hl-y}{\widehat{Y}_{i,t}} = \tau \, \class{twfe-mjx-hl-d}{D_{j[i],t}} + \beta \, \class{twfe-mjx-hl-x}{\mathbf{X}_{it}} + \class{twfe-mjx-hl-fe}{\gamma_{j} + \delta_{t}} + \epsilon_{it}
+\class{twfe-mjx-hl-y}{\widehat{Y}_{i,t}} = \tau \, \class{twfe-mjx-hl-d}{D_{j[i],t}} + \beta \, \class{twfe-mjx-hl-x}{\mathbf{X}_{j[i],t}} + \class{twfe-mjx-hl-fe}{\gamma_{j} + \delta_{t}} + \epsilon_{it}
 \]</span></p>
 </div>
 </div>
@@ -1781,15 +2052,14 @@ As a result, fit many different (25) model classes and take the winner.
 <li class="fragment" data-fragment-index="3"><strong>Treatment:</strong> AfD seat share in the relevant state legislature at time <span class="math inline">\(t\)</span>. <span class="math inline">\(j[i]\)</span> refers to the state <span class="math inline">\(j\)</span> that speech <span class="math inline">\(i\)</span> belongs to.
 <ul class="twfe-treatment-subs">
 <li class="fragment" data-fragment-index="4">Treatment is continuous because <em>Landtage</em> give access to research and staffing budgets, allocated debate time, access to oral and written question mechanisms, and other resources allocated by seat share. <small><a href="#/results-alternative-treatments-and-outcomes">Binary Treatment?</a></small></li>
-<li class="fragment" data-fragment-index="5">All <em>Landtage</em> have 5% vote thresholds for parties, so seat allocations occur after removing parties below thresholds. All results hold for vote share rather than seat share with no differences in coefficient size.</li>
 </ul>
 </li>
-<li class="fragment" data-fragment-index="6"><strong>Controls:</strong> Reflecting “demand” theories: population, GDP, unemployment, sectoral employment, education, foreign-born population, crime, poverty. <small><a href="#/confounders">List of Controls</a>, </small> <small><a href="#/understanding-demand-for-rrp-parties">Understanding RRP Demand</a></small>
-<ul class="twfe-controls-subs">
-<li class="fragment" data-fragment-index="7">Also include logged speech length to mitigate risk speech length drives classification as populist.</li>
-</ul>
+<li class="fragment" data-fragment-index="5"><strong>Controls:</strong> Reflecting “demand” theories: population, GDP, unemployment, sectoral employment, education, foreign-born population, crime, poverty. <small><a href="#/understanding-demand-for-rrp-parties">Understanding RRP Demand</a>, <a href="#/confounders">List of Controls</a></small>
+<!--<ul class="twfe-controls-subs">
+<li class="fragment" data-fragment-index="6">Also include logged speech length to mitigate risk speech length drives classification as populist.</li>
+</ul>-->
 </li>
-<li class="fragment" data-fragment-index="8"><strong>Fixed Effects:</strong> State and Time (yearly). <small><a href="#/results-counterfactual-estimator">TWFE Critiques?</a></small></li>
+<li class="fragment" data-fragment-index="6"><strong>Fixed Effects:</strong> State and Time (yearly). <small><a href="#/results-counterfactual-estimator">TWFE Critiques?</a></small></li>
 </ul>
 </section>
 <section id="results-all-parties-and-cducsu" class="slide level2 results-main-slide">
@@ -1799,7 +2069,7 @@ As a result, fit many different (25) model classes and take the winner.
 
 <div class="fragment fade-out results-main-phase results-main-phase-base" data-fragment-index="1">
 
-<table class="results-main-table caption-top">
+<table class="results-main-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Dependent Variable:</th>
@@ -1812,27 +2082,27 @@ As a result, fit many different (25) model classes and take the winner.
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">AfD Intensity</th>
+<td data-quarto-table-cell-role="th">AfD Intensity</td>
 <td>0.097 \(^{***}\)</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td>(0.006)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Controls</th>
+<td data-quarto-table-cell-role="th">Controls</td>
 <td>Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">State FEs</th>
+<td data-quarto-table-cell-role="th">State FEs</td>
 <td>Yes</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Year FEs</th>
+<td data-quarto-table-cell-role="th">Year FEs</td>
 <td>Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Observations</th>
+<td data-quarto-table-cell-role="th">Observations</td>
 <td>393,951</td>
 </tr>
 </tbody>
@@ -1842,7 +2112,7 @@ As a result, fit many different (25) model classes and take the winner.
 
 <div class="fragment fade-in-then-out results-main-phase results-main-phase-gov" data-fragment-index="1">
 
-<table class="results-main-table caption-top">
+<table class="results-main-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Dependent Variable:</th>
@@ -1858,42 +2128,42 @@ As a result, fit many different (25) model classes and take the winner.
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">AfD Intensity</th>
+<td data-quarto-table-cell-role="th">AfD Intensity</td>
 <td>0.097 \(^{***}\)</td>
 <td class="results-main-spacer"></td>
 <td>0.077 \(^{***}\)</td>
 <td>0.146 \(^{***}\)</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td>(0.006)</td>
 <td class="results-main-spacer"></td>
 <td>(0.007)</td>
 <td>(0.009)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Controls</th>
+<td data-quarto-table-cell-role="th">Controls</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">State FEs</th>
+<td data-quarto-table-cell-role="th">State FEs</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Year FEs</th>
+<td data-quarto-table-cell-role="th">Year FEs</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td>Yes</td>
 <td>Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Observations</th>
+<td data-quarto-table-cell-role="th">Observations</td>
 <td>393,951</td>
 <td class="results-main-spacer"></td>
 <td>178,464</td>
@@ -1907,7 +2177,7 @@ As a result, fit many different (25) model classes and take the winner.
 <div class="fragment results-main-phase results-main-phase-parties" data-fragment-index="2">
 <div class="results-main-table-wrap">
 
-<table class="results-main-table caption-top">
+<table class="results-main-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Dependent Variable:</th>
@@ -1926,7 +2196,7 @@ As a result, fit many different (25) model classes and take the winner.
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">AfD Intensity</th>
+<td data-quarto-table-cell-role="th">AfD Intensity</td>
 <td>0.097 \(^{***}\)</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">0.068 \(^{***}\)</td>
@@ -1936,7 +2206,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">0.007</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td>(0.006)</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">(0.011)</td>
@@ -1946,7 +2216,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">(0.025)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Controls</th>
+<td data-quarto-table-cell-role="th">Controls</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">Yes</td>
@@ -1956,7 +2226,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">State FEs</th>
+<td data-quarto-table-cell-role="th">State FEs</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">Yes</td>
@@ -1966,7 +2236,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">Yes</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Year FEs</th>
+<td data-quarto-table-cell-role="th">Year FEs</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">Yes</td>
@@ -1976,7 +2246,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Observations</th>
+<td data-quarto-table-cell-role="th">Observations</td>
 <td>393,951</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">96,646</td>
@@ -1991,10 +2261,10 @@ As a result, fit many different (25) model classes and take the winner.
 </div>
 </div>
 
-<div class="fragment results-main-phase results-main-phase-members" data-fragment-index="6">
+<div class="fragment results-main-phase results-main-phase-members" data-fragment-index="7">
 <div class="results-main-table-wrap">
 
-<table class="results-main-table caption-top">
+<table class="results-main-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">Dependent Variable:</th>
@@ -2013,7 +2283,7 @@ As a result, fit many different (25) model classes and take the winner.
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">AfD Intensity</th>
+<td data-quarto-table-cell-role="th">AfD Intensity</td>
 <td>0.078 \(^{***}\)</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">0.032 \(^{*}\)</td>
@@ -2023,7 +2293,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">0.087 \(^{*}\)</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td>(0.006)</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">(0.013)</td>
@@ -2033,7 +2303,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">(0.036)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Controls</th>
+<td data-quarto-table-cell-role="th">Controls</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">Yes</td>
@@ -2043,7 +2313,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">State FEs</th>
+<td data-quarto-table-cell-role="th">State FEs</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">Yes</td>
@@ -2053,7 +2323,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">Yes</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Year FEs</th>
+<td data-quarto-table-cell-role="th">Year FEs</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">Yes</td>
@@ -2063,7 +2333,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">Member FEs</th>
+<td data-quarto-table-cell-role="th">Member FEs</td>
 <td>Yes</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">Yes</td>
@@ -2073,7 +2343,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td class="results-col-fdp">Yes</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Observations</th>
+<td data-quarto-table-cell-role="th">Observations</td>
 <td>393,750</td>
 <td class="results-main-spacer"></td>
 <td class="results-col-cdu">96,573</td>
@@ -2103,8 +2373,11 @@ As a result, fit many different (25) model classes and take the winner.
 <ul class="fragment fade-in-then-out results-main-bullet" data-fragment-index="5">
 <li>Right-liberal (“libertarian”, “classical liberal”) FDP has a precisely estimated null effect.</li>
 </ul>
-<ul class="fragment results-main-bullet" data-fragment-index="6">
-<li>Adding member fixed effects confirms that although the effect is driven by both replacement and within-member adaptation.</li>
+<ul class="fragment fade-in-then-out results-main-bullet" data-fragment-index="6">
+<li>Is the effect being driven by <em>member replacement</em> or <em>within-member adaptation</em>?</li>
+</ul>
+<ul class="fragment results-main-bullet" data-fragment-index="7">
+<li>Adding member fixed effects confirms that the effect is driven by within-member adaptation, not just replacement.</li>
 </ul>
 </div>
 
@@ -2194,9 +2467,14 @@ As a result, fit many different (25) model classes and take the winner.
 <span class="speech-affected-note"><span style="color:grey;">7 junk or unclear topics, 1 topic with very few speeches [non-sig. positive] removed.</span> <a href="#/validation-topic-level-speech-economy-low">Topic Validation: Example Speeches</a></span></li>
 </ul>
 </div></div>
-<ul class="speech-affected-text-list speech-affected-below-list">
-<li class="fragment" data-fragment-index="6">Majority of topics positive and sig., some positive non sig. Effects not driven by most RRP-like topics.</li>
+<div class="speech-affected-below-list">
+<ul class="fragment fade-in-then-out speech-affected-below-bullet" data-fragment-index="6">
+<li>Majority of topics positive and significant, almost all positive.</li>
 </ul>
+<ul class="fragment speech-affected-below-bullet" data-fragment-index="7">
+<li>Compositional effect not driven by most RRP-heavy topics.</li>
+</ul>
+</div>
 </section>
 <section id="robustness" class="slide level2 robustness-slide">
 <h2>Robustness</h2>
@@ -2257,17 +2535,9 @@ As a result, fit many different (25) model classes and take the winner.
 
 </div>
 
-<div class="fragment robustness-set" data-fragment-index="7">
-<div class="robustness-header"><strong>CDU subset</strong></div>
-<div class="robustness-row"><span class="robustness-name">All of the Above</span><span class="robustness-check" aria-hidden="true">✓</span></div>
-</div>
-
 </div><div class="column robustness-figure-col">
 
 <div class="robustness-figure-frame">
-<div class="fragment robustness-figure-swap" data-fragment-index="0">
-<img class="slide-image-lightbox" src="assets/figures/ternary_loss_function.png" alt="Loss function ternary plot" decoding="async" loading="eager">
-</div>
 <div class="fragment robustness-figure-swap robustness-figure-spillover" data-fragment-index="3">
 <div class="spillover-map-crop">
 <img class="slide-image-lightbox" src="assets/figures/spillover_inv_dist.png" alt="Spillover map, inverse distance" decoding="async" loading="eager">
@@ -2279,7 +2549,7 @@ As a result, fit many different (25) model classes and take the winner.
 <div class="fragment robustness-figure-swap" data-fragment-index="5">
 <img class="slide-image-lightbox" src="assets/figures/state_region_robust_frame2.png" alt="Leave-one-out state and region sensitivity" decoding="async" loading="eager">
 </div>
-<div class="fragment robustness-figure-swap" data-fragment-index="7">
+<div class="fragment robustness-figure-swap" data-fragment-index="6">
 <img class="slide-image-lightbox" src="assets/figures/did_effects_grand.png" alt="Robustness: DID effects across specifications" decoding="async" loading="eager">
 </div>
 </div>
@@ -2289,89 +2559,65 @@ As a result, fit many different (25) model classes and take the winner.
 <section>
 <section id="discussion" class="title-slide slide level1 dunst-red center" data-roadmap="Discussion" data-visibility="uncounted">
 <h1>Discussion</h1>
+<!--
+## Limitations and Future Directions {.limitations-slide}
 
+::: {.incremental}
+- It is difficult to interpret what a &ldquo;percentage point&rdquo; or &ldquo;percent&rdquo; increase in speech actually means. Fundamental question of studying legislative speech: is legislative (campaign) speech an end worth caring about on its own, or obviated by downstream outcomes (votes, policies)?
+- The design tells us that institutional entry / presence of an RRP party drives speech contagion, but not which institutional features account for this.
+- Although similar processes appear to play out across OECD countries, difficult to assess exactly which countries would have &ldquo;positive&rdquo; effects.
+- Separating demand and supply makes effect conservative; sub-topic analysis separating salience and within-topic RRP speech is also conservative.
+:::
+-->
 </section>
-<section id="measurement-takeaways" class="slide level2">
-<h2>Measurement Takeaways</h2>
-<div class="fragment" data-fragment-index="0">
-<div class="pipeline-results-walk">
-<div class="pipeline-walk-layout">
-<div class="pipeline-walk-pred-col">
-<div class="pipeline-walk-pred-block">
-<div class="pipeline-walk-pred-steps">
-<div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle X_i\)</span></p>
-<div class="pipeline-walk-label">
-<p>raw&nbsp;speech<br>text</p>
-</div>
-</div>
-<div class="pipeline-walk-arrow">
-<p><span class="math inline">\(\displaystyle \rightarrow\)</span></p>
-</div>
-<div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle f(\cdot)\)</span></p>
-<div class="pipeline-walk-label pipeline-results-embedder-label">
-<p><span style="font-variant-caps: small-caps;">Gemini-<br>Embedding-001</span><br><span class="math inline">\(\mathbb{R}^{768}\)</span></p>
-</div>
-</div>
-<div class="pipeline-walk-arrow">
-<p><span class="math inline">\(\displaystyle \rightarrow\)</span></p>
-</div>
-<div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle g(\cdot)\)</span></p>
-<div class="pipeline-walk-label">
-<p>Neural Network 3</p>
-</div>
-</div>
-<div class="pipeline-walk-arrow">
-<p><span class="math inline">\(\displaystyle \rightarrow\)</span></p>
-</div>
-<div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle h(\cdot)\)</span></p>
-<div class="pipeline-walk-label">
-<p>Platt<br>Scaling</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="pipeline-walk-gap">
-<div class="pipeline-walk-vs">
-<p>vs.</p>
-</div>
-</div>
-<div class="pipeline-walk-j-col">
-<div class="pipeline-walk-j-block">
-<div class="pipeline-walk-step">
-<p><span class="math inline">\(\displaystyle j(X_i)\)</span></p>
-<div class="pipeline-walk-label">
-<p>LLM-as-a-Judge<br>Labels</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<ul>
-<li class="fragment" data-fragment-index="0">Embedding, Estimation, Labeler approach broadly applicable to text coding today.</li>
-<li class="fragment" data-fragment-index="1">Methodology entirely portable to all other OECD countries (requirements: good record of legislative speeches; identification biggest concern).</li>
-<li class="fragment" data-fragment-index="2">Pre-Trained model from this paper likely portable to other countries, subject to transfer loss (which can be mitigated with extra training data).</li>
-<li class="fragment" data-fragment-index="3">Measurement of high-RRP speech passes wide variety of validation hurdles; other concepts likely to fare similarly.</li>
-<li class="fragment" data-fragment-index="4">LLM-as-a-Judge is a good way to make LLM coding more like an ensemble learner.</li>
-</ul>
-</section>
-<section id="limitations-and-future-directions" class="slide level2 limitations-slide">
-<h2>Limitations and Future Directions</h2>
-<ul>
-<li class="fragment">It is difficult to interpret what a “percentage point” or “percent” increase in speech actually means. Fundamental question of studying legislative speech: is legislative (campaign) speech an end worth caring about on its own, or obviated by downstream outcomes (votes, policies)?</li>
-<li class="fragment">The design tells us that institutional entry / presence of an RRP party drives speech contagion, but not which institutional features account for this.</li>
-<li class="fragment">Although similar processes appear to play out across OECD countries, difficult to assess exactly which countries would have “positive” effects.</li>
-<li class="fragment">Separating demand and supply makes effect conservative; sub-topic analysis separating salience and within-topic RRP speech is also conservative.</li>
-</ul>
-</section>
-<section id="research-agenda" class="slide level2">
+<section id="research-agenda" class="slide level2 research-agenda-slide">
 <h2>Research Agenda</h2>
+<div class="workflow-columns">
+<div class="fragment workflow-box workflow-data" data-fragment-index="0">
+<div class="workflow-title">
+<p>Legislative Institutions</p>
+</div>
+<div class="workflow-items">
+<div class="workflow-item">
+<div class="workflow-item-title">
+<p>Direct Followups: RRP</p>
+</div>
+<ul>
+<li>Extend detector to all OECD countries
+<ul>
+<li>Zero-shot results promising</li>
+</ul></li>
+<li>Do changes in speech drive changes in voting?</li>
+</ul>
+</div>
+<div class="workflow-item">
+<div class="workflow-item-title">
+<p>Other Threats to Democratic Integrity</p>
+</div>
+<ul>
+<li><em>The Value of Congressional Committees to Firms: Measuring Regulatory Exposure and Targeted Donations</em> Rudkin and Kim</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="fragment workflow-box workflow-detector" data-fragment-index="1">
+<div class="workflow-title">
+<p>Computational Social Science</p>
+</div>
+<div class="workflow-items">
+<div class="workflow-item">
+<div class="workflow-item-title">
+<p>What tasks can AI improve?</p>
+</div>
+<ul>
+<li><strong>OCR</strong> → First-time digitization of pre-2008 federal domestic lobbying records, including hand-written records.</li>
+<li><strong>Multi-Agent Approaches</strong> → Reconciling open-text coding using multi-agent / LLM-as-a-Judge.</li>
+<li><strong>Unstructured Document Extraction</strong> → Processing 80 years of FARA lobbying records.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
 </section>
 <section id="questions-and-comments" class="slide level2 questions-comments-slide">
 <h2>Questions and Comments?</h2>
@@ -2390,7 +2636,7 @@ As a result, fit many different (25) model classes and take the winner.
       </div>
     </div>
     <div class="qc-headshot-wrap">
-      <img class="qc-headshot" src="assets/portraits/me/headshot_large_shrink.jpg" alt="Aaron Rudkin" decoding="async" loading="eager">
+      <img class="qc-headshot" src="assets/portraits/me/headshot_la_big.jpg" alt="Aaron Rudkin" decoding="async" loading="eager">
     </div>
   </div>
   <div class="qc-qr-silo">
@@ -2424,12 +2670,11 @@ As a result, fit many different (25) model classes and take the winner.
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Background</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/definitions"><span class="toc-slide-number">5.</span><span>Definitions</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/definitions-populism"><span class="toc-slide-number">6.</span><span>Definitions: Populism</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/definitions-radical-right"><span class="toc-slide-number">7.</span><span>Definitions: Radical Right</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/is-the-afd-a-radical-right-populist-party"><span class="toc-slide-number">8.</span><span>Is the AfD a Radical Right Populist Party?</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/definitions"><span class="toc-slide-number">&nbsp;&nbsp;&nbsp;&nbsp;</span><span>Definitions</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/definitions-rrp"><span class="toc-slide-number">5.</span><span>Definitions: Populism &amp; Radical Right</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/is-the-afd-a-radical-right-populist-party"><span class="toc-slide-number">6.</span><span>Is the AfD a Radical Right Populist Party?</span></a></span></div>
 <div class="robustness-row"><span class="robustness-name"><a href="#/section-1"><span class="toc-slide-number">&nbsp;&nbsp;&nbsp;&nbsp;</span><span>RRP Evidence: The AfD</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/why-study-landtage"><span class="toc-slide-number">9.</span><span>Why Study Landtage?</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/why-study-landtage"><span class="toc-slide-number">7.</span><span>Why Study Landtage?</span></a></span></div>
 </div>
 
 </div><div class="column robustness-text-col">
@@ -2437,13 +2682,14 @@ As a result, fit many different (25) model classes and take the winner.
 <div class="robustness-set">
 <div class="robustness-header"><strong>Measurement</strong></div>
 <div class="robustness-row"><span class="robustness-name"><a href="#/measurement-y_i"><span class="toc-slide-number">&nbsp;&nbsp;&nbsp;&nbsp;</span><span>Measurement (<span class="math inline">\(Y_i\)</span>)</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/past-techniques-in-text-as-data"><span class="toc-slide-number">10.</span><span>Past Techniques in Text-as-Data</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/building-a-populism-detector-workflow"><span class="toc-slide-number">11.</span><span>Populism Detector: Workflow</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/training-data-pipeline"><span class="toc-slide-number">12.</span><span>Training: Data Pipeline</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/document-embedders-mathcalf"><span class="toc-slide-number">13.</span><span>Document Embedders (<span class="math inline">\(\mathcal{F}\)</span>) → Estimation Models (<span class="math inline">\(\mathcal{G}\)</span>)</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/training-labelers-mathcalj"><span class="toc-slide-number">14.</span><span>Training Labelers (<span class="math inline">\(\mathcal{J}\)</span>)</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/pipeline-results-and-ground-truth"><span class="toc-slide-number">15.</span><span>Pipeline Results and Ground Truth</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/measure-validation-sample"><span class="toc-slide-number">16.</span><span>Measure Validation Sample</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/past-techniques-in-text-as-data"><span class="toc-slide-number">8.</span><span>Past Techniques in Text-as-Data</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/building-a-populism-detector-workflow"><span class="toc-slide-number">9.</span><span>Populism Detector: Workflow</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/training-data-pipeline"><span class="toc-slide-number">10.</span><span>Training: Data Pipeline</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/document-embedders-mathcalf"><span class="toc-slide-number">11.</span><span>Document Embedders → Auto. Select Estimation Model</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/llm-labelers-and-llm-as-a-judge"><span class="toc-slide-number">12.</span><span>LLM Labelers and LLM-as-a-Judge</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/pipeline-results-and-ground-truth"><span class="toc-slide-number">13.</span><span>Pipeline Results and Ground Truth</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/measure-validation"><span class="toc-slide-number">14.</span><span>Measure Validation</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/measurement-takeaways"><span class="toc-slide-number">15.</span><span>Measurement Takeaways</span></a></span></div>
 </div>
 
 </div><div class="column robustness-text-col">
@@ -2451,21 +2697,20 @@ As a result, fit many different (25) model classes and take the winner.
 <div class="robustness-set">
 <div class="robustness-header"><strong>Results</strong></div>
 <div class="robustness-row"><span class="robustness-name"><a href="#/results"><span class="toc-slide-number">&nbsp;&nbsp;&nbsp;&nbsp;</span><span>Results</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/separating-demand-from-entry"><span class="toc-slide-number">17.</span><span>Separating Demand From Entry</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/estimation-two-way-fixed-effects"><span class="toc-slide-number">18.</span><span>Estimation: Two-Way Fixed Effects</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-all-parties-and-cducsu"><span class="toc-slide-number">19.</span><span>Results</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/contextualizing-effect-sizes"><span class="toc-slide-number">20.</span><span>Contextualizing Effect Sizes</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/what-speech-is-affected"><span class="toc-slide-number">21.</span><span>What Speech Is Affected?</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/robustness"><span class="toc-slide-number">22.</span><span>Robustness</span></a></span></div>
+<!-- <div class="robustness-row"><span class="robustness-name"><a href="#/separating-demand-from-entry"><span class="toc-slide-number">17.</span><span>Separating Demand From Entry</span></a></span></div> -->
+<div class="robustness-row"><span class="robustness-name"><a href="#/estimation-generalized-diff-in-diff-twfe"><span class="toc-slide-number">16.</span><span>Estimation: Generalized Diff-in-Diff (“TWFE”)</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-all-parties-and-cducsu"><span class="toc-slide-number">17.</span><span>Results</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/contextualizing-effect-sizes"><span class="toc-slide-number">18.</span><span>Contextualizing Effect Sizes</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/speech-is-affected-across-the-board"><span class="toc-slide-number">19.</span><span>Speech is Affected Across the Board</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/robustness"><span class="toc-slide-number">20.</span><span>Robustness</span></a></span></div>
 </div>
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Discussion</strong></div>
 <div class="robustness-row"><span class="robustness-name"><a href="#/discussion"><span class="toc-slide-number">&nbsp;&nbsp;&nbsp;&nbsp;</span><span>Discussion</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/measurement-takeaways"><span class="toc-slide-number">23.</span><span>Measurement Takeaways</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/limitations-and-future-directions"><span class="toc-slide-number">24.</span><span>Limitations and Future Directions</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/research-agenda"><span class="toc-slide-number">25.</span><span>Research Agenda</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/questions-and-comments"><span class="toc-slide-number">26.</span><span>Questions and Comments</span></a></span></div>
+<!-- <div class="robustness-row"><span class="robustness-name"><a href="#/limitations-and-future-directions"><span class="toc-slide-number">23.</span><span>Limitations and Future Directions</span></a></span></div> -->
+<div class="robustness-row"><span class="robustness-name"><a href="#/research-agenda"><span class="toc-slide-number">21.</span><span>Research Agenda</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/questions-and-comments"><span class="toc-slide-number">22.</span><span>Questions and Comments</span></a></span></div>
 </div>
 
 </div></div>
@@ -2478,85 +2723,86 @@ As a result, fit many different (25) model classes and take the winner.
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Introduction</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/extra-oecd"><span class="toc-slide-number">29.</span><span>RRP Strength in OECD Countries</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/legislative-speech-deep-dive"><span class="toc-slide-number">30.</span><span>Legislative Speech Deep Dive&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/extra-oecd"><span class="toc-slide-number">25.</span><span>RRP Strength in OECD Countries</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/legislative-speech-deep-dive"><span class="toc-slide-number">26.</span><span>Legislative Speech Deep Dive&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
 </div>
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Background</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/even-longer-definition"><span class="toc-slide-number">31.</span><span>Even Longer Definition</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/some-rrp-parties-and-leaders"><span class="toc-slide-number">32.</span><span>RRP Parties and Leaders</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/trump-rrp"><span class="toc-slide-number">33.</span><span>Trump: RRP?</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/understanding-demand-for-rrp-parties"><span class="toc-slide-number">34.</span><span>Understanding Demand for RRP Parties&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/mainstream-responses-and-theory"><span class="toc-slide-number">35.</span><span>Mainstream Responses and Theory</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/the-afd-founding"><span class="toc-slide-number">36.</span><span>The AfD: Founding</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/the-afd-move-to-the-right"><span class="toc-slide-number">37.</span><span>The AfD: Move to the Right</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/even-longer-definition"><span class="toc-slide-number">27.</span><span>Even Longer Definition</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/some-rrp-parties-and-leaders"><span class="toc-slide-number">28.</span><span>RRP Parties and Leaders</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/trump-rrp"><span class="toc-slide-number">29.</span><span>Trump: RRP?</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/understanding-demand-for-rrp-parties"><span class="toc-slide-number">30.</span><span>Understanding Demand for RRP Parties&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/mainstream-responses-and-theory"><span class="toc-slide-number">31.</span><span>Mainstream Responses and Theory</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/the-afd-founding"><span class="toc-slide-number">32.</span><span>The AfD: Founding</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/the-afd-move-to-the-right"><span class="toc-slide-number">33.</span><span>The AfD: Move to the Right</span></a></span></div>
 </div>
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Measurement</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/german-lantage-corpus"><span class="toc-slide-number">38.</span><span>German Landtage Corpus</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/pcbd-probabilistic-columnar-boundary-detection"><span class="toc-slide-number">39.</span><span>PCBD Primer&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/identify-speakers"><span class="toc-slide-number">40.</span><span>Identify Speakers</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/identify-presiding-officer"><span class="toc-slide-number">41.</span><span>Identify Presiding Officer</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/calibration-models-mathcalh"><span class="toc-slide-number">42.</span><span>Calibration Models (<span class="math inline">\(\mathcal{H}\)</span>)</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/loss-function-mathcall"><span class="toc-slide-number">43.</span><span>Loss Function (<span class="math inline">\(\mathcal{L}\)</span>)&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/choice-of-embedders"><span class="toc-slide-number">44.</span><span>Choice of Embedders</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/model-parameterization"><span class="toc-slide-number">45.</span><span>Model Parameterization</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/model-performance"><span class="toc-slide-number">46.</span><span>Model Performance</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/neural-network-3"><span class="toc-slide-number">47.</span><span>Neural Network 3&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/german-lantage-corpus"><span class="toc-slide-number">34.</span><span>German Landtage Corpus</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/pcbd-probabilistic-columnar-boundary-detection"><span class="toc-slide-number">35.</span><span>PCBD Primer&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/identify-speakers"><span class="toc-slide-number">36.</span><span>Identify Speakers</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/identify-presiding-officer"><span class="toc-slide-number">37.</span><span>Identify Presiding Officer</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/calibration-models-mathcalh"><span class="toc-slide-number">38.</span><span>Calibration Models (<span class="math inline">\(\mathcal{H}\)</span>)</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/loss-function-mathcall"><span class="toc-slide-number">39.</span><span>Loss Function (<span class="math inline">\(\mathcal{L}\)</span>)&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/choice-of-embedders"><span class="toc-slide-number">40.</span><span>Choice of Embedders</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/model-parameterization"><span class="toc-slide-number">41.</span><span>Model Parameterization</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/model-performance"><span class="toc-slide-number">42.</span><span>Model Performance</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/neural-network-3"><span class="toc-slide-number">43.</span><span>Neural Network 3&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
 </div>
 
 </div><div class="column robustness-text-col">
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Measurement</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/labeler-correlations"><span class="toc-slide-number">48.</span><span>Choice of Labelers</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/llm-prompt"><span class="toc-slide-number">49.</span><span>LLM Prompt for Labelers</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/llm-reasons-for-coding-y_i-1"><span class="toc-slide-number">50.</span><span>LLM Reasons for Coding <span class="math inline">\(y_i = 1\)</span>&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/llm-as-a-judge-details"><span class="toc-slide-number">51.</span><span>LLM-as-a-Judge Details</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/judge-selects"><span class="toc-slide-number">52.</span><span>Judge Selects</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/descriptive-statistics"><span class="toc-slide-number">53.</span><span>Descriptive Statistics</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/labeler-correlations"><span class="toc-slide-number">44.</span><span>Choice of Labelers</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/llm-prompt"><span class="toc-slide-number">45.</span><span>LLM Prompt for Labelers</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/llm-reasons-for-coding-y_i-1"><span class="toc-slide-number">46.</span><span>LLM Reasons for Coding <span class="math inline">\(y_i = 1\)</span>&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/llm-as-a-judge-details"><span class="toc-slide-number">47.</span><span>LLM-as-a-Judge Details</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/judge-selects"><span class="toc-slide-number">48.</span><span>Judge Selects</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/descriptive-statistics"><span class="toc-slide-number">49.</span><span>Descriptive Statistics</span></a></span></div>
 </div>
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Validation</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/israel-in-rrp-speech"><span class="toc-slide-number">54.</span><span>Israel and Jewish People in RRP Speech&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/high-rrp-topic-words"><span class="toc-slide-number">55.</span><span>Words Defining Topics</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/high-pop-topics-over-time"><span class="toc-slide-number">56.</span><span>High-Populism Topics Over Time&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/wedge-words"><span class="toc-slide-number">57.</span><span>Wedge Words</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-high-populism-speech-cdu"><span class="toc-slide-number">58.</span><span>High-Populism Speech: CDU</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-high-populism-speech-afd"><span class="toc-slide-number">59.</span><span>High-Populism Speech: AfD (2)</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/llm-reasons-examples"><span class="toc-slide-number">60.</span><span>Mapping Reasons to Measurement Data</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-topic-level-speech-economy-low"><span class="toc-slide-number">61.</span><span>Validation: Economy, Low</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-topic-level-speech-economy-medium"><span class="toc-slide-number">62.</span><span>Validation: Economy, Medium</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-topic-level-speech-economy-high"><span class="toc-slide-number">63.</span><span>Validation: Economy, High</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-energy-speech-low"><span class="toc-slide-number">64.</span><span>Validation: Energy Speech, Low</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-energy-speech-medium"><span class="toc-slide-number">65.</span><span>Validation: Energy Speech, Medium</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/validation-energy-speech-high"><span class="toc-slide-number">66.</span><span>Validation: Energy Speech, High</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/israel-in-rrp-speech"><span class="toc-slide-number">50.</span><span>Israel and Jewish People in RRP Speech&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/high-rrp-topic-words"><span class="toc-slide-number">51.</span><span>Words Defining Topics</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/high-pop-topics-over-time"><span class="toc-slide-number">52.</span><span>High-Populism Topics Over Time&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/wedge-words"><span class="toc-slide-number">53.</span><span>Wedge Words</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-high-populism-speech-cdu"><span class="toc-slide-number">54.</span><span>High-Populism Speech: CDU</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-high-populism-speech-afd"><span class="toc-slide-number">55.</span><span>High-Populism Speech: AfD (2)</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/llm-reasons-examples"><span class="toc-slide-number">56.</span><span>Mapping Reasons to Measurement Data</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-topic-level-speech-economy-low"><span class="toc-slide-number">57.</span><span>Validation: Economy, Low</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-topic-level-speech-economy-medium"><span class="toc-slide-number">58.</span><span>Validation: Economy, Medium</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-topic-level-speech-economy-high"><span class="toc-slide-number">59.</span><span>Validation: Economy, High</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-energy-speech-low"><span class="toc-slide-number">60.</span><span>Validation: Energy Speech, Low</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-energy-speech-medium"><span class="toc-slide-number">61.</span><span>Validation: Energy Speech, Medium</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/validation-energy-speech-high"><span class="toc-slide-number">62.</span><span>Validation: Energy Speech, High</span></a></span></div>
 </div>
 
 </div><div class="column robustness-text-col">
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Estimation</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/confounders"><span class="toc-slide-number">67.</span><span>Confounders</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/estimation-event-study"><span class="toc-slide-number">68.</span><span>Estimation: Event Study</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/confounders"><span class="toc-slide-number">63.</span><span>Confounders</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/estimation-event-study"><span class="toc-slide-number">64.</span><span>Estimation: Event Study</span></a></span></div>
 <!-- <div class="robustness-row"><span class="robustness-name"><a href="#/results-per-party"><span>Results: Per-Party</span></a></span></div> -->
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-embedding-choice"><span class="toc-slide-number">69.</span><span>Results: Alternative Embedding Choice</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-labeler-choice"><span class="toc-slide-number">70.</span><span>Results: Alternative Labeler Choice</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-estimation-model"><span class="toc-slide-number">71.</span><span>Results: Alternative Estimation Model</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-counterfactual-estimator"><span class="toc-slide-number">72.</span><span>Results: Counterfactual Estimator</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-treatments-and-outcomes"><span class="toc-slide-number">73.</span><span>Results: Alternative Treatments and Outcomes</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-per-state-sensitivity"><span class="toc-slide-number">74.</span><span>Results: Per-State Sensitivity</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternate-fixed-effects"><span class="toc-slide-number">75.</span><span>Results: Alternate Fixed Effects</span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/threat-spillover"><span class="toc-slide-number">76.</span><span>Threat: Spillover&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/placebo-tests"><span class="toc-slide-number">77.</span><span>Placebo Tests&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-embedding-choice"><span class="toc-slide-number">65.</span><span>Results: Alternative Embedding Choice</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-labeler-choice"><span class="toc-slide-number">66.</span><span>Results: Alternative Labeler Choice</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-estimation-model"><span class="toc-slide-number">67.</span><span>Results: Alternative Estimation Model</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-counterfactual-estimator"><span class="toc-slide-number">68.</span><span>Results: Counterfactual Estimator</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternative-treatments-and-outcomes"><span class="toc-slide-number">69.</span><span>Results: Alternative Treatments and Outcomes</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-per-state-sensitivity"><span class="toc-slide-number">70.</span><span>Results: Per-State Sensitivity</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/results-alternate-fixed-effects"><span class="toc-slide-number">71.</span><span>Results: Alternate Fixed Effects</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/threat-spillover"><span class="toc-slide-number">72.</span><span>Threat: Spillover&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/placebo-tests"><span class="toc-slide-number">73.</span><span>Placebo Tests&nbsp;<strong class="toc-high-interest">*</strong></span></a></span></div>
 </div>
 
 <div class="robustness-set">
 <div class="robustness-header"><strong>Other</strong></div>
-<div class="robustness-row"><span class="robustness-name"><a href="#/carbon-footprint"><span class="toc-slide-number">78.</span><span>Carbon Footprint</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/carbon-footprint"><span class="toc-slide-number">74.</span><span>Carbon Footprint</span></a></span></div>
+<div class="robustness-row"><span class="robustness-name"><a href="#/software-implementation"><span class="toc-slide-number">75.</span><span>Software Implementation</span></a></span></div>
 </div>
 
 
@@ -2626,7 +2872,7 @@ As a result, fit many different (25) model classes and take the winner.
 <span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇨🇿<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Andrej Babiš</span><span class="rrp-tooltip-role">(Prime Minister, 2025–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">ANO 2011</span><span class="rrp-tooltip-role">(Governing Party, 2025–)</span></span></span></span>Czechia <span class="rrp-strength-indicators rrp-indicator-red"><span class="rrp-asterisk">*</span><span class="rrp-arrow">←</span><span class="rrp-mark">?</span></span></span><br>
 <span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇭🇺<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Viktor Orbán</span><span class="rrp-tooltip-role">(Prime Minister, 2010–2026)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Fidesz</span><span class="rrp-tooltip-role">(Governing Party, 2010–2026)</span></span></span></span>Hungary</span><br>
 <span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇮🇱<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Benjamin Netanyahu</span><span class="rrp-tooltip-role">(Prime Minister, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">National Union-Tkuma</span><span class="rrp-tooltip-role">(Coalition Partner, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Otzma Yehudit</span><span class="rrp-tooltip-role">(Coalition Partner, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Noam</span><span class="rrp-tooltip-role">(Coalition Partner, 2022–2025)</span></span></span></span>Israel</span><br>
-<span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇮🇹<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Giorgia Meloni</span><span class="rrp-tooltip-role">(Prime Minister, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Brothers of Italy</span><span class="rrp-tooltip-role">(Governing Party, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Matteo Salvini</span><span class="rrp-tooltip-role">(Deputy Prime Minister, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Lega</span><span class="rrp-tooltip-role">(Coalition Partner, 2022–)</span></span></span></span>Italy <span class="rrp-strength-indicators rrp-indicator-red"><span class="rrp-asterisk">*</span><span class="rrp-arrow">←</span><span class="rrp-mark">?</span></span></span><br>
+<span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇮🇹<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Giorgia Meloni</span><span class="rrp-tooltip-role">(Prime Minister, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Brothers of Italy</span><span class="rrp-tooltip-role">(Governing Party, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Matteo Salvini</span><span class="rrp-tooltip-role">(Deputy Prime Minister, 2022–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Lega (Nord)</span><span class="rrp-tooltip-role">(Coalition Partner, 2022–)</span></span></span></span>Italy <span class="rrp-strength-indicators rrp-indicator-red"><span class="rrp-asterisk">*</span><span class="rrp-arrow">←</span><span class="rrp-mark">?</span></span></span><br>
 <span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇵🇱<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Andrzej Duda</span><span class="rrp-tooltip-role">(President, 2015–2025)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Law and Justice</span><span class="rrp-tooltip-role">(Governing Party, 2015–2025)</span></span></span></span>Poland <span class="rrp-strength-indicators rrp-indicator-red"><span class="rrp-asterisk">*</span><span class="rrp-arrow">←</span><span class="rrp-mark">?</span></span></span><br>
 <span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇸🇰<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Eduard Heger</span><span class="rrp-tooltip-role">(Prime Minister, 2021–2023)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Slovakia Movement</span><span class="rrp-tooltip-role">(Governing Party, 2021–2023)</span></span></span></span>Slovakia <span class="rrp-strength-indicators rrp-indicator-red"><span class="rrp-asterisk">*</span><span class="rrp-arrow">←</span><span class="rrp-mark">?</span></span></span><br>
 <span class="rrp-country"><span class="rrp-flag rrp-has-tooltip">🇸🇮<span class="rrp-tooltip"><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Janez Janša</span><span class="rrp-tooltip-role">(Prime Minister, 2026–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Slovenian Democracy Party</span><span class="rrp-tooltip-role">(Governing Party, 2026–)</span></span><span class="rrp-tooltip-entry"><span class="rrp-tooltip-name">Resni.ca</span><span class="rrp-tooltip-role">(Coalition Partner, 2026–)</span></span></span></span>Slovenia</span><br>
@@ -2641,7 +2887,7 @@ As a result, fit many different (25) model classes and take the winner.
 <h2>Legislative Speech Deep Dive</h2>
 <div class="legislative-speech-deep-dive-wrap">
 
-<table class="legislative-speech-deep-dive-table caption-top" style="width:100%;">
+<table class="legislative-speech-deep-dive-table caption-top" style="width:100%;" data-quarto-postprocess="true">
 <colgroup>
 <col style="width: 16%">
 <col style="width: 16%">
@@ -2652,7 +2898,7 @@ As a result, fit many different (25) model classes and take the winner.
 </colgroup>
 <tbody>
 <tr class="lsdd-row-paper odd">
-<th data-quarto-table-cell-role="th" scope="row">Paper</th>
+<td data-quarto-table-cell-role="th" scope="row">Paper</td>
 <td>Atzpodien<br>
 <span class="lsdd-venue">German Politics, 2022</span></td>
 <td>Schwalbach<br>
@@ -2665,7 +2911,7 @@ As a result, fit many different (25) model classes and take the winner.
 <span class="lsdd-venue">West European Politics, 2024</span></td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th" scope="row">Case</th>
+<td data-quarto-table-cell-role="th" scope="row">Case</td>
 <td>Germany</td>
 <td>DEU, DNK, NLD, SWE</td>
 <td>Germany</td>
@@ -2673,7 +2919,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td>Europe</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th" scope="row">Legislature</th>
+<td data-quarto-table-cell-role="th" scope="row">Legislature</td>
 <td>Landtage</td>
 <td>National</td>
 <td>Landtage</td>
@@ -2681,7 +2927,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td>European Parliament</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th" scope="row">Measurement</th>
+<td data-quarto-table-cell-role="th" scope="row">Measurement</td>
 <td>Wordscore (<span class="fragment marker-highlight marker-red" data-fragment-index="0">Anchor Texts</span>)</td>
 <td>Correspondence Analysis on Immigration Speeches, selected by <span class="fragment marker-highlight marker-red" data-fragment-index="0">keyword search</span></td>
 <td><span class="fragment marker-highlight marker-red" data-fragment-index="0">Dictionary Coding</span> of Emotionality + <span class="fragment marker-highlight marker-red" data-fragment-index="0">Human Crowdsource Auditing</span></td>
@@ -2689,7 +2935,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td><span class="fragment marker-highlight marker-red" data-fragment-index="0">Hand-coding</span> Euroskepticism</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th" scope="row">Identification</th>
+<td data-quarto-table-cell-role="th" scope="row">Identification</td>
 <td><span class="fragment marker-highlight marker-yellow" data-fragment-index="0">Variation over Time</span></td>
 <td><span class="fragment marker-highlight marker-yellow" data-fragment-index="0">Variation over Time</span></td>
 <td>Fixed Effects</td>
@@ -2697,7 +2943,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td><span class="fragment marker-highlight marker-yellow" data-fragment-index="0">Variation over Time</span></td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th" scope="row">Finding</th>
+<td data-quarto-table-cell-role="th" scope="row">Finding</td>
 <td>Mainstream Parties Move Right on Immigration</td>
 <td>Mainstream Parties Oppose RRP Parties on Immigration</td>
 <td>Mainstream Parties Counter Negative RRP Rhetoric with Positive Emotions</td>
@@ -2708,7 +2954,7 @@ As a result, fit many different (25) model classes and take the winner.
 </table>
 
 
-<table class="legislative-speech-deep-dive-table caption-top" style="width:100%;">
+<table class="legislative-speech-deep-dive-table caption-top" style="width:100%;" data-quarto-postprocess="true">
 <colgroup>
 <col style="width: 16%">
 <col style="width: 16%">
@@ -2719,7 +2965,7 @@ As a result, fit many different (25) model classes and take the winner.
 </colgroup>
 <tbody>
 <tr class="lsdd-row-paper odd">
-<th data-quarto-table-cell-role="th" scope="row">Paper</th>
+<td data-quarto-table-cell-role="th" scope="row">Paper</td>
 <td>Johnston &amp; Sprong<br>
 <span class="lsdd-venue">Party Politics, 2023</span></td>
 <td>Calvo, Bäck &amp; Carroll<br>
@@ -2732,7 +2978,7 @@ As a result, fit many different (25) model classes and take the winner.
 <span class="lsdd-venue">Working Paper, 2023</span></td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th" scope="row">Case</th>
+<td data-quarto-table-cell-role="th" scope="row">Case</td>
 <td>Netherlands</td>
 <td>Sweden</td>
 <td>Netherlands</td>
@@ -2740,7 +2986,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td>Germany</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th" scope="row">Legislature</th>
+<td data-quarto-table-cell-role="th" scope="row">Legislature</td>
 <td>Tweede Kamer (National)</td>
 <td>Riksdag (National)</td>
 <td>Tweede Kamer (National)</td>
@@ -2748,7 +2994,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td>Bundestag (National)</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th" scope="row">Measurement</th>
+<td data-quarto-table-cell-role="th" scope="row">Measurement</td>
 <td>Topic Model</td>
 <td><span class="fragment marker-highlight marker-red" data-fragment-index="0">Sentiment Dictionary</span></td>
 <td><span class="fragment marker-highlight marker-red" data-fragment-index="0">Hand-coding “MP Identity”</span></td>
@@ -2756,7 +3002,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td>Cosine Similarity + <span class="fragment marker-highlight marker-red" data-fragment-index="0">Sentiment Dictionary</span></td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th" scope="row">Identification</th>
+<td data-quarto-table-cell-role="th" scope="row">Identification</td>
 <td><span class="fragment marker-highlight marker-yellow" data-fragment-index="0">Variation over Time</span></td>
 <td><span class="fragment marker-highlight marker-yellow" data-fragment-index="0">Variation over Time</span></td>
 <td><span class="fragment marker-highlight marker-yellow" data-fragment-index="0">Descriptive</span></td>
@@ -2764,7 +3010,7 @@ As a result, fit many different (25) model classes and take the winner.
 <td>Exogenous Committee Membership Exposure</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th" scope="row">Finding</th>
+<td data-quarto-table-cell-role="th" scope="row">Finding</td>
 <td>Green Party (left) focuses more on immigration after RRP Entry</td>
 <td>Parties are negative towards RRP Sweden Democrats, less negative as they gain electoral strength</td>
 <td>MPs accuse Geert Wilders of not being a good MP</td>
@@ -3448,7 +3694,7 @@ AfD Leader, 2015–2017
 
     <div class="fragment fade-in-then-out pcbd-solo pcbd-words-table-wrap" data-fragment-index="2">
       
-<table class="pcbd-words-table caption-top">
+<table class="pcbd-words-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th">x</th>
@@ -3674,7 +3920,7 @@ h(x) = \arg\min_{h \in \mathcal{S}_{\uparrow}} \sum_i \big(y_i - h(f(x_i))\big)^
 \]</span></p>
 </div>
 <div class="calibration-caption">
-<p><span style="color:grey;font-size:0.8em;"><span class="math inline">\(\mathcal{S}_{\uparrow}\)</span> is the set of piecewise-constant, non-decreasing step functions of <span class="math inline">\(f(x)\)</span>; step boundaries and heights are fit from the calibration set via PAV pooling.</span></p>
+<p><span style="color:grey;font-size:0.8em;"><span class="math inline">\(\mathcal{S}_{\uparrow}\)</span> is the set of piecewise-constant, non-decreasing step functions of <span class="math inline">\(f(x)\)</span>; step boundaries and heights are fit.</span></p>
 </div>
 </div><div class="column" style="width:50%;">
 <div class="calibration-col-title">
@@ -3784,7 +4030,7 @@ h(x) = \frac{1}{1 + \exp\big(Af(x) + B\big)}
 <div class="column" style="width:60%;">
 <div class="embedder-choice-caption">Subset of MMTEB Leaderboard, Mid-2025</div>
 
-<table class="embedder-choice-table caption-top">
+<table class="embedder-choice-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th class="embedder-choice-col-model" data-quarto-table-cell-role="th">Model</th>
@@ -3901,11 +4147,11 @@ h(x) = \frac{1}{1 + \exp\big(Af(x) + B\big)}
 <h2>Model Parameterization</h2>
 <div class="columns model-parameterization-columns">
 <div class="column" style="width:45%;">
-<table class="model-parameterization-table caption-top">
+<table class="model-parameterization-table caption-top" data-quarto-postprocess="true">
 <tbody>
 <tr class="model-parameterization-section-header odd">
-<th class="model-parameterization-col-model" data-quarto-table-cell-role="th">Traditional Models</th>
-<th class="model-parameterization-col-notes" data-quarto-table-cell-role="th">Notes</th>
+<td class="model-parameterization-col-model" data-quarto-table-cell-role="th">Traditional Models</td>
+<td class="model-parameterization-col-notes" data-quarto-table-cell-role="th">Notes</td>
 </tr>
 <tr class="even">
 <td>Linear Regression</td>
@@ -3927,8 +4173,8 @@ h(x) = \frac{1}{1 + \exp\big(Af(x) + B\big)}
 <td colspan="2" aria-hidden="true">&nbsp;</td>
 </tr>
 <tr class="model-parameterization-section-header odd">
-<th class="model-parameterization-col-model" data-quarto-table-cell-role="th">Machine Learning Models</th>
-<th class="model-parameterization-col-notes" data-quarto-table-cell-role="th">Hyperparameters</th>
+<td class="model-parameterization-col-model" data-quarto-table-cell-role="th">Machine Learning Models</td>
+<td class="model-parameterization-col-notes" data-quarto-table-cell-role="th">Hyperparameters</td>
 </tr>
 <tr class="even">
 <td>AdaBoost</td>
@@ -3971,11 +4217,11 @@ h(x) = \frac{1}{1 + \exp\big(Af(x) + B\big)}
 </div><div class="column" style="width:10%;">
 
 </div><div class="column" style="width:45%;">
-<table class="model-parameterization-table caption-top">
+<table class="model-parameterization-table caption-top" data-quarto-postprocess="true">
 <tbody>
 <tr class="model-parameterization-section-header odd">
-<th class="model-parameterization-col-model" data-quarto-table-cell-role="th">Neural Networks</th>
-<th class="model-parameterization-col-notes" data-quarto-table-cell-role="th">Architecture</th>
+<td class="model-parameterization-col-model" data-quarto-table-cell-role="th">Neural Networks</td>
+<td class="model-parameterization-col-notes" data-quarto-table-cell-role="th">Architecture</td>
 </tr>
 <tr class="even">
 <td>Neural Network 1</td>
@@ -4029,7 +4275,7 @@ h(x) = \frac{1}{1 + \exp\big(Af(x) + B\big)}
 <h2>Model Performance</h2>
 <div class="columns model-performance-columns">
 <div class="column" style="width:49%;">
-<table class="model-performance-table caption-top">
+<table class="model-performance-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="model-performance-section-header header">
 <th colspan="7" data-quarto-table-cell-role="th">Non-Neural Network Models</th>
@@ -4149,7 +4395,7 @@ h(x) = \frac{1}{1 + \exp\big(Af(x) + B\big)}
 </div><div class="column" style="width:2%;">
 
 </div><div class="column" style="width:49%;">
-<table class="model-performance-table caption-top">
+<table class="model-performance-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="model-performance-section-header header">
 <th colspan="7" data-quarto-table-cell-role="th">Neural Network Models</th>
@@ -4299,7 +4545,7 @@ The model uses early stopping to avoid overfitting.
 <div class="column" style="width:60%;">
 <div class="labeler-choice-caption">Subset of HELM Leaderboard, Mid-2025</div>
 
-<table class="labeler-choice-table caption-top">
+<table class="labeler-choice-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th class="labeler-choice-col-model" data-quarto-table-cell-role="th">Model Name</th>
@@ -5173,7 +5419,7 @@ Scheurell is adopting populist framing to <em>push back on</em> AfD arguments; S
 <section id="llm-reasons-examples" class="slide level2" data-roadmap="none">
 <h2>Validation: Mapping Reasons to Measurement Data</h2>
 <div class="embedding-models-table-wrap mapping-reasons-table-wrap">
-<table class="caption-top">
+<table class="caption-top" data-quarto-postprocess="true">
 <colgroup>
 <col style="width: 50%">
 <col style="width: 50%">
@@ -5401,9 +5647,9 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
 <section id="estimation-event-study" class="slide level2 event-study-slide" data-roadmap="none">
 <h2>Estimation: Event Study</h2>
 <div class="fragment" data-fragment-index="1">
-<p>Estimate time course effects for treatment using a stacked event study model:</p>
+<p>Estimate time course effects for treatment using a stacked event study model <span style="color:grey;font-size:0.8em;">(Miller 2023)</span>:</p>
 <p><span class="math display">\[
-\widehat{Y}_{i,t} = \cssId{event-study-hl-block}{\sum_{k=-w}^{w} \, \tau_{k} \, D_{j[i],t+k}} + \beta \, \mathbf{X}_{it} + \gamma_{j} + \delta_{t} + \epsilon_{it}
+\widehat{Y}_{i,t} = \cssId{event-study-hl-block}{\sum_{k=-w}^{w} \, \tau_{k} \, D_{j[i],t+k}} + \beta \, \mathbf{X}_{j[i],t} + \gamma_{j} + \delta_{t} + \epsilon_{it}
 \]</span></p>
 </div>
 <div class="event-study-eq-stack" aria-hidden="true">
@@ -5962,7 +6208,7 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
 
 <div class="fragment spillover-models-phase1" data-fragment-index="2">
 
-<table class="spillover-models-table caption-top">
+<table class="spillover-models-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -5974,49 +6220,49 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">AfD Intensity</th>
+<td data-quarto-table-cell-role="th">AfD Intensity</td>
 <td class="spillover-col spillover-col-west">0.097 \(^{***}\)</td>
 <td class="spillover-col spillover-col-mainlinie">0.096 \(^{***}\)</td>
 <td class="spillover-col spillover-col-catholic">0.097 \(^{***}\)</td>
 <td class="spillover-col spillover-col-fed">0.097 \(^{***}\)</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td class="spillover-col spillover-col-west">(0.006)</td>
 <td class="spillover-col spillover-col-mainlinie">(0.006)</td>
 <td class="spillover-col spillover-col-catholic">(0.006)</td>
 <td class="spillover-col spillover-col-fed">(0.006)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Spillover</th>
+<td data-quarto-table-cell-role="th">Spillover</td>
 <td class="spillover-col spillover-col-west">0.000</td>
 <td class="spillover-col spillover-col-mainlinie">0.002</td>
 <td class="spillover-col spillover-col-catholic">-0.003</td>
 <td class="spillover-col spillover-col-fed">0.000</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td class="spillover-col spillover-col-west">(0.001)</td>
 <td class="spillover-col spillover-col-mainlinie">(0.001)</td>
 <td class="spillover-col spillover-col-catholic">(0.002)</td>
 <td class="spillover-col spillover-col-fed">(0.001)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Controls</th>
+<td data-quarto-table-cell-role="th">Controls</td>
 <td class="spillover-col spillover-col-west">Yes</td>
 <td class="spillover-col spillover-col-mainlinie">Yes</td>
 <td class="spillover-col spillover-col-catholic">Yes</td>
 <td class="spillover-col spillover-col-fed">Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">State FEs</th>
+<td data-quarto-table-cell-role="th">State FEs</td>
 <td class="spillover-col spillover-col-west">Yes</td>
 <td class="spillover-col spillover-col-mainlinie">Yes</td>
 <td class="spillover-col spillover-col-catholic">Yes</td>
 <td class="spillover-col spillover-col-fed">Yes</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Year FEs</th>
+<td data-quarto-table-cell-role="th">Year FEs</td>
 <td class="spillover-col spillover-col-west">Yes</td>
 <td class="spillover-col spillover-col-mainlinie">Yes</td>
 <td class="spillover-col spillover-col-catholic">Yes</td>
@@ -6029,7 +6275,7 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
 
 <div class="fragment spillover-models-phase2" data-fragment-index="6">
 
-<table class="spillover-models-table caption-top">
+<table class="spillover-models-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th data-quarto-table-cell-role="th"></th>
@@ -6041,49 +6287,49 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">AfD Intensity</th>
+<td data-quarto-table-cell-role="th">AfD Intensity</td>
 <td class="spillover-col spillover-col-media">0.094 \(^{***}\)</td>
 <td class="spillover-col spillover-col-metro">0.099 \(^{***}\)</td>
 <td class="spillover-col spillover-col-inv">0.094 \(^{***}\)</td>
 <td class="spillover-col spillover-col-contig">0.093 \(^{***}\)</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td class="spillover-col spillover-col-media">(0.006)</td>
 <td class="spillover-col spillover-col-metro">(0.006)</td>
 <td class="spillover-col spillover-col-inv">(0.006)</td>
 <td class="spillover-col spillover-col-contig">(0.006)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Spillover</th>
+<td data-quarto-table-cell-role="th">Spillover</td>
 <td class="spillover-col spillover-col-media">0.002 \(^{*}\)</td>
 <td class="spillover-col spillover-col-metro">-0.004 \(^{**}\)</td>
 <td class="spillover-col spillover-col-inv">-0.014 \(^{**}\)</td>
 <td class="spillover-col spillover-col-contig">-0.007 \(^{***}\)</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th"></th>
+<td data-quarto-table-cell-role="th"></td>
 <td class="spillover-col spillover-col-media">(0.001)</td>
 <td class="spillover-col spillover-col-metro">(0.001)</td>
 <td class="spillover-col spillover-col-inv">(0.005)</td>
 <td class="spillover-col spillover-col-contig">(0.002)</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Controls</th>
+<td data-quarto-table-cell-role="th">Controls</td>
 <td class="spillover-col spillover-col-media">Yes</td>
 <td class="spillover-col spillover-col-metro">Yes</td>
 <td class="spillover-col spillover-col-inv">Yes</td>
 <td class="spillover-col spillover-col-contig">Yes</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">State FEs</th>
+<td data-quarto-table-cell-role="th">State FEs</td>
 <td class="spillover-col spillover-col-media">Yes</td>
 <td class="spillover-col spillover-col-metro">Yes</td>
 <td class="spillover-col spillover-col-inv">Yes</td>
 <td class="spillover-col spillover-col-contig">Yes</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">Year FEs</th>
+<td data-quarto-table-cell-role="th">Year FEs</td>
 <td class="spillover-col spillover-col-media">Yes</td>
 <td class="spillover-col spillover-col-metro">Yes</td>
 <td class="spillover-col spillover-col-inv">Yes</td>
@@ -6160,7 +6406,7 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
 <div class="carbon-footprint-layout">
 
 
-<table class="carbon-footprint-table caption-top">
+<table class="carbon-footprint-table caption-top" data-quarto-postprocess="true">
 <thead>
 <tr class="header">
 <th class="carbon-col-model" data-quarto-table-cell-role="th">Model</th>
@@ -6250,6 +6496,75 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
 <ul class="carbon-footprint-notes">
 <li>Energy baseline from Epoch AI, under conservative assumptions.</li>
 </ul>
+
+</div>
+</section>
+<section id="software-implementation" class="slide level2 software-implementation-slide" data-roadmap="none">
+<h2>Software Implementation</h2>
+<div class="software-impl-layout">
+
+<table class="software-impl-table" data-quarto-disable-processing="true">
+  <colgroup>
+    <col class="software-impl-col-label">
+    <col class="software-impl-col-lang">
+    <col class="software-impl-col-lang">
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="software-impl-col-label"></th>
+      <th class="software-impl-col-lang">R</th>
+      <th class="software-impl-col-lang">Python</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th class="software-impl-row-label"><strong>D</strong>ocument <strong>E</strong>mbedding</th>
+      <td class="software-impl-cell">
+        <span class="software-impl-content"><span class="software-impl-pkg">ellmer<br>influencer</span></span>
+        <span class="software-impl-emoji" aria-hidden="true">👍</span>
+      </td>
+      <td class="software-impl-cell">
+        <span class="software-impl-content"><span class="software-impl-pkg">LiteLLM<br>langchain</span></span>
+        <span class="software-impl-emoji" aria-hidden="true">👍</span>
+      </td>
+    </tr>
+    <tr>
+      <th class="software-impl-row-label"><strong>A</strong>utomated<br>Model Selection</th>
+      <td class="software-impl-cell">
+        <span class="software-impl-content"><span class="software-impl-pkg">tidymodels<br>brulee</span></span>
+        <span class="software-impl-emoji" aria-hidden="true">😍</span>
+      </td>
+      <td class="software-impl-cell">
+        <span class="software-impl-content"><span class="software-impl-pkg">scikit-learn<br>FLAML<br>pytorch</span></span>
+        <span class="software-impl-emoji" aria-hidden="true">😐</span>
+      </td>
+    </tr>
+    <tr>
+      <th class="software-impl-row-label"><strong>L</strong>LM Labeling</th>
+      <td class="software-impl-cell">
+        <span class="software-impl-content"><span class="software-impl-pkg">ellmer</span></span>
+        <span class="software-impl-emoji" aria-hidden="true">👍</span>
+      </td>
+      <td class="software-impl-cell">
+        <span class="software-impl-content"><span class="software-impl-pkg">LiteLLM<br>langchain</span></span>
+        <span class="software-impl-emoji" aria-hidden="true">👍</span>
+      </td>
+    </tr>
+    <tr>
+      <th class="software-impl-row-label">Reconciliation<br>(LLM-as-a-Judge)</th>
+      <td class="software-impl-cell">
+        <span class="software-impl-content">Manual-ish</span>
+        <span class="software-impl-emoji" aria-hidden="true">👎</span>
+      </td>
+      <td class="software-impl-cell">
+        <span class="software-impl-content">Manual-ish</span>
+        <span class="software-impl-emoji" aria-hidden="true">👎</span>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="software-impl-footer">R package to integrate pipeline coming next year</p>
 
 </div>
 
@@ -6517,14 +6832,13 @@ Rhetoric accuses political opponents of being complicit with 'left terrorism' an
           e.clearSelection();
         }
         const getTextToCopy = function(trigger) {
-          const outerScaffold = trigger.parentElement.cloneNode(true);
-          const codeEl = outerScaffold.querySelector('code');
-          for (const childEl of codeEl.children) {
-            if (isCodeAnnotation(childEl)) {
-              childEl.remove();
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
             }
-          }
-          return codeEl.innerText;
+            return codeEl.innerText;
         }
         const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
           text: getTextToCopy

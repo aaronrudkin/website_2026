@@ -90,7 +90,7 @@ window.addEventListener("load", function() {
       if (Number.isFinite(n) && n > eqMax) eqMax = n;
     });
 
-    if (eqMax >= 10) {
+    if (eqMax >= 8) {
       slide.dataset.pipelineEqMax = String(eqMax);
       slide.dataset.pipelineEqActive = "1";
     } else {
@@ -107,8 +107,8 @@ window.addEventListener("load", function() {
       delete slide.dataset.pipelineEqCurrent;
     }
 
-    const walkAnnot = eqMax < 10 && slide.querySelector(
-      '.pipeline-walk-pred-block > .fragment[data-fragment-index="5"].visible'
+    const walkAnnot = eqMax < 8 && slide.querySelector(
+      ".pipeline-walk-pred-block > .fragment.pipeline-walk-annot-frag.visible"
     );
     if (walkAnnot) {
       slide.dataset.pipelineWalkAnnot = "1";
@@ -117,14 +117,14 @@ window.addEventListener("load", function() {
     }
 
     slide.querySelectorAll(".pipeline-walk-pred-block").forEach(function(block) {
-      if (block.querySelector(':scope > .fragment[data-fragment-index="5"].visible')) {
+      if (block.querySelector(":scope > .fragment.pipeline-walk-annot-frag.visible")) {
         block.dataset.pipelineWalkAnnot = "1";
       } else {
         delete block.dataset.pipelineWalkAnnot;
       }
     });
     slide.querySelectorAll(".pipeline-walk-j-block").forEach(function(block) {
-      if (block.querySelector(':scope > .fragment[data-fragment-index="7"].visible')) {
+      if (block.querySelector(":scope > .fragment.pipeline-walk-annot-frag.visible")) {
         block.dataset.pipelineWalkAnnot = "1";
       } else {
         delete block.dataset.pipelineWalkAnnot;
@@ -178,17 +178,17 @@ window.addEventListener("load", function() {
 
     let hl = "";
     if (currentIdx === "2") hl = "y";
-    else if (max >= 3 && max < 6) hl = "d";
-    else if (max >= 6 && max < 8) hl = "x";
-    else if (currentIdx === "8") hl = "fe";
+    else if (max >= 3 && max < 5) hl = "d";
+    else if (currentIdx === "5") hl = "x";
+    else if (currentIdx === "6") hl = "fe";
 
     if (hl) slide.dataset.twfeHl = hl;
     else delete slide.dataset.twfeHl;
 
-    if (max >= 6) slide.dataset.twfeHideTreatmentSubs = "1";
+    if (max >= 5) slide.dataset.twfeHideTreatmentSubs = "1";
     else delete slide.dataset.twfeHideTreatmentSubs;
 
-    if (max >= 8) slide.dataset.twfeHideControlsSubs = "1";
+    if (max >= 6) slide.dataset.twfeHideControlsSubs = "1";
     else delete slide.dataset.twfeHideControlsSubs;
   };
 
@@ -305,31 +305,7 @@ window.addEventListener("load", function() {
   };
 
   const syncDefinitionsRadicalRightSlideState = function(slide) {
-    if (!slide || !slide.classList.contains("definitions-radical-right-slide")) return;
-
-    const hideWhenVisible = [
-      [1, 0],
-      [3, 2],
-      [4, 3],
-      [5, 4]
-    ];
-    hideWhenVisible.forEach(function(pair) {
-      const triggerIdx = pair[0];
-      const targetIdx = pair[1];
-      const triggerVisible = !!slide.querySelector(
-        '.fragment[data-fragment-index="' + triggerIdx + '"].visible'
-      );
-      slide.querySelectorAll(
-        '.rr-definition-list li[data-fragment-index="' + targetIdx + '"]'
-      ).forEach(function(item) {
-        item.classList.toggle("rr-definition-item-hidden", triggerVisible);
-      });
-    });
-
-    const footerVisible = !!slide.querySelector(".rr-slide-footer-bullets .fragment.visible");
-    slide.querySelectorAll('.rr-definition-list li[data-fragment-index="6"]').forEach(function(item) {
-      item.classList.toggle("rr-definition-item-hidden", footerVisible);
-    });
+    // no-op: chyron defs are hover-only
   };
 
   const syncLossFunctionSlideState = function(slide) {
@@ -482,16 +458,6 @@ window.addEventListener("load", function() {
     }
   };
 
-  const syncWorkflowSlideState = function(slide) {
-    if (!slide || !slide.classList.contains("workflow-slide")) return;
-
-    if (slide.querySelector(".workflow-fade-austria-trigger.visible")) {
-      slide.dataset.workflowFadeAustria = "1";
-    } else {
-      delete slide.dataset.workflowFadeAustria;
-    }
-  };
-
   const getAfdEvidenceQuoteScrim = function(slide) {
     let scrim = slide.querySelector(":scope > .afd-ev-quote-scrim");
     if (!scrim) {
@@ -580,7 +546,21 @@ window.addEventListener("load", function() {
         "mixed-first-item-sub-hidden",
         !!item.querySelector(".mixed-sub-hide.visible")
       );
+      item.classList.toggle(
+        "mixed-first-item-synthesis",
+        !!item.querySelector(".mixed-synthesis-reveal.visible")
+      );
     });
+  };
+
+  const syncMixedEvidenceSlideState = function(slide) {
+    if (!slide || !slide.classList.contains("mixed-evidence-slide")) return;
+
+    if (slide.querySelector(".mixed-regions-reveal.fragment.visible")) {
+      slide.dataset.mixedRegions = "1";
+    } else {
+      delete slide.dataset.mixedRegions;
+    }
   };
 
   const syncDefinitionsCollageSlideState = function(slide) {
@@ -595,6 +575,40 @@ window.addEventListener("load", function() {
     );
   };
 
+  const syncDefinitionsCombinedPanelWidth = function(slide) {
+    if (!slide || !slide.classList.contains("definitions-combined-slide")) return;
+
+    const align = slide.querySelector(".def-combined-populism-align");
+    const sizer = slide.querySelector(".def-combined-books-sizer");
+    if (!align || !sizer) return;
+
+    const applyWidth = function() {
+      const width = sizer.scrollWidth || sizer.offsetWidth;
+      if (width > 0) {
+        align.style.setProperty("--def-populism-panel-width", width + "px");
+      }
+    };
+
+    applyWidth();
+    sizer.querySelectorAll("img").forEach(function(img) {
+      if (img.complete) return;
+      img.addEventListener("load", applyWidth, { once: true });
+    });
+  };
+
+  const syncDefinitionsCombinedSlideState = function(slide) {
+    if (!slide || !slide.classList.contains("definitions-combined-slide")) return;
+
+    syncDefinitionsCombinedPanelWidth(slide);
+
+    const books = slide.querySelector(".def-combined-books.fragment");
+    if (books && books.classList.contains("current-fragment")) {
+      slide.dataset.defBooksSolo = "1";
+    } else {
+      delete slide.dataset.defBooksSolo;
+    }
+  };
+
   const syncSpeechAffectedSlideState = function(slide) {
     if (!slide || !slide.classList.contains("speech-affected-slide")) return;
 
@@ -602,6 +616,34 @@ window.addEventListener("load", function() {
       "speech-affected-top-visible",
       !!slide.querySelector(".speech-affected-text-list > li.fragment.visible")
     );
+  };
+
+  const syncSwapSupersedeInContainer = function(container, itemSelector) {
+    if (!container) return;
+
+    const items = container.querySelectorAll(itemSelector);
+    let lastVisible = null;
+
+    items.forEach(function(item) {
+      if (item.classList.contains("visible")) {
+        lastVisible = item;
+      }
+    });
+
+    items.forEach(function(item) {
+      item.classList.toggle(
+        "swap-superseded",
+        item.classList.contains("visible") && item !== lastVisible
+      );
+    });
+  };
+
+  const syncSwapSupersedeContainers = function(root, containerSelector, itemSelector) {
+    if (!root) return;
+
+    root.querySelectorAll(containerSelector).forEach(function(container) {
+      syncSwapSupersedeInContainer(container, itemSelector);
+    });
   };
 
   const syncTrainingLabelersSlideState = function(slide) {
@@ -613,6 +655,27 @@ window.addEventListener("load", function() {
     stage.classList.toggle(
       "training-labelers-ab-active",
       !!stage.querySelector(".llm-judge-ab-swap.fragment.visible")
+    );
+
+    slide.classList.toggle(
+      "training-labelers-judge-focus",
+      !!slide.querySelector('.training-labelers-fifth-swap-item.fragment[data-fragment-index="12"].visible')
+    );
+
+    slide.classList.toggle(
+      "training-labelers-agree-visible",
+      !!slide.querySelector(".training-labelers-b-agree.visible")
+    );
+
+    syncSwapSupersedeContainers(
+      slide,
+      ".training-labelers-fifth-swap",
+      ".training-labelers-fifth-swap-item.fragment"
+    );
+    syncSwapSupersedeContainers(
+      slide,
+      ".training-labelers-diagram-swap",
+      ".training-labelers-diagram-swap-item.fragment"
     );
   };
 
@@ -628,6 +691,135 @@ window.addEventListener("load", function() {
     );
   };
 
+  const syncPastTechPipelinePocketHeights = function(slide) {
+    if (!slide || !slide.classList.contains("past-tech-pipeline-slide")) return;
+
+    const pockets = Array.from(slide.querySelectorAll(".past-tech-pipeline-col-pocket")).filter(function(pocket) {
+      if (!pocket.querySelector(".past-tech-pipeline-pocket-tags")) return false;
+
+      const estimationItem = pocket.closest(".past-tech-pipeline-estimation-item");
+      if (estimationItem && !estimationItem.classList.contains("visible")) return false;
+
+      const col = pocket.closest(".past-tech-pipeline-col.fragment");
+      if (col && !col.classList.contains("visible")) return false;
+
+      return pocket.offsetParent !== null;
+    });
+
+    if (pockets.length < 2) return;
+
+    let lockedHeight = parseFloat(slide.dataset.pastTechPocketHeight || "");
+    if (!Number.isFinite(lockedHeight) || lockedHeight <= 0) {
+      const featuresPocket = slide.querySelector(".past-tech-pipeline-features .past-tech-pipeline-col-pocket");
+      const measureTargets = featuresPocket ? [featuresPocket] : pockets;
+      lockedHeight = measureTargets.reduce(function(max, pocket) {
+        return Math.max(max, Math.ceil(pocket.getBoundingClientRect().height));
+      }, 0);
+      if (lockedHeight <= 0) return;
+      slide.dataset.pastTechPocketHeight = String(lockedHeight);
+    }
+
+    pockets.forEach(function(pocket) {
+      pocket.style.minHeight = lockedHeight + "px";
+    });
+  };
+
+  const resetPastTechPipelinePocketHeights = function(slide) {
+    if (!slide || !slide.classList.contains("past-tech-pipeline-slide")) return;
+    delete slide.dataset.pastTechPocketHeight;
+    slide.querySelectorAll(".past-tech-pipeline-col-pocket").forEach(function(pocket) {
+      pocket.style.minHeight = "";
+    });
+  };
+
+  const schedulePastTechPipelineLayout = function(slide) {
+    if (!slide || !slide.classList.contains("past-tech-pipeline-slide")) return;
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() {
+        syncPastTechPipelinePocketHeights(slide);
+      });
+    });
+  };
+
+  const syncPastTechPipelineSlideState = function(slide) {
+    if (!slide || !slide.classList.contains("past-tech-pipeline-slide")) return;
+
+    const ledeVisible = !!slide.querySelector(".past-tech-pipeline-lede.fragment.visible");
+    const mainVisible = !!slide.querySelector(
+      ".past-tech-pipeline-heading-item.fragment.visible, .past-tech-pipeline-col.fragment.visible"
+    );
+
+    if (mainVisible) {
+      slide.dataset.pipelinePhase = "main";
+    } else if (ledeVisible) {
+      slide.dataset.pipelinePhase = "lede";
+    } else {
+      delete slide.dataset.pipelinePhase;
+    }
+
+    syncSwapSupersedeContainers(
+      slide,
+      ".past-tech-pipeline-heading-swap",
+      ".past-tech-pipeline-heading-item.fragment"
+    );
+    syncSwapSupersedeContainers(
+      slide,
+      ".past-tech-pipeline-estimation-swap",
+      ".past-tech-pipeline-estimation-item.fragment"
+    );
+
+    slide.querySelectorAll(".past-tech-pipeline-col-pocket").forEach(function(pocket) {
+      pocket.classList.toggle(
+        "past-tech-pipeline-col-pocket--tagged",
+        !!pocket.querySelector(".past-tech-pipeline-pocket-tags")
+      );
+    });
+
+    if (!slide.querySelector(".past-tech-pipeline-col.past-tech-pipeline-estimation.fragment.visible")) {
+      resetPastTechPipelinePocketHeights(slide);
+      return;
+    }
+
+    schedulePastTechPipelineLayout(slide);
+  };
+
+  const syncDocumentEmbeddersSlideState = function(slide) {
+    if (!slide || !slide.classList.contains("document-embedders-slide")) return;
+
+    if (slide.querySelector(".document-embedders-g-panel.visible")) {
+      slide.dataset.docEmbG = "1";
+    } else {
+      delete slide.dataset.docEmbG;
+    }
+
+    slide.querySelectorAll(".document-embedders-right > .fragment.fade-out").forEach(function(fragment) {
+      fragment.classList.toggle(
+        "embed-fadeout-idle",
+        !fragment.classList.contains("visible") && !fragment.querySelector(".fragment.visible")
+      );
+    });
+  };
+
+  const syncDefinitionsAttributionSlideState = function(slide) {
+    if (!slide || !slide.classList.contains("definitions-attribution-slide")) return;
+
+    slide.querySelectorAll(".definitions-footer-slot").forEach(function(slot) {
+      const hasContent =
+        !!slot.querySelector(".fragment.visible") ||
+        !!slot.querySelector(".definitions-footer-carry");
+
+      slot.classList.toggle("definitions-footer-placeholder", !hasContent);
+    });
+  };
+
+  const syncRobustnessSlideState = function(slide) {
+    if (!slide || !slide.classList.contains("robustness-slide")) return;
+
+    slide.querySelectorAll(".robustness-figure-frame").forEach(function(frame) {
+      syncSwapSupersedeInContainer(frame, ".robustness-figure-swap.fragment");
+    });
+  };
+
   const syncPastTechniquesSlideState = function(slide) {
     if (!slide || !slide.classList.contains("past-techniques-slide")) return;
 
@@ -638,7 +830,7 @@ window.addEventListener("load", function() {
     }
 
     slide.querySelectorAll(".past-tech-columns .past-tech-box").forEach(function(box) {
-      if (box.querySelector(".past-tech-bullets.fragment.visible")) {
+      if (box.classList.contains("visible")) {
         box.dataset.pastTechBullets = "1";
       } else {
         delete box.dataset.pastTechBullets;
@@ -664,6 +856,7 @@ window.addEventListener("load", function() {
     syncLandtagExtractionSlideState(slide);
     syncDefinitionsRadicalRightSlideState(slide);
     syncDefinitionsCollageSlideState(slide);
+    syncDefinitionsCombinedSlideState(slide);
     syncLossFunctionSlideState(slide);
     syncMainstreamResponsesSlideState(slide);
     syncPlaceboSlideState(slide);
@@ -671,13 +864,17 @@ window.addEventListener("load", function() {
     syncWhyStudyLandtageSlideState(slide);
     syncChanceTimingSlideState(slide);
     syncAfdRadicalSlideState(slide);
-    syncWorkflowSlideState(slide);
     syncAfdEvidenceCollageSlideState(slide);
     syncMixedFirstItemState(slide);
+    syncMixedEvidenceSlideState(slide);
     syncTrainingLabelersSlideState(slide);
     syncSpeechAffectedSlideState(slide);
     syncPipelineResultsSlideState(slide);
     syncPastTechniquesSlideState(slide);
+    syncPastTechPipelineSlideState(slide);
+    syncDocumentEmbeddersSlideState(slide);
+    syncDefinitionsAttributionSlideState(slide);
+    syncRobustnessSlideState(slide);
     syncDemandEntrySlideState(slide);
     syncResultsMainColumnHighlight(slide);
     syncDeckWideRevealState(slide);
@@ -686,18 +883,24 @@ window.addEventListener("load", function() {
   const syncAllFragmentSlideStates = function() {
     document.querySelectorAll(
       ".twfe-slide, .effect-sizes-slide, .spillover-slide, .pcbd-slide, " +
-      ".landtag-extraction-slide, .definitions-collage-slide, .definitions-radical-right-slide, " +
+      ".landtag-extraction-slide, .definitions-collage-slide, .definitions-radical-right-slide, .definitions-combined-slide, " +
       ".mainstream-responses-slide, .placebo-slide, .treatment-timing-slide, " +
       ".why-study-landtage-slide, .chance-timing-slide, .afd-radical-slide, .workflow-slide, .afd-evidence-collage-slide, " +
       ".training-labelers-slide, .speech-affected-slide, .news-intro-slide, .pipeline-results-slide, " +
-      ".past-techniques-slide, .demand-entry-slide, .results-main-slide"
+      ".past-techniques-slide, .past-tech-pipeline-slide, .document-embedders-slide, " +
+      ".definitions-attribution-slide, .robustness-slide, .demand-entry-slide, .mixed-evidence-slide, " +
+      ".results-main-slide"
     ).forEach(syncFragmentSlideStates);
 
     const lossBody = document.querySelector("section .loss-function-body");
     if (lossBody) syncLossFunctionSlideState(lossBody.closest("section"));
 
     const mixedSlide = document.querySelector(".mixed-first-item");
-    if (mixedSlide) syncMixedFirstItemState(mixedSlide.closest("section"));
+    if (mixedSlide) {
+      const mixedSection = mixedSlide.closest("section");
+      syncMixedFirstItemState(mixedSection);
+      syncMixedEvidenceSlideState(mixedSection);
+    }
 
     syncDeckWideRevealState(
       typeof Reveal.getCurrentSlide === "function" ? Reveal.getCurrentSlide() : null
@@ -924,7 +1127,7 @@ window.addEventListener("load", function() {
   };
 
   const placeRowMarkerOverlay = function(wrap, row, overlay, opts) {
-    const table = wrap.querySelector("table");
+    const table = (row && row.closest && row.closest("table")) || wrap.querySelector("table");
     if (!table) return;
 
     overlay.classList.remove(
@@ -1087,11 +1290,17 @@ window.addEventListener("load", function() {
 
     slide.querySelectorAll(".condensed-row-highlight-wrap").forEach(function(wrap) {
       const wrapShowAt = parseInt(wrap.getAttribute("data-highlight-fragment"), 10);
+      const wrapUntil = parseInt(wrap.getAttribute("data-highlight-until"), 10);
 
       wrap.querySelectorAll("tr.condensed-row-highlight").forEach(function(row, i) {
         const rowShowAt = parseInt(row.getAttribute("data-highlight-fragment"), 10);
+        const rowUntil = parseInt(row.getAttribute("data-highlight-until"), 10);
         const showAt = !isNaN(rowShowAt) ? rowShowAt : wrapShowAt;
-        const shouldShow = !isNaN(showAt) && fragmentIndex >= showAt;
+        const until = !isNaN(rowUntil) ? rowUntil : wrapUntil;
+        const shouldShow =
+          !isNaN(showAt) &&
+          fragmentIndex >= showAt &&
+          (isNaN(until) || fragmentIndex < until);
         const overlayId = "condensed-hl-" + i;
         let overlay = wrap.querySelector(
           '.row-marker-overlay[data-highlight-row="' + overlayId + '"]'
@@ -1168,9 +1377,14 @@ window.addEventListener("load", function() {
       }
     });
 
-    if (event.fragment && event.fragment.classList.contains("embedding-models-row-highlight-trigger")) {
-      syncEmbeddingModelsRowHighlightOverlay(event.fragment);
-    }
+    shownFragments.forEach(function(fragment) {
+      if (fragment.classList.contains("embedding-models-row-highlight-trigger")) {
+        // Defer so same-index label swaps (e.g. NN variations → NN3) settle first.
+        requestAnimationFrame(function() {
+          syncEmbeddingModelsRowHighlightOverlay(fragment);
+        });
+      }
+    });
 
     if (slide && slide.querySelector(".face-validity-table-wrap")) {
       refreshFaceValiditySlide(slide);
@@ -1186,10 +1400,12 @@ window.addEventListener("load", function() {
     syncEventStudyHighlights(slide);
     refreshEffectSizesSlide(slide);
 
-    if (event.fragment && event.fragment.classList.contains("embedding-models-row-highlight-trigger")) {
-      const wrap = event.fragment.closest(".embedding-models-table-wrap");
+    const hiddenFragments = event.fragments || (event.fragment ? [event.fragment] : []);
+    hiddenFragments.forEach(function(fragment) {
+      if (!fragment.classList.contains("embedding-models-row-highlight-trigger")) return;
+      const wrap = fragment.closest(".embedding-models-table-wrap");
       wrap && wrap.querySelector(".row-marker-overlay") && wrap.querySelector(".row-marker-overlay").remove();
-    }
+    });
 
     if (slide && slide.querySelector(".face-validity-table-wrap")) {
       refreshFaceValiditySlide(slide);
@@ -1252,6 +1468,9 @@ window.addEventListener("load", function() {
         });
       }
     }
+    if (event.previousSlide && event.previousSlide.classList.contains("past-tech-pipeline-slide")) {
+      resetPastTechPipelinePocketHeights(event.previousSlide);
+    }
     syncFragmentSlideStates(event.currentSlide);
     refreshPipelineSlide(event.currentSlide);
     typesetGoalsContributionsSlide(event.currentSlide);
@@ -1264,10 +1483,11 @@ window.addEventListener("load", function() {
   });
 
   Reveal.on("resize", function() {
-    syncPipelineGivenLossHighlights(Reveal.getCurrentSlide());
-    refreshFaceValiditySlide(Reveal.getCurrentSlide());
-    syncCondensedRowHighlights(Reveal.getCurrentSlide(), true);
-    refreshEffectSizesSlide(Reveal.getCurrentSlide());
+    const slide = Reveal.getCurrentSlide();
+    syncPipelineGivenLossHighlights(slide);
+    refreshFaceValiditySlide(slide);
+    syncCondensedRowHighlights(slide, true);
+    refreshEffectSizesSlide(slide);
   });
 
   let definitionsLayoutTimer;
@@ -1796,12 +2016,18 @@ window.addEventListener("load", function() {
 
   function installCustomJumpToSlide() {
     let jumpOrigin = null;
+    // Single-slot return target: set when a jump (other than "b") completes.
+    let backSlide = null;
     let overlay = null;
     let input = null;
 
     const parseJumpQuery = function (query) {
       query = (query || "").trim();
       if (!query) return null;
+
+      if (/^b$/i.test(query)) {
+        return backSlide;
+      }
 
       if (query === "0") {
         const titleSlide = document.getElementById("title-slide") || Reveal.getSlides()[0];
@@ -1847,16 +2073,21 @@ window.addEventListener("load", function() {
         input = document.createElement("input");
         input.type = "text";
         input.className = "jump-to-slide-input";
-        input.placeholder = "Jump to slide";
+        input.placeholder = "Jump to slide (b = back)";
         overlay.appendChild(input);
 
         input.addEventListener("keydown", function (event) {
           if (event.key === "Enter") {
             event.preventDefault();
             event.stopImmediatePropagation();
-            const indices = parseJumpQuery(input.value);
+            const query = (input.value || "").trim();
+            const indices = parseJumpQuery(query);
             if (indices) {
-              Reveal.slide(indices.h, indices.v);
+              // Remember origin for a later "b" jump; don't overwrite when using "b".
+              if (!/^b$/i.test(query) && jumpOrigin) {
+                backSlide = jumpOrigin;
+              }
+              Reveal.slide(indices.h, indices.v, indices.f);
             }
             hideOverlay();
           } else if (event.key === "Escape") {
@@ -1880,6 +2111,44 @@ window.addEventListener("load", function() {
       input.focus();
       input.select();
     };
+
+    const indicesForHashHref = function (href) {
+      const hash = (href || "").replace(/^#/, "");
+      if (!hash) return null;
+
+      // Deck links are usually #/slide-id (optionally with /v/f).
+      const idMatch = hash.match(/^\/?([^/?#]+)/);
+      if (idMatch && !/^\d+$/.test(idMatch[1])) {
+        const el = document.getElementById(idMatch[1]);
+        if (el) return Reveal.getIndices(el);
+      }
+
+      return Reveal.location.getIndicesFromHash(hash, { oneBasedIndex: true }) ||
+        Reveal.location.getIndicesFromHash(hash.replace(/^\//, ""), { oneBasedIndex: true });
+    };
+
+    // In-deck link clicks set back memory; keyboard navigation does not.
+    Reveal.getRevealElement().addEventListener(
+      "click",
+      function (event) {
+        if (event.button !== 0) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const anchor = event.target.closest && event.target.closest("a[href^='#']");
+        if (!anchor) return;
+
+        const href = anchor.getAttribute("href");
+        if (!href || href === "#" || href === "#/") return;
+
+        const dest = indicesForHashHref(href);
+        if (!dest) return;
+
+        const current = Reveal.getIndices();
+        if (dest.h === current.h && dest.v === current.v) return;
+
+        backSlide = current;
+      },
+      true
+    );
 
     Reveal.addKeyBinding(
       { keyCode: 71, key: "G", description: "Jump to slide" },
@@ -1921,9 +2190,8 @@ window.addEventListener("load", function() {
   const CHAT_SCROLL_MS = 120;
 
   const CHAT_QUESTIONS = [
-    "I'm in a job talk and I have no idea how to label lengthy speech texts as exhibiting a complex social science concept or not. I have too much data to hire human coders. Help!",
-    "Aren't LLMs innumerate? How can I get probabilities if I'm using LLMs for labeling?",
-    "What text features would be the best input for these models, given the issues with bag-of-words?"
+    "I have no idea how to label lengthy speech texts as exhibiting a complex social science concept or not. I have too much data to hire human coders. Help, I'm giving a job talk RIGHT NOW!",
+    "Wait, can LLMs even produce probabilities? How do I even use an LLM for something like this?"
   ];
 
   // Each answer is { paragraphs: string[], italics?: string[], thinkMs?: number }.
@@ -1941,15 +2209,9 @@ window.addEventListener("load", function() {
     {
       thinkMs: 500,
       paragraphs: [
-        "A common approach is to use the LLM as an annotator: it labels the text data according to the concept of interest, leveraging its strong performance on complex semantic classification tasks.",
-        "Those labels can then be used to train [[hl]]a conventional statistical or machine learning model that learns the mapping from text to labels[[/hl]]. Because these models are explicitly designed for probabilistic prediction, they can produce well-calibrated probabilities, support uncertainty quantification, and integrate naturally into standard inferential workflows."
-      ]
-    },
-    {
-      thinkMs: 0,
-      paragraphs: [
-        "An effective approach is to [[hl]]represent each document using modern document embeddings[[/hl]], which encode the semantic content of an entire text into a dense numerical vector that can be used as input to conventional statistical or machine learning models.",
-        "Document embeddings provide a rich feature representation that captures meaning rather than just word counts, allowing downstream models to learn more complex decision boundaries. An additional advantage is that many state-of-the-art embedding models are multilingual, producing representations in a shared semantic space across languages."
+        "A common approach is to use the LLM as an annotator: it labels the text data according to the concept of interest, leveraging its strong performance on complex semantic classification tasks. They cannot directly produce a probabilistic estimate of the underlying construct being measured.",
+        "The labels can then be used to train [[hl]]a conventional statistical or machine learning model that learns the mapping from text to labels[[/hl]]. Because these models are explicitly designed for probabilistic prediction, they can produce well-calibrated probabilities, support uncertainty quantification, and integrate naturally into standard inferential workflows. ",
+        "The document can be [[hl]]represented using modern document embeddings[[/hl]], which encode the semantic content of an entire text into a dense numerical vector that can be used as input to the model. Embeddings provide a rich feature representation that captures meaning rather than just word counts, allowing downstream models to learn more complex decision boundaries."
       ]
     }
   ];
