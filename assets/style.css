@@ -244,12 +244,20 @@ main h2:last-child {
 
 /* Publications section */
 .work {
-  position: relative;
   margin: 0 0 1.4em;
 }
 
 .work-title {
   margin: 0 0 0.35em;
+}
+
+.abstract-block {
+  position: relative;
+  margin: 0.15em 0 0.55em;
+}
+
+.abstract-block .abstract {
+  margin: 0;
 }
 
 .sidenote {
@@ -271,6 +279,7 @@ main h2:last-child {
   width: 100%;
   height: auto;
   margin: 0 0 0.4em;
+  cursor: zoom-in;
 }
 
 .abstract {
@@ -354,7 +363,13 @@ a:focus-visible {
 
   .sidenote {
     width: min(20rem, 100%);
-    margin: 0 0 1em;
+    margin: 0 auto 1em;
+    text-align: center;
+  }
+
+  .sidenote img {
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
@@ -366,9 +381,82 @@ a:focus-visible {
 
   .sidenote {
     position: absolute;
-    top: 0;
+    top: 50%;
     right: 100%;
     width: var(--side);
     margin-right: var(--gap);
+    transform: translateY(-50%);
   }
+}
+
+/* Sidenote image lightbox */
+body.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  background: rgb(0 0 0 / 0.82);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: clamp(0.65rem, 2vw, 1.25rem);
+  right: clamp(0.65rem, 2vw, 1.25rem);
+  border: 0;
+  padding: 0.15em 0.35em;
+  background: transparent;
+  color: #f0ece4;
+  font: 600 2rem/1 ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  color: #fff;
+}
+
+.lightbox-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.lightbox-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  max-width: min(95vw, 72rem);
+  max-height: 100%;
+  margin: 0;
+}
+
+.lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 7rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.lightbox-caption {
+  max-width: min(95vw, 50rem);
+  margin: 0;
+  padding: 0 0.5rem;
+  color: #f0ece4;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  text-align: center;
 }

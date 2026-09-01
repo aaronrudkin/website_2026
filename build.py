@@ -368,13 +368,23 @@ def markdown_to_html(text: str, root: str = "") -> str:
                 body = "</p><p>".join(
                     _inline_markdown(abs_, root) for abs_ in abstracts if abs_
                 )
-                parts.append(f'<div class="abstract"><p>{body}</p></div>')
+                abstract_html = f'<div class="abstract"><p>{body}</p></div>'
+                if sidenotes:
+                    parts.append(
+                        '<div class="abstract-block">\n        '
+                        + _sidenote_html(sidenotes, root)
+                        + "\n        "
+                        + abstract_html
+                        + "\n      </div>"
+                    )
+                else:
+                    parts.append(abstract_html)
+            elif sidenotes:
+                parts.append(_sidenote_html(sidenotes, root))
             if notes:
                 parts.append(_list_html("\n".join(notes), root))
             inner = "\n        ".join(parts)
             body_html = f'<div class="work-body">\n        {inner}\n      </div>'
-            if sidenotes:
-                body_html = _sidenote_html(sidenotes, root) + "\n      " + body_html
             html_parts.append(
                 '<article class="work">\n      '
                 + body_html
