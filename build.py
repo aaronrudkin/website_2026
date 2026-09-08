@@ -165,7 +165,9 @@ def rewrite_url(url: str, root: str) -> str:
 
 
 def _inline_markdown(text: str, root: str = "") -> str:
-    escaped = html.escape(re.sub(r"\s+", " ", text.strip()))
+    # Unescape first so named entities in markdown (e.g. &ldquo;) survive
+    # html.escape instead of becoming &amp;ldquo;.
+    escaped = html.escape(html.unescape(re.sub(r"\s+", " ", text.strip())))
 
     def _image(match: re.Match[str]) -> str:
         src = rewrite_url(match.group(2), root)
